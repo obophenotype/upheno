@@ -2,7 +2,7 @@ pattern_name: abnormallyDilatedAnatomicalEntity
 
 pattern_iri: http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDilatedAnatomicalEntity.yaml
 
-description: 'An abnormally dilated immaterial anatomical entity, for example, an abnormally dilated cavity of a cardiac ventricle. This pattern should be used when there is a term for the lumen/cavity/space within the anatomical entity. If no space term exists use the abnormallyDilatedAnatomicalEntityLumen pattern.'
+description: 'An abnormally dilated immaterial anatomical entity, for example, an abnormally dilated cavity of a cardiac ventricle. This pattern should be used when there is a term for the lumen/cavity/space within the anatomical entity. If no space term exists, use the abnormallyDilatedAnatomicalEntityLumen pattern.'
 
 contributors:
   - https://orcid.org/0000-0001-8314-2140
