@@ -32,31 +32,26 @@ vars:
   location: "'independent continuant'"
 
 name:
-  text: "abnormally decreased number of %s in %s"
+  text: "abnormally increased number of %s in %s"
   vars:
     - cellular_component
     - location
 
 annotations:
   - annotationProperty: exact_synonym
-    text: "reduced number of %s in %s"
+    text: "elevated number of %s in %s"
     vars:
       - cellular_component
       - location
 
 def:
-  text: "The presence of a reduced number of %s in %s."
+  text: "The presence of an increased number of %s in %s."
   vars:
     - cellular_component
     - location
 
 equivalentTo:
-  text: "'has_part' some (
-    'decreased amount' and
-    ('characteristic_of' some %s) and
-    ('part_of' some %s) and
-    ('has_modifier' some 'abnormal')
-    )"
+  text: "'has_part' some ('increased amount' and ('characteristic_of' some (%s and ('part_of' some %s))) and ('has_modifier' some 'abnormal'))"
   vars:
     - cellular_component
     - location
