@@ -47,10 +47,17 @@ $(REPORTDIR)/upheno-associated-entities.csv: upheno.owl
 	#$(ROBOT) query -i tmp/mat_upheno.owl -f csv --query ../sparql/phenotype_entity_associations.sparql $@
 	touch $@
 
+# uPheno -> OBA mappings (UPHENO:phenotypeToTrait). SLOW: this merges upheno.owl with the full
+# OBA and materialises has_part over all of it, so it is not part of the release or CI (the
+# upheno-oba product is commented out in upheno-odk.yaml for the same reason). Run it by hand
+# with `make update_oba_mappings` (see below) and commit the result.
+# No prerequisite on upheno.owl on purpose (same as place_groupings): we want the existing
+# build, not a rebuild.
 $(TMPDIR)/oba.owl:
-	wget -O $@ "http://purl.obolibrary.org/obo/oba.owl"
+	curl -L $(OBOBASE)/oba.owl --create-dirs -o $@ --retry 4 --max-time 400
 
-$(TMPDIR)/upheno-oba.owl: upheno.owl $(TMPDIR)/oba.owl $(COMPONENTSDIR)/upheno-haspart-characteristicofpartof-chain.owl
+$(TMPDIR)/upheno-oba.owl: $(TMPDIR)/oba.owl $(COMPONENTSDIR)/upheno-haspart-characteristicofpartof-chain.owl
+	test -f upheno.owl
 	$(ROBOT) merge -i upheno.owl -i $(TMPDIR)/oba.owl -i $(COMPONENTSDIR)/upheno-haspart-characteristicofpartof-chain.owl \
 		remove --axioms DisjointClasses \
 		remove --term rdfs:label --select complement --select annotation-properties \
@@ -156,6 +163,13 @@ update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv
 		--non-eq-alignments $(TEMPLATEDIR)/upheno-ssspo-alignments-no-eq.tsv \
 		--non-eq-species-independent-mapping $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv
 	$(MAKE) place_groupings
+
+# Rebuild src/mappings/upheno-oba.sssom.tsv from the existing upheno.owl and a fresh OBA.
+# Slow and run by hand only, see the upheno-oba rules at the top of this file.
+.PHONY: update_oba_mappings
+update_oba_mappings:
+	rm -f $(TMPDIR)/oba.owl $(TMPDIR)/upheno-oba.owl $(TMPDIR)/upheno-oba.json
+	$(MAKE) $(MAPPINGDIR)/upheno-oba.sssom.tsv
 
 # Compute grouping parents (#1053) from the last build, not from upheno.obo directly. The release
 # is reduced: once a grouping G sits under X, reduce drops the members' asserted is_a X
