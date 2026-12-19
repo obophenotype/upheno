@@ -27,6 +27,7 @@ bin/
 /patterns/
 /reports/
 /subsets/
+/bridges/
 
 src/ontology/mirror
 src/ontology/mirror/*
@@ -50,6 +51,7 @@ src/ontology/simple_seed.txt
 src/ontology/patterns
 src/ontology/merged-upheno-edit.owl
 src/ontology/upheno-edit.properties
+src/ontology/bridges
 
 src/ontology/target/
 src/ontology/tmp/*
@@ -248,6 +250,7 @@ src/scripts/__pycache__/
 src/scripts/chebi.txt
 src/ontology/log.txt
 src/ontology/imports/merged_import.owl
+src/ontology/imports/merged_import.owl.gz
 upheno-base-with-bridge.json
 upheno-base-with-bridge.obo
 upheno-base-with-bridge.owl
@@ -274,7 +277,6 @@ upheno.obo
 upheno.owl
 src/ontology/semsim/upheno-0.4.semsimian.tsv
 src/ontology/imports/all_phenotype_terms.txt
-src/ontology/config/prefixes.csv
 src/ontology/upheno-test.db
 src/ontology/upheno-test.owl
 upheno-test.owl
@@ -323,3 +325,6 @@ src/ontology/reports/xrefs.tsv
 src/ontology/imports/*.json
 /src/metadata
 src/mappings/*.owl
+.claude/
+.claude/settings.local.json
+/issues

@@ -373,7 +373,7 @@ import_group:
       use_base: TRUE
     - id: chebi
       make_base: TRUE
-      mirror_from: https://raw.githubusercontent.com/obophenotype/chebi_obo_slim/main/chebi_slim.owl
+      mirror_from: http://purl.obolibrary.org/obo/upheno/chebi_slim.owl
     - id: hsapdv
       make_base: TRUE
       base_iris:
@@ -464,9 +464,10 @@ robot_report:
   use_labels : false
   custom_profile : true
   sparql_test_on:
-    - upheno-base.owl
-  report_on :
-    - upheno-base.owl
+    - edit
+  report_on : []
   custom_sparql_checks :
     - owldef-self-reference
     - iri-range
+    - upheno-label-obsolete
+    - upheno-deprecated-reference
