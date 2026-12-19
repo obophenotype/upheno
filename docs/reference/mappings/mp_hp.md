@@ -1,5 +1,11 @@
 ## MP-HP mappings
 
+!!! tip "Which file should I use?"
+
+    For manually curated HP-MP mappings, use the [MGI HP-MP mapping set](https://github.com/mapping-commons/mh_mapping_initiative/blob/master/mappings/mp_hp_mgi_all.sssom.tsv) from the [Mouse-Human Ontology Mapping Initiative (MHMI)](https://github.com/mapping-commons/mh_mapping_initiative).
+    For computed HP-MP mappings (lexical and logical matches), use the [uPheno cross-species mappings](https://data.monarchinitiative.org/mappings/latest/upheno-cross-species.sssom.tsv) (`upheno-cross-species.sssom.tsv`) and keep the rows that link HP to MP terms (about 2100 pairs, each listed in both directions).
+    There is no merged mapping set that combines the two yet.
+
 The landscape of MP-HP mappings is somewhat complicated, as they are generated / maintained by multiple resources, such as [Monarch Initiative](https://monarchinitiative.org/) and [MGI](https://www.informatics.jax.org/). Here, you will learn the different ways HP-MP mappings are generated, and how to obtain them.
 
 There are two major classes of MP-HP mappings: Semantic Entity Mappings (SEM) and Semantic Similarity Mappings (SSM).
@@ -14,7 +20,7 @@ We typically represent a number of SEMs using a [SSSOM file](https://mapping-com
 | HP:0008551	| skos:exactMatch	| MP:0000018	| semapv:LexicalMatching	| Microtia	| small ears |
 | HP:0001640	| skos:exactMatch	| MP:0000274	| semapv:LexicalMatching	| Cardiomegaly	| enlarged heart |
 
-(The last two are lexical matches because the MP terms carry the exact synonyms "microtia" and "cardiomegaly".)
+(The last two are lexical matches because the MP terms have the exact synonyms "microtia" and "cardiomegaly".)
 
 _Semantic Similarity Mappings (SSM)_: SSMs are correspondences that are, rather than qualified by an explicit mapping relation, qualified by one or more similarity scores. For example, HP:0001640 (Cardiomegaly) and MP:0000274 (enlarged heart) have a Jaccard similarity of 0.56 in PhenIO, the highest of all MP terms compared to Cardiomegaly.
 We typically represent a number of SSMs as a [Semantic Similarity Profile](https://incatools.github.io/ontology-access-kit/datamodels/similarity/index.html). The following rows are taken from the [PhenIO HP-MP similarity table](https://data.monarchinitiative.org/semantic-similarity/latest/phenio-monarch-hp-mp.0.4.semsimian.tsv.gz) (only some of the columns are shown):
@@ -38,7 +44,7 @@ In the following, we describe what kind of MP-HP mappings exist and where to get
 !!! warning "A human phenotype is not a mammalian phenotype"
 
     It is critical to understand that the community has made the pragmatic decision to not subsume the HPO (which is about human phenotypes) under the MP ontology (which is scoped as Mammalian), despite the fact that humans are clearly Mammals.
-    The rationale is that in the context of [uPheno](https://www.biorxiv.org/content/10.1101/2024.09.18.613276v1), the community sought to avoid any two phenotype ontologies "bleeding into each other".
+    The rationale is that in the context of [uPheno](https://doi.org/10.1093/genetics/iyaf027), the community sought to avoid any two phenotype ontologies "bleeding into each other".
     Understanding this is beyond the scope of this article, but in summary, the problem is that manual phenotype classification has always been fairly idiosyncratic (e.g. some groups subsume morphological abnormalities under physiological ones), and the community wanted to avoid the one ontology inheriting the classification philosophy of another.
 
 !!! info "What is a matching phenotype?"
@@ -97,7 +103,7 @@ _The custom lexical matching pipeline_ is essentially a Python function (`genera
 
 _The OAK lexical matching pipeline_ runs with every uPheno release and simply executes OAK lexmatch (see the `$(TMPDIR)/upheno-species-lexical-oak.sssom.tsv` goal in the [uPheno Makefile](https://github.com/obophenotype/upheno/blob/master/src/ontology/upheno.Makefile)); the `skos:exactMatch` mappings are then published as `upheno-lexical.sssom.tsv`.
 The matching rules are maintained in a special [rules file](https://github.com/obophenotype/upheno/blob/master/src/ontology/config/upheno-match-rules.yaml).
-OAK lexmatch leverages synonyms and preprocessing to compute candidate mapping across all classes in an ontology in an efficient manner.
+OAK lexmatch uses synonyms and preprocessing to compute candidate mapping across all classes in an ontology in an efficient manner.
 
 <a id="logical"></a>
 
