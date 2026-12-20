@@ -572,6 +572,219 @@ def place_upheno_groupings(ontology, mappings, groupings):
     df_groupings.to_csv(groupings, sep="\t", index=False)
     click.echo(f"{added} computed parents on {groupings_with} grouping classes.")
 
+def read_external_mappings(path, label_matches_only=False):
+    """An external SSSOM set (src/mappings/external) as subject_id, predicate_id, object_id.
+
+    With label_matches_only, keep only the rows whose match fields say term label on both
+    sides (MGI's lexical set records which label or synonym matched)."""
+    df = pd.read_csv(path, sep="\t", dtype=str, comment="#")
+    if label_matches_only and {"subject_match_field", "object_match_field"} <= set(df.columns):
+        df = df[df["subject_match_field"].str.endswith("term label", na=False)
+                & df["object_match_field"].str.endswith("term label", na=False)]
+    return df[["subject_id", "predicate_id", "object_id"]]
+
+
+def external_exact_matches(curated, lexical, label_matches_only=True):
+    """Exact matches from external sets: all exact matches of the curated sets, plus the exact
+    matches of the lexical sets that the curated sets do not contradict. A curated set
+    contradicts a lexical pair it does not have as an exact match itself when it maps the same
+    two terms with another predicate, or exact-matches either term to a different term of the
+    other's ontology.
+
+    Returns (DataFrame of subject_id, object_id, source; DataFrame of contradicted lexical pairs)."""
+    prefix = lambda curie: curie.split(":")[0]
+    frames = []
+    curated_predicates = defaultdict(set)  # (a, b) sorted -> predicates
+    curated_exact = defaultdict(set)       # term -> exact partners
+    for path in curated:
+        df = read_external_mappings(path)
+        for s, p, o in zip(df["subject_id"], df["predicate_id"], df["object_id"]):
+            curated_predicates[tuple(sorted((s, o)))].add(p)
+            if p == "skos:exactMatch":
+                curated_exact[s].add(o)
+                curated_exact[o].add(s)
+        frames.append(df[df["predicate_id"] == "skos:exactMatch"].assign(source=external_source(path)))
+
+    def contradicted(s, o):
+        predicates = curated_predicates.get(tuple(sorted((s, o))), set())
+        if "skos:exactMatch" in predicates:
+            return False
+        if predicates:
+            return True
+        for a, b in ((s, o), (o, s)):
+            if any(prefix(p) == prefix(b) and p != b for p in curated_exact.get(a, ())):
+                return True
+        return False
+
+    rejected = []
+    for path in lexical:
+        df = read_external_mappings(path, label_matches_only)
+        df = df[df["predicate_id"] == "skos:exactMatch"]
+        mask = [contradicted(s, o) for s, o in zip(df["subject_id"], df["object_id"])]
+        rejected.append(df[mask].assign(source=external_source(path)))
+        frames.append(df[[not m for m in mask]].assign(source=external_source(path)))
+    columns = ["subject_id", "object_id", "source"]
+    exact = pd.concat(frames)[columns] if frames else pd.DataFrame(columns=columns)
+    rejected = pd.concat(rejected)[columns] if rejected else pd.DataFrame(columns=columns)
+    return exact, rejected
+
+
+def external_source(path):
+    return os.path.basename(path).replace(".sssom.tsv", "")
+
+
+def lexical_matches_contradicted_by(df_cross, df_external):
+    """Mask of our purely lexical (semapv:LexicalMatching) cross-species edges that link a term
+    from an external exact match to a different term of the partner's ontology."""
+    partner = defaultdict(set)
+    for s, o in zip(df_external["subject_id"], df_external["object_id"]):
+        partner[s].add(o)
+        partner[o].add(s)
+    prefix = lambda curie: curie.split(":")[0]
+
+    def contradicted(row):
+        if row["mapping_justification"] != "semapv:LexicalMatching":
+            return False
+        for a, b in ((row["subject_id"], row["object_id"]), (row["object_id"], row["subject_id"])):
+            if a in partner and b not in partner[a] and prefix(b) in {prefix(p) for p in partner[a]}:
+                return True
+        return False
+
+    if df_cross.empty:
+        return pd.Series([], dtype=bool)
+    return df_cross.apply(contradicted, axis=1)
+
+
+@upheno.command()
+@click.option("--cross-species-mapping", type=click.Path(exists=True), required=True)
+@click.option("--curated-mapping", type=click.Path(exists=True), multiple=True,
+              help="Curated external SSSOM set (src/mappings/external); repeatable")
+@click.option("--lexical-mapping", type=click.Path(exists=True), multiple=True,
+              help="Lexical external SSSOM set (src/mappings/external); repeatable")
+@click.option("--species-independent-mapping", type=click.Path(exists=True), multiple=True, required=True,
+              help="SSSOM set mapping species terms to uPheno classes; repeatable")
+@click.option("--dosdp-data-directory", type=click.Path(exists=True), required=True,
+              help="src/patterns/data, with one subdirectory per pattern pipeline")
+@click.option("--patterns-directory", type=click.Path(exists=True), multiple=True, required=True)
+@click.option("--labels-ontology", type=click.Path(exists=True), multiple=True,
+              help="OFN files to take labels from (merged import, definitions, components)")
+@click.option("--label-matches-only/--all-exact-matches", default=True,
+              help="Only use lexical exact matches between two term labels (not synonyms)")
+@click.option("--output", type=click.Path(), required=True)
+def report_harmonisation(cross_species_mapping, curated_mapping, lexical_mapping, species_independent_mapping,
+                         dosdp_data_directory, patterns_directory, labels_ontology,
+                         label_matches_only, output):
+    """Report harmonisation opportunities between species phenotype ontologies.
+
+    split_placement: an exact cross-species pair (ours or external) whose two terms sit under
+    different uPheno classes, at least one of them not logically defined (e.g. a grouping).
+    unharmonised_eq: the same, with two different logically defined classes; pattern, PATO and
+    fillers of both, and what differs. conflicting_match: one of our purely lexical matches that
+    links a term from an external exact match to a different term."""
+    import glob
+    import yaml
+    OBO = "http://purl.obolibrary.org/obo/"
+    curie = lambda iri: iri.replace(OBO, "").replace("_", ":", 1)
+
+    # uPheno class -> (pattern, {variable: filler}); pattern -> PATO qualities it fixes
+    fills = {}
+    for f in glob.glob(os.path.join(dosdp_data_directory, "*", "*.tsv")):
+        pattern = os.path.basename(f)[:-4]
+        for _, r in pd.read_csv(f, sep="\t", dtype=str).fillna("").iterrows():
+            if r.get("defined_class"):
+                fills[curie(r["defined_class"])] = (pattern, {k: curie(v) for k, v in r.items()
+                    if k not in ("defined_class", "defined_class_name") and v})
+    fixed_pato = {}
+    for d in patterns_directory:
+        for f in glob.glob(os.path.join(d, "*.yaml")):
+            try:
+                y = yaml.safe_load(open(f)) or {}
+            except yaml.YAMLError:
+                continue
+            fixed_pato[os.path.basename(f)[:-5]] = [v for v in (y.get("classes") or {}).values()
+                                                    if str(v).startswith("PATO:") and v != "PATO:0000460"]
+
+    labels = {}
+    label_line = re.compile(r'^AnnotationAssertion\(rdfs:label <http://purl\.obolibrary\.org/obo/([A-Za-z]+_\w+)> "(.*?)"')
+    for f in labels_ontology:
+        for line in open(f):
+            m = label_line.match(line)
+            if m:
+                labels.setdefault(curie(OBO + m.group(1)), m.group(2))
+    lab = lambda c: f"{c} {labels.get(c, '')}".strip()
+
+    # Root-level placements (phenotypic effect, taxon specific phenotype) say nothing about harmonisation
+    roots = {"UPHENO:0001001", "UPHENO:0001003"}
+    to_upheno = defaultdict(set)
+    for path in species_independent_mapping:
+        df_si = pd.read_csv(path, sep="\t", dtype=str, comment="#")
+        for s, o in zip(df_si["subject_id"], df_si["object_id"]):
+            if o.startswith("UPHENO:") and not s.startswith("UPHENO:") and o not in roots:
+                to_upheno[s].add(o)
+
+    sources = defaultdict(set)  # (a, b) sorted -> sources
+    df_cross = pd.read_csv(cross_species_mapping, sep="\t", dtype=str, comment="#")
+    for s, o, j in zip(df_cross["subject_id"], df_cross["object_id"], df_cross["mapping_justification"]):
+        if not s.startswith("UPHENO:") and not o.startswith("UPHENO:"):
+            sources[tuple(sorted((s, o)))].add(f"upheno:{j.replace('semapv:', '')}")
+    df_external, df_rejected = external_exact_matches(curated_mapping, lexical_mapping, label_matches_only)
+    for s, o, source in zip(df_external["subject_id"], df_external["object_id"], df_external["source"]):
+        sources[tuple(sorted((s, o)))].add(source)
+    click.echo(f"{len(df_external)} external exact matches; {len(df_rejected)} lexical ones dropped "
+               f"because a curated set contradicts them")
+
+    conflicts = defaultdict(set)  # (a, b) sorted -> external sources that contradict it
+    for source, df_source in df_external.groupby("source"):
+        for s, o in df_cross[lexical_matches_contradicted_by(df_cross, df_source).values][["subject_id", "object_id"]].values:
+            conflicts[tuple(sorted((s, o)))].add(source)
+    rows = [{"type": "conflicting_match", "source": "|".join(sorted(source)), "term_a": lab(a), "term_b": lab(b),
+             "note": "our lexical match links a term of an external exact match to a different term"}
+            for (a, b), source in sorted(conflicts.items())]
+
+    def side(classes):
+        kinds, pats, quals, others = [], [], [], []
+        for c in sorted(classes):
+            if c.startswith("UPHENO:7"):
+                kinds.append("grouping")
+                continue
+            if c not in fills:
+                kinds.append("other")
+                continue
+            kinds.append("defined")
+            p, fs = fills[c]
+            pats.append(p)
+            quals += [lab(q) for q in fixed_pato.get(p, [])]
+            for var, v in fs.items():
+                if v.startswith("PATO:"):
+                    quals.append(lab(v))
+                else:
+                    others.append(f"{var}={lab(v)}")
+        return "+".join(sorted(set(kinds))), "; ".join(pats), "; ".join(quals), "; ".join(others)
+
+    for (a, b), source in sorted(sources.items()):
+        ua, ub = to_upheno.get(a, set()), to_upheno.get(b, set())
+        if not ua or not ub or ua & ub:
+            continue
+        sa, sb = side(ua), side(ub)
+        case = f"{sa[0]}/{sb[0]}"
+        if case == "defined/defined":
+            differs = [n for n, x, y in (("pattern", sa[1], sb[1]), ("PATO", sa[2], sb[2]), ("filler", sa[3], sb[3])) if x != y]
+            kind, note = "unharmonised_eq", "differs in " + (", ".join(differs) or "nothing visible")
+        else:
+            kind, note = "split_placement", case
+        rows.append({"type": kind, "source": "|".join(sorted(source)), "term_a": lab(a),
+                     "upheno_a": "|".join(lab(c) for c in sorted(ua)), "pattern_a": sa[1], "pato_a": sa[2], "fillers_a": sa[3],
+                     "term_b": lab(b), "upheno_b": "|".join(lab(c) for c in sorted(ub)),
+                     "pattern_b": sb[1], "pato_b": sb[2], "fillers_b": sb[3], "note": note})
+
+    cols = ["type", "source", "term_a", "upheno_a", "pattern_a", "pato_a", "fillers_a",
+            "term_b", "upheno_b", "pattern_b", "pato_b", "fillers_b", "note"]
+    df_rows = pd.DataFrame(rows, columns=cols)
+    df_rows.to_csv(output, sep="\t", index=False)
+    click.echo(f"Wrote {len(rows)} harmonisation opportunities to {output}:\n"
+               f"{df_rows.groupby(['type', 'source']).size().to_string()}")
+
+
 # Subcommand: help
 @upheno.command()
 @click.pass_context

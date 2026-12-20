@@ -69,6 +69,22 @@ $(MAPPINGDIR)/uberon.sssom.tsv: .FORCE
 	wget -nv $(UBERON_SSSOM_URL) -O $@.tmp && mv $@.tmp $@
 endif
 
+# External mapping sets (see $(MAPPINGDIR)/external/README.md), evidence for the harmonisation
+# report. Curated sets are used as they are; exact matches of lexical sets only where no curated
+# set contradicts them. Refreshed with MIR=true, otherwise the committed copy is used.
+EXTERNAL_CURATED_MAPPINGS = $(MAPPINGDIR)/external/mp-hp-mgi-all.sssom.tsv
+EXTERNAL_LEXICAL_MAPPINGS = $(MAPPINGDIR)/external/mp-hp-mgi-lex.sssom.tsv
+EXTERNAL_MAPPINGS = $(EXTERNAL_CURATED_MAPPINGS) $(EXTERNAL_LEXICAL_MAPPINGS)
+MGI_MAPPINGS_URL = https://raw.githubusercontent.com/mapping-commons/mh_mapping_initiative/master/mappings
+
+ifeq ($(MIR),true)
+$(MAPPINGDIR)/external/mp-hp-mgi-all.sssom.tsv: .FORCE
+	wget -nv $(MGI_MAPPINGS_URL)/mp_hp_mgi_all.sssom.tsv -O $@.tmp && mv $@.tmp $@
+
+$(MAPPINGDIR)/external/mp-hp-mgi-lex.sssom.tsv: .FORCE
+	wget -nv $(MGI_MAPPINGS_URL)/mp_hp_mgi_lex.tsv -O $@.tmp && mv $@.tmp $@
+endif
+
 $(REPORTDIR)/%_phenotype_data.csv: $(MIRRORDIR)/%.owl $(SPARQLDIR)/%_phenotypes.sparql
 	$(ROBOT) query -f csv -i $< --query $(SPARQLDIR)/$*_phenotypes.sparql $@
 
@@ -139,6 +155,29 @@ update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv
 		--non-eq-alignments $(TEMPLATEDIR)/upheno-ssspo-alignments-no-eq.tsv \
 		--non-eq-species-independent-mapping $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv
 	$(MAKE) place_groupings
+	$(MAKE) harmonisation_report
+
+# Harmonisation opportunities (#1047, #1048): exact cross-species pairs (ours, MGI's curated and
+# lexical sets, see the source column) whose terms sit under different uPheno classes, how their
+# EQs differ, and our lexical matches that an external exact match contradicts. A worklist for
+# fixing EQs upstream or placements through upheno-species-independent-manual.sssom.tsv, not
+# applied by the pipeline. Like place_groupings, it reads the files as they are and rebuilds
+# none of them.
+.PHONY: harmonisation_report
+harmonisation_report: $(EXTERNAL_MAPPINGS) | $(REPORTDIR)
+	test -f $(IMPORTDIR)/merged_import.owl
+	python3 ../scripts/upheno_build.py report-harmonisation \
+		--cross-species-mapping $(MAPPINGDIR)/upheno-cross-species.sssom.tsv \
+		$(foreach f,$(EXTERNAL_CURATED_MAPPINGS),--curated-mapping $(f)) \
+		$(foreach f,$(EXTERNAL_LEXICAL_MAPPINGS),--lexical-mapping $(f)) \
+		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent.sssom.tsv \
+		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv \
+		--dosdp-data-directory $(PATTERNDIR)/data \
+		--patterns-directory $(PATTERNDIR)/dosdp-dev --patterns-directory $(PATTERNDIR)/dosdp-patterns-curated \
+		--labels-ontology $(IMPORTDIR)/merged_import.owl --labels-ontology $(PATTERNDIR)/definitions.owl \
+		--labels-ontology $(COMPONENTSDIR)/upheno-manual-curation.owl \
+		--label-matches-only \
+		--output $(REPORTDIR)/upheno-harmonisation-opportunities.tsv
 
 # Compute grouping parents (#1053) from the last build, not from upheno.obo directly. The release
 # is reduced: once a grouping G sits under X, reduce drops the members' asserted is_a X
