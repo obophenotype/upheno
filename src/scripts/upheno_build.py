@@ -351,10 +351,12 @@ def create_upheno_groupings(cross_species_mapping, species_independent_mapping, 
 
         phenotypes = [f"  {pid} ({map_labels.get(pid, pid)})\n" for pid in group]
         mappings = []
+        pairs = set()
         for pid in group:
             for subj, obj in mapping_index.get(pid, []):
                 pair = tuple(sorted([subj, obj]))
-                if pair not in mappings:
+                if pair not in pairs:
+                    pairs.add(pair)
                     pair_1 = pair[0]
                     pair_2 = pair[1]
                     pair_1_label = map_labels.get(pair_1, "")
@@ -371,7 +373,7 @@ def create_upheno_groupings(cross_species_mapping, species_independent_mapping, 
 
         mappings_str = [
             f"    {a} ({map_labels.get(a, '')}) <-> {b} ({map_labels.get(b, '')})\n"
-            for a, b in sorted(mappings)
+            for a, b in sorted(pairs)
         ]
 
         warning_str = (
@@ -391,7 +393,6 @@ def create_upheno_groupings(cross_species_mapping, species_independent_mapping, 
     conflicts_manual_resolution = []
     for group in groups:
         generated = False
-        conflict = False
         upheno_ids = set(map_species_independent.get(x) for x in group if x in map_species_independent)
         non_upheno_ids = set(x for x in group if not x.startswith("UPHENO:"))
         upheno_ids.discard(None)
@@ -418,7 +419,12 @@ def create_upheno_groupings(cross_species_mapping, species_independent_mapping, 
         elif len(upheno_ids) > 1:
             group_str = ", ".join([f"{x} ({map_labels.get(x, '')})" for x in group])
             click.echo(f"Warning: multiple UPHENO IDs found for group {group_str}", err=True)
-            conflict = True
+            # Left for manual resolution. Don't align the group: upheno_id is unset here
+            # (or still holds the previous group's ID).
+            warning_str, mappings = generate_warning_for_group(group, map_labels, df_cross_species, df_species_independent)
+            conflicts_manual_resolution.extend(mappings)
+            logger.warning(warning_str)
+            continue
         else:
             upheno_id = list(upheno_ids)[0]
 
@@ -436,12 +442,7 @@ def create_upheno_groupings(cross_species_mapping, species_independent_mapping, 
                     "comment": comment
                 })
             map_labels_reverse[upheno_label] = upheno_id
-        
-        if conflict:
-            warning_str, mappings = generate_warning_for_group(group, map_labels, df_cross_species, df_species_independent)
-            conflicts_manual_resolution.extend(mappings)
-            logger.warning(warning_str)
-        
+
         for phenotype_id in non_upheno_ids:
             phenotype_label = map_labels.get(phenotype_id, phenotype_id)
             if phenotype_id not in map_species_independent:
