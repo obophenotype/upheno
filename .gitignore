@@ -27,6 +27,7 @@ bin/
 /patterns/
 /reports/
 /subsets/
+/bridges/
 
 src/ontology/mirror
 src/ontology/mirror/*
@@ -50,6 +51,7 @@ src/ontology/simple_seed.txt
 src/ontology/patterns
 src/ontology/merged-upheno-edit.owl
 src/ontology/upheno-edit.properties
+src/ontology/bridges
 
 src/ontology/target/
 src/ontology/tmp/*
@@ -275,7 +277,6 @@ upheno.obo
 upheno.owl
 src/ontology/semsim/upheno-0.4.semsimian.tsv
 src/ontology/imports/all_phenotype_terms.txt
-src/ontology/config/prefixes.csv
 src/ontology/upheno-test.db
 src/ontology/upheno-test.owl
 upheno-test.owl
@@ -326,3 +327,4 @@ src/ontology/imports/*.json
 src/mappings/*.owl
 .claude/
 .claude/settings.local.json
+/issues

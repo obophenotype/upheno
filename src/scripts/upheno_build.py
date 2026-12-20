@@ -6,6 +6,8 @@ import logging
 import pandas as pd
 import re
 from typing import List
+from oaklib import get_adapter
+from oaklib.datamodels.vocabulary import IS_A
 from lib import (
     uPhenoConfig,
     copy_patterns as cp_patterns,
@@ -480,6 +482,95 @@ def create_upheno_groupings(cross_species_mapping, species_independent_mapping, 
         file_conflicts_manual_resolution = os.path.join(directory, "conflicts_manual_resolution.tsv")
         df_conflicts_manual_resolution = pd.DataFrame(conflicts_manual_resolution).drop_duplicates().sort_values(by=["subject_id", "object_id"])
         df_conflicts_manual_resolution.to_csv(file_conflicts_manual_resolution, sep="\t", index=False)
+
+
+UPHENO_ROOT = "UPHENO:0001001"
+UPHENO_TAXON_SPECIFIC = "UPHENO:0001003"
+COMPUTED_PARENT = "computed_parent"
+
+
+def _is_grouping(curie):
+    return curie.startswith("UPHENO:7")
+
+
+def _isa_parents(ontology_file):
+    """Return (is_a parents, obsolete ids) for an ontology, read with OAK."""
+    adapter = get_adapter(f"simpleobo:{ontology_file}")
+    parents = defaultdict(set)
+    for subject, _, obj in adapter.relationships(predicates=[IS_A]):
+        parents[subject].add(obj)
+    return parents, set(adapter.obsoletes())
+
+
+@upheno.command()
+@click.option("--ontology", type=click.Path(exists=True), required=True, help="Reasoned uPheno with SSPOs, grouping classes removed, in OBO format (built by make place_groupings).")
+@click.option("--mappings", type=click.Path(exists=True), required=True, help="SSSOM file mapping species phenotypes to grouping classes.")
+@click.option("--groupings", type=click.Path(exists=True), required=True, help="Grouping template, updated in place.")
+def place_upheno_groupings(ontology, mappings, groupings):
+    """Write the most specific uPheno classes shared by all members of each grouping to `computed_parent`.
+
+    A grouping class is exact-matched to each member, so a uPheno class that subsumes every member
+    also subsumes the grouping. Ancestors are collected without passing through grouping classes, so a
+    grouping's computed parents never confirm themselves on the next run. The `parent` column is left
+    alone; `computed_parent` holds the shared classes it doesn't already imply and is overwritten
+    completely on every run.
+    """
+    parents, obsolete = _isa_parents(ontology)
+
+    df_mappings = pd.read_csv(mappings, sep="\t", dtype=str, comment="#")
+    members = defaultdict(set)
+    for _, row in df_mappings.iterrows():
+        if _is_grouping(row["object_id"]) and row["subject_id"] not in obsolete and row["subject_id"] in parents:
+            members[row["object_id"]].add(row["subject_id"])
+
+    memo = {}
+
+    def upheno_ancestors(curie):
+        if curie not in memo:
+            memo[curie] = set()
+            found = set()
+            for p in parents.get(curie, ()):
+                if _is_grouping(p):
+                    continue
+                found |= upheno_ancestors(p)
+                if p.startswith("UPHENO:"):
+                    found.add(p)
+            memo[curie] = found
+        return memo[curie]
+
+    excluded = {UPHENO_ROOT, UPHENO_TAXON_SPECIFIC}
+
+    def shared_parents(grouping):
+        """Most specific uPheno classes that subsume every member (needs at least two members)."""
+        if len(members.get(grouping, ())) < 2:
+            return set()
+        shared = None
+        for member in members[grouping]:
+            ancestors = upheno_ancestors(member) - excluded
+            shared = ancestors if shared is None else shared & ancestors
+        return {c for c in shared if not any(c in upheno_ancestors(o) for o in shared if o != c)}
+
+    df_groupings = pd.read_csv(groupings, sep="\t", dtype=str, keep_default_na=False)
+    if COMPUTED_PARENT not in df_groupings.columns:
+        df_groupings.insert(df_groupings.columns.get_loc("parent") + 1, COMPUTED_PARENT, "")
+        df_groupings.at[0, COMPUTED_PARENT] = "SC % SPLIT=|"
+    # `parent` is curated (or from create-upheno-groupings) and never touched here. The computed
+    # parents live in their own column and are recomputed from scratch on every run, so a wrong one
+    # disappears again once the member hierarchy that produced it is fixed.
+    groupings_with = added = 0
+    for i, row in df_groupings.iterrows():
+        if i == 0:  # ROBOT template row
+            continue
+        curated = [p for p in row["parent"].split("|") if p and p not in excluded]
+        implied = set(curated).union(*(upheno_ancestors(p) for p in curated))
+        computed = sorted(shared_parents(row["upheno_id"]) - implied)
+        df_groupings.at[i, COMPUTED_PARENT] = "|".join(computed)
+        if computed:
+            groupings_with += 1
+            added += len(computed)
+
+    df_groupings.to_csv(groupings, sep="\t", index=False)
+    click.echo(f"{added} computed parents on {groupings_with} grouping classes.")
 
 # Subcommand: help
 @upheno.command()

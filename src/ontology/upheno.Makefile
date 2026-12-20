@@ -96,7 +96,10 @@ $(MAPPINGDIR)/upheno-species-independent.sssom.tsv: $(MAPPINGDIR)/upheno-species
 	sssom parse $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv -I tsv --metadata config/upheno-species-independent.sssom.yml -o $(TMPDIR)/upheno-species-independent-with-meta.sssom.tsv
 	sssom merge $(MAPPINGDIR)/upheno-species-independent-eq.sssom.tsv $(TMPDIR)/upheno-species-independent-with-meta.sssom.tsv  -o $(TMPDIR)/upheno-species-independent-merged.sssom.tsv
 	sssom invert $(TMPDIR)/upheno-species-independent-merged.sssom.tsv -o $(TMPDIR)/upheno-species-independent-inverted.sssom.tsv
-	sssom sort $(TMPDIR)/upheno-species-independent-inverted.sssom.tsv -o $@
+	sssom sort $(TMPDIR)/upheno-species-independent-inverted.sssom.tsv -o $(TMPDIR)/upheno-species-independent-sorted.sssom.tsv
+	# sssom merge mints a random mapping_set_id; drop it so the fixed one from the metadata file applies (#1045)
+	grep -v '^# mapping_set_id:' $(TMPDIR)/upheno-species-independent-sorted.sssom.tsv > $(TMPDIR)/upheno-species-independent-noid.sssom.tsv
+	sssom parse $(TMPDIR)/upheno-species-independent-noid.sssom.tsv -I tsv --metadata config/upheno-species-independent.sssom.yml -C merged -o $@
 
 $(MAPPINGDIR)/upheno-cross-species.sssom.tsv: $(TMPDIR)/upheno-species-lexical.csv $(TMPDIR)/upheno-mapping-logical.csv
 	mkdir -p $(TMPDIR)/cross-species/
@@ -135,6 +138,31 @@ update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv
 		--non-eq-groupings $(TEMPLATEDIR)/upheno-ssspo-groupings-no-eq.tsv \
 		--non-eq-alignments $(TEMPLATEDIR)/upheno-ssspo-alignments-no-eq.tsv \
 		--non-eq-species-independent-mapping $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv
+	$(MAKE) place_groupings
+
+# Compute grouping parents (#1053) from the last build, not from upheno.obo directly. The release
+# is reduced: once a grouping G sits under X, reduce drops the members' asserted is_a X
+# (M -> G -> X), so computing from the release would flip X on every other run (#1071). So:
+# merge the components back in (restores the asserted uPheno edges, e.g. from upheno-alignments),
+# drop every grouping class without bridging its edges (--preserve-structure false, otherwise
+# M -> G -> X becomes an asserted M -> X and computed parents confirm themselves), and re-reason.
+# OTHER_SRC includes upheno-manual-curation.owl, which is built from computed_parent. That is only
+# safe because the UPHENO_7* remove drops every axiom mentioning a grouping class (all but its 8
+# root-level UPHENO_3000xxx axioms). Don't narrow the selector (e.g. to template ids): it makes
+# this circular again.
+# Rebuilt on every run, because the inputs change outside make. No prerequisite on upheno.owl
+# on purpose (same as upheno-subclasses.csv above): we want the existing build, not a rebuild.
+.PHONY: place_groupings
+place_groupings:
+	test -f upheno.owl
+	$(ROBOT) merge -i upheno.owl $(patsubst %, -i %, $(OTHER_SRC)) \
+		remove --select "<http://purl.obolibrary.org/obo/UPHENO_7*>" --preserve-structure false \
+		reason --reasoner ELK --equivalent-classes-allowed all --exclude-tautologies structural \
+		convert --check false -f obo -o $(TMPDIR)/upheno-without-groupings.obo
+	python3 ../scripts/upheno_build.py place-upheno-groupings \
+		--ontology $(TMPDIR)/upheno-without-groupings.obo \
+		--mappings $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv \
+		--groupings $(TEMPLATEDIR)/upheno-ssspo-groupings-no-eq.tsv
 
 # $(MAPPINGDIR)/upheno-cross-species.sssom.tsv is a dependency here because that goal
 # is responsible for generating $(TMPDIR)/cross-species/upheno_lexical_mapping.robot.template.tsv as well
@@ -154,8 +182,13 @@ upheno-equivalence-model.owl: $(TMPDIR)/upheno-incl-lexical-match-equivalencies.
 		annotate --ontology-iri $(ONTBASE)/$@ --version-iri $(ONTBASE)/releases/$(TODAY)/$@ \
 	    --output $@
 
+# The old model is frozen: the metazoa.owl PURL it was built from is dead and no release ever
+# shipped metazoa.owl (#1050), so rebuild it from a pinned release copy of itself. Every release
+# since 2025-08-16 ships the same old model, re-filtering it below is idempotent.
+UPHENO_OLD_MODEL_SOURCE = https://github.com/obophenotype/upheno/releases/download/v2025-08-16/upheno-old-model.owl
+
 $(TMPDIR)/upheno-old-metazoa.owl:
-	$(ROBOT) merge --input-iri http://purl.obolibrary.org/obo/upheno/metazoa.owl -o $@
+	curl -fsSL $(UPHENO_OLD_MODEL_SOURCE) -o $@
 .PRECIOUS: $(TMPDIR)/upheno-old-metazoa.owl
 
 $(EDIT_PREPROCESSED): $(SRC)
@@ -248,24 +281,19 @@ upheno_create_profiles: ../curation/upheno-config.yaml
 ############################
 
 $(TEMPLATEDIR)/phenotypes-without-patterns.tsv:
-	wget "https://docs.google.com/spreadsheets/d/1TDDGUKLME28ZLE5YayXNOwAkBD7jDoAgLPuTkYoMAs0/pub?gid=1901003626&single=true&output=tsv" -O $@
+	wget "https://docs.google.com/spreadsheets/d/1TDDGUKLME28ZLE5YayXNOwAkBD7jDoAgLPuTkYoMAs0/pub?gid=1901003626&single=true&output=tsv" -O $@.tmp && tr -d '\r' < $@.tmp > $@ && rm $@.tmp
 
 $(TEMPLATEDIR)/phenotype-alignments.tsv:
-	wget "https://docs.google.com/spreadsheets/d/1TDDGUKLME28ZLE5YayXNOwAkBD7jDoAgLPuTkYoMAs0/pub?gid=1305526284&single=true&output=tsv" -O $@
+	wget "https://docs.google.com/spreadsheets/d/1TDDGUKLME28ZLE5YayXNOwAkBD7jDoAgLPuTkYoMAs0/pub?gid=1305526284&single=true&output=tsv" -O $@.tmp && tr -d '\r' < $@.tmp > $@ && rm $@.tmp
 
 $(TEMPLATEDIR)/phenotype-top-level.tsv:
-	wget "https://docs.google.com/spreadsheets/d/1TDDGUKLME28ZLE5YayXNOwAkBD7jDoAgLPuTkYoMAs0/pub?gid=627170903&single=true&output=tsv" -O $@
+	wget "https://docs.google.com/spreadsheets/d/1TDDGUKLME28ZLE5YayXNOwAkBD7jDoAgLPuTkYoMAs0/pub?gid=627170903&single=true&output=tsv" -O $@.tmp && tr -d '\r' < $@.tmp > $@ && rm $@.tmp
 
 $(TEMPLATEDIR)/root-alignments.tsv:
-	wget "https://docs.google.com/spreadsheets/d/1TDDGUKLME28ZLE5YayXNOwAkBD7jDoAgLPuTkYoMAs0/pub?gid=1260598340&single=true&output=tsv" -O $@
+	wget "https://docs.google.com/spreadsheets/d/1TDDGUKLME28ZLE5YayXNOwAkBD7jDoAgLPuTkYoMAs0/pub?gid=1260598340&single=true&output=tsv" -O $@.tmp && tr -d '\r' < $@.tmp > $@ && rm $@.tmp
 
 $(TEMPLATEDIR)/axiom-injections.tsv:
-	wget "https://docs.google.com/spreadsheets/d/e/2PACX-1vRx0gi2I-Ks14LGNibiy6YzW-3A45_jZOnYsBNmaIjF3M8vrXboJwBYle525RXVscXhGGlOzGe05VhX/pub?gid=1825106877&single=true&output=tsv" -O $@
-
-$(COMPONENTSDIR)/upheno-species-neutral.owl:
-	$(ROBOT) merge -i ../curation/upheno-release-prepare/all/upheno_layer.owl \
-		annotate --ontology-iri $(ONTBASE)/$@ --version-iri $(ONTBASE)/releases/$(TODAY)/$@ \
-		convert -f ofn -o $@
+	wget "https://docs.google.com/spreadsheets/d/e/2PACX-1vRx0gi2I-Ks14LGNibiy6YzW-3A45_jZOnYsBNmaIjF3M8vrXboJwBYle525RXVscXhGGlOzGe05VhX/pub?gid=1825106877&single=true&output=tsv" -O $@.tmp && tr -d '\r' < $@.tmp > $@ && rm $@.tmp
 
 ## Something in the dependency chain is still broken here.
 ## This component depends on the mappings which depend on other components
@@ -276,9 +304,12 @@ $(COMPONENTSDIR)/upheno-mappings.owl: $(SRC) $(MAPPINGDIR)/upheno-species-indepe
 		annotate --ontology-iri $(ONTBASE)/$@ --version-iri $(ONTBASE)/releases/$(TODAY)/$@ \
 		convert -f ofn -o $@
 
-$(COMPONENTSDIR)/upheno-bridge.owl: $(SRC) $(MAPPINGDIR)/upheno-species-independent.sssom.owl
+# The query only reads crossSpeciesExactMatch annotations involving uPheno, which all come
+# from the mappings. Merging $(SRC) instead pulled in the whole import closure (OOM in CI
+# with the 2026-10 import) and read the mappings component from before it was rebuilt.
+$(COMPONENTSDIR)/upheno-bridge.owl: $(COMPONENTSDIR)/upheno-mappings.owl $(MAPPINGDIR)/upheno-species-independent.sssom.owl
 	$(ROBOT) merge \
-			-i $(SRC) \
+			-i $(COMPONENTSDIR)/upheno-mappings.owl \
 			-i $(MAPPINGDIR)/upheno-species-independent.sssom.owl \
 		query --query $(SPARQLDIR)/construct-upheno-bridge.sparql tmp/bridge.ttl
 	$(ROBOT) merge \
@@ -308,7 +339,7 @@ $(IMPORTDIR)/merged_terms_combined.txt: $(ALL_TERMS_COMBINED) $(IMPORTDIR)/all_p
 
 ALL_MIRRORS = $(patsubst %, $(MIRRORDIR)/%.owl, $(IMPORTS))
 ifeq ($(strip $(MERGE_MIRRORS)),true)
-$(MIRRORDIR)/merged.owl: $(ALL_MIRRORS)
+$(MIRRORDIR)/merged.owl: $(ALL_MIRRORS) | all_robot_plugins
 	$(ROBOT) merge $(patsubst %, -i %, $(ALL_MIRRORS)) \
 		upheno:extract-upheno-relations \
 			--root-phenotype UPHENO:0001001 \
@@ -383,12 +414,13 @@ full_patterns_pipeline:
 
 FILE_TO_OBSOLETE_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vQOEhF0ffls_ALgYT3eLazW2Cn0PdgEozGK7chOaS6Z3g28abWhmy-sz086Xl0c7A-fndEPAEKxPNjv/pub?gid=368192736&single=true&output=tsv"
 
+# Manually curated obsoletions (obsolete/replacement UPHENO CURIEs). The sheet is not used
+# right now, but obsolete-classes-from-tsvs needs the file with its header.
 tmp/to_obsolete.tsv:
 	#wget $(FILE_TO_OBSOLETE_URL) -O $@
-	touch $@
+	printf 'obsolete\treplacement\n' > $@
 
-obsolete_fillers:
-	#$(MAKE) $(REPORTDIR)/obsolete_filler_classes.tsv tmp/to_obsolete.tsv IMP=false MIR=false -B
+obsolete_fillers: $(REPORTDIR)/obsolete_filler_classes.tsv tmp/to_obsolete.tsv
 	python3 ../scripts/upheno_build.py obsolete-classes-from-tsvs \
 		--obsoleted-template ../templates/obsolete.tsv \
 		--obsolete-fillers-file $(REPORTDIR)/obsolete_filler_classes.tsv \
@@ -408,7 +440,7 @@ base_report:
 abnormalCellularComponent=https://docs.google.com/spreadsheets/d/e/2PACX-1vRx0gi2I-Ks14LGNibiy6YzW-3A45_jZOnYsBNmaIjF3M8vrXboJwBYle525RXVscXhGGlOzGe05VhX/pub?gid=1218954488&single=true&output=tsv
 
 $(PATTERNDIR)/data/automatic/abnormalCellularComponent.tsv:
-	wget "$(abnormalCellularComponent)" -O $@
+	wget "$(abnormalCellularComponent)" -O $@.tmp && tr -d '\r' < $@.tmp > $@ && rm $@.tmp
 
 prepare_release:
 	@echo "WARNING WARNING WARNING: DO NOT USE THIS COMMAND, use sh prepare_release.sh instead!"
@@ -535,6 +567,34 @@ mirror/uberon-bridge-to-caro.owl:
 	$(ROBOT) merge -i ../patterns/pattern.owl \
 	filter --select "<http://purl.obolibrary.org/obo/upheno/patterns*>" --select "self annotations" --signature true --trim true -o ../patterns/pattern-simple.owl
 
+# dosdp-tools takes filler labels from this ontology rather than $(EDIT_PREPROCESSED), so
+# ambiguous filler labels can be fixed in generated labels and definitions without
+# touching the filler itself in the release (#972). Overrides live in
+# $(TEMPLATEDIR)/dosdp-label-overrides.tsv: the filler's annotations are replaced by the
+# new label, with the old label kept as an exact synonym. Plain ROBOT, no SPARQL: loading
+# the preprocessed file into Jena runs out of memory in CI.
+DOSDP_LABEL_ONTOLOGY = $(TMPDIR)/upheno-preprocess-dosdp-labels.owl
+DOSDP_LABEL_OVERRIDES = $(TEMPLATEDIR)/dosdp-label-overrides.tsv
+
+$(TMPDIR)/dosdp-label-override-terms.txt: $(DOSDP_LABEL_OVERRIDES) | $(TMPDIR)
+	tail -n +3 $< | cut -f1 > $@
+
+$(DOSDP_LABEL_ONTOLOGY): $(EDIT_PREPROCESSED) $(DOSDP_LABEL_OVERRIDES) $(TMPDIR)/dosdp-label-override-terms.txt
+	$(ROBOT) remove -i $(EDIT_PREPROCESSED) --term-file $(TMPDIR)/dosdp-label-override-terms.txt \
+		--select self --axioms annotation --signature true \
+		template --template $(DOSDP_LABEL_OVERRIDES) --merge-after \
+		convert -f ofn -o $@
+
+$(DOSDP_OWL_FILES_DEFAULT): $(DOSDP_LABEL_ONTOLOGY) $(DOSDP_TSV_FILES_DEFAULT) $(ALL_PATTERN_FILES)
+	if [ "${DOSDP_PATTERN_NAMES_DEFAULT}" ]; then $(DOSDPT) generate --catalog=$(CATALOG) \
+    --infile=$(PATTERNDIR)/data/default/ --template=$(PATTERNDIR)/dosdp-patterns --batch-patterns="$(DOSDP_PATTERN_NAMES_DEFAULT)" \
+    --ontology=$(DOSDP_LABEL_ONTOLOGY) --obo-prefixes=true --outfile=$(PATTERNDIR)/data/default; fi
+
+$(DOSDP_OWL_FILES_AUTOMATIC): $(DOSDP_LABEL_ONTOLOGY) $(DOSDP_TSV_FILES_AUTOMATIC) $(ALL_PATTERN_FILES)
+	if [ "${DOSDP_PATTERN_NAMES_AUTOMATIC}" ]; then $(DOSDPT) generate --catalog=$(CATALOG) \
+    --infile=$(PATTERNDIR)/data/automatic --template=$(PATTERNDIR)/dosdp-patterns/ --batch-patterns="$(DOSDP_PATTERN_NAMES_AUTOMATIC)" \
+    --ontology=$(DOSDP_LABEL_ONTOLOGY) --obo-prefixes=true --outfile=$(PATTERNDIR)/data/automatic; fi
+
 ../patterns/dosdp-patterns/README.md: .FORCE
 	python ../scripts/patterns_create_overview.py "../patterns/dosdp-patterns|../patterns/dosdp-dev" $@
 
@@ -546,3 +606,21 @@ pattern_readmes: ../patterns/dosdp-patterns/README.md
 
 .PHONY: upheno_test
 test: $(TMPDIR)/pattern_schema_checks_dev ../patterns/pattern-simple.owl
+
+# The phenotype root check needs the inferred hierarchy: pattern classes only carry
+# equivalence axioms, so on the asserted edit file nearly every class fails (#1011).
+# reason_test keeps its reasoned output so the check does not reason a second time.
+EDIT_REASONED = $(TMPDIR)/$(ONT)-preprocess-reasoned.owl
+
+$(EDIT_REASONED): $(EDIT_PREPROCESSED)
+	$(ROBOT) reason --input $< --reasoner $(REASONER) --equivalent-classes-allowed all \
+		--exclude-tautologies structural --output $@
+
+reason_test: $(EDIT_REASONED)
+	echo "Reasoning $(EDIT_PREPROCESSED) succeeded."
+
+.PHONY: phenotype_root_test
+phenotype_root_test: $(EDIT_REASONED) | $(REPORTDIR)
+	$(ROBOT) verify -i $< --queries ../sparql/upheno-no-phenotype-root-violation.sparql -O $(REPORTDIR)
+
+test: phenotype_root_test
