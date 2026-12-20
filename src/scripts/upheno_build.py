@@ -592,7 +592,8 @@ def external_exact_matches(curated, lexical, label_matches_only=True):
     two terms with another predicate, or exact-matches either term to a different term of the
     other's ontology.
 
-    Returns (DataFrame of subject_id, object_id, source; DataFrame of contradicted lexical pairs)."""
+    Returns (DataFrame of subject_id, object_id, source, mapping_justification;
+    DataFrame of contradicted lexical pairs)."""
     prefix = lambda curie: curie.split(":")[0]
     frames = []
     curated_predicates = defaultdict(set)  # (a, b) sorted -> predicates
@@ -604,7 +605,8 @@ def external_exact_matches(curated, lexical, label_matches_only=True):
             if p == "skos:exactMatch":
                 curated_exact[s].add(o)
                 curated_exact[o].add(s)
-        frames.append(df[df["predicate_id"] == "skos:exactMatch"].assign(source=external_source(path)))
+        frames.append(df[df["predicate_id"] == "skos:exactMatch"].assign(
+            source=external_source(path), mapping_justification="semapv:ManualMappingCuration"))
 
     def contradicted(s, o):
         predicates = curated_predicates.get(tuple(sorted((s, o))), set())
@@ -623,9 +625,10 @@ def external_exact_matches(curated, lexical, label_matches_only=True):
         df = df[df["predicate_id"] == "skos:exactMatch"]
         mask = [contradicted(s, o) for s, o in zip(df["subject_id"], df["object_id"])]
         rejected.append(df[mask].assign(source=external_source(path)))
-        frames.append(df[[not m for m in mask]].assign(source=external_source(path)))
+        frames.append(df[[not m for m in mask]].assign(
+            source=external_source(path), mapping_justification="semapv:LexicalMatching"))
     columns = ["subject_id", "object_id", "source"]
-    exact = pd.concat(frames)[columns] if frames else pd.DataFrame(columns=columns)
+    exact = pd.concat(frames)[columns + ["mapping_justification"]] if frames else pd.DataFrame(columns=columns + ["mapping_justification"])
     rejected = pd.concat(rejected)[columns] if rejected else pd.DataFrame(columns=columns)
     return exact, rejected
 
@@ -654,6 +657,35 @@ def lexical_matches_contradicted_by(df_cross, df_external):
     if df_cross.empty:
         return pd.Series([], dtype=bool)
     return df_cross.apply(contradicted, axis=1)
+
+
+@upheno.command()
+@click.option("--cross-species-mapping", type=click.Path(exists=True), required=True)
+@click.option("--curated-mapping", type=click.Path(exists=True), multiple=True,
+              help="Curated external SSSOM set (src/mappings/external); repeatable")
+@click.option("--lexical-mapping", type=click.Path(exists=True), multiple=True,
+              help="Lexical external SSSOM set (src/mappings/external); repeatable")
+@click.option("--label-matches-only/--all-exact-matches", default=True,
+              help="Only use lexical exact matches between two term labels (not synonyms)")
+@click.option("--output", type=click.Path(), required=True)
+def add_cross_species_mappings(cross_species_mapping, curated_mapping, lexical_mapping, label_matches_only, output):
+    """Add the exact matches of external mapping sets to the cross-species mappings that
+    create-upheno-groupings reads (see external_exact_matches for which ones). They replace our
+    own purely lexical matches that link one of their terms to a different term of the partner's
+    ontology; logically backed edges and edges to other ontologies stay."""
+    df_cross = pd.read_csv(cross_species_mapping, sep="\t", dtype=str, comment="#")
+    df_external, df_rejected = external_exact_matches(curated_mapping, lexical_mapping, label_matches_only)
+    click.echo(f"Skipping {len(df_rejected)} lexical external matches that a curated set contradicts")
+    dropped = lexical_matches_contradicted_by(df_cross, df_external).values
+    click.echo(f"Dropping {int(dropped.sum())} of our lexical cross-species edges that an external match contradicts")
+    df_cross = df_cross[~dropped]
+    known = set(zip(df_cross["subject_id"], df_cross["object_id"]))
+    known |= {(o, s) for s, o in known}
+    df_new = df_external[[(s, o) not in known for s, o in zip(df_external["subject_id"], df_external["object_id"])]]
+    df_new = df_new.drop_duplicates(subset=["subject_id", "object_id"])
+    df_new = df_new[["subject_id", "object_id", "mapping_justification"]].assign(predicate_id="semapv:crossSpeciesExactMatch")
+    click.echo(f"Adding {len(df_new)} of {len(df_external)} external exact matches")
+    pd.concat([df_cross, df_new]).to_csv(output, sep="\t", index=False)
 
 
 @upheno.command()

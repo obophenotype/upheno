@@ -69,8 +69,8 @@ $(MAPPINGDIR)/uberon.sssom.tsv: .FORCE
 	wget -nv $(UBERON_SSSOM_URL) -O $@.tmp && mv $@.tmp $@
 endif
 
-# External mapping sets (see $(MAPPINGDIR)/external/README.md), evidence for the harmonisation
-# report. Curated sets are used as they are; exact matches of lexical sets only where no curated
+# External mapping sets (see $(MAPPINGDIR)/external/README.md): extra input to the grouping
+# pipeline and evidence for the harmonisation report. Curated sets are used as they are; exact matches of lexical sets only where no curated
 # set contradicts them. Refreshed with MIR=true, otherwise the committed copy is used.
 EXTERNAL_CURATED_MAPPINGS = $(MAPPINGDIR)/external/mp-hp-mgi-all.sssom.tsv
 EXTERNAL_LEXICAL_MAPPINGS = $(MAPPINGDIR)/external/mp-hp-mgi-lex.sssom.tsv
@@ -143,11 +143,20 @@ custom_reports: $(REPORTDIR)/upheno-associated-entities.csv \
 $(TMPDIR)/upheno-subclasses.csv: #upheno.owl
 	$(ROBOT) query -f csv -i upheno.owl --query ../sparql/metadata.sparql $@
 
-# Generate grouping classes for cases where no EQ exists
+# Generate grouping classes for cases where no EQ exists. The cross-species input gets MGI's exact
+# MP-HP matches (#1013): the curated ones, and the lexical label-to-label ones the curated set
+# does not contradict. They replace our purely lexical matches that link one of their terms to
+# a different term.
 .PHONY: update_manual_alignments
-update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv
-	python3 ../scripts/upheno_build.py create-upheno-groupings \
+update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv $(EXTERNAL_MAPPINGS)
+	python3 ../scripts/upheno_build.py add-cross-species-mappings \
 		--cross-species-mapping $(MAPPINGDIR)/upheno-cross-species.sssom.tsv \
+		$(foreach f,$(EXTERNAL_CURATED_MAPPINGS),--curated-mapping $(f)) \
+		$(foreach f,$(EXTERNAL_LEXICAL_MAPPINGS),--lexical-mapping $(f)) \
+		--label-matches-only \
+		--output $(TMPDIR)/upheno-cross-species-for-groupings.sssom.tsv
+	python3 ../scripts/upheno_build.py create-upheno-groupings \
+		--cross-species-mapping $(TMPDIR)/upheno-cross-species-for-groupings.sssom.tsv \
 		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent.sssom.tsv \
 		--upheno-subclasses $(TMPDIR)/upheno-subclasses.csv \
 		--start-id 7000000 \
