@@ -573,19 +573,14 @@ def place_upheno_groupings(ontology, mappings, groupings):
     df_groupings.to_csv(groupings, sep="\t", index=False)
     click.echo(f"{added} computed parents on {groupings_with} grouping classes.")
 
-def read_external_mappings(path, label_matches_only=False):
-    """An external SSSOM set (src/mappings/external) as subject_id, predicate_id, object_id.
-
-    With label_matches_only, keep only the rows whose match fields say term label on both
-    sides (MGI's lexical set records which label or synonym matched)."""
+def read_external_mappings(path):
+    """An external SSSOM set (MGI's, mirrored into src/mappings) as subject_id, predicate_id,
+    object_id. Every row counts, whichever label or synonym a lexical match came from."""
     df = pd.read_csv(path, sep="\t", dtype=str, comment="#")
-    if label_matches_only and {"subject_match_field", "object_match_field"} <= set(df.columns):
-        df = df[df["subject_match_field"].str.endswith("term label", na=False)
-                & df["object_match_field"].str.endswith("term label", na=False)]
-    return df[["subject_id", "predicate_id", "object_id"]]
+    return df[["subject_id", "predicate_id", "object_id"]].dropna()
 
 
-def external_exact_matches(curated, lexical, label_matches_only=True):
+def external_exact_matches(curated, lexical):
     """Exact matches from external sets: all exact matches of the curated sets, plus the exact
     matches of the lexical sets that the curated sets do not contradict. A curated set
     contradicts a lexical pair it does not have as an exact match itself when it maps the same
@@ -605,7 +600,8 @@ def external_exact_matches(curated, lexical, label_matches_only=True):
             if p == "skos:exactMatch":
                 curated_exact[s].add(o)
                 curated_exact[o].add(s)
-        frames.append(df[df["predicate_id"] == "skos:exactMatch"].assign(
+        frames.append(df[df["predicate_id"] == "skos:exactMatch"].drop_duplicates(
+            subset=["subject_id", "object_id"]).assign(
             source=external_source(path), mapping_justification="semapv:ManualMappingCuration"))
 
     def contradicted(s, o):
@@ -621,8 +617,9 @@ def external_exact_matches(curated, lexical, label_matches_only=True):
 
     rejected = []
     for path in lexical:
-        df = read_external_mappings(path, label_matches_only)
-        df = df[df["predicate_id"] == "skos:exactMatch"]
+        df = read_external_mappings(path)
+        # One row per matched label or synonym, so the same pair can come several times
+        df = df[df["predicate_id"] == "skos:exactMatch"].drop_duplicates(subset=["subject_id", "object_id"])
         mask = [contradicted(s, o) for s, o in zip(df["subject_id"], df["object_id"])]
         rejected.append(df[mask].assign(source=external_source(path)))
         frames.append(df[[not m for m in mask]].assign(
@@ -662,19 +659,17 @@ def lexical_matches_contradicted_by(df_cross, df_external):
 @upheno.command()
 @click.option("--cross-species-mapping", type=click.Path(exists=True), required=True)
 @click.option("--curated-mapping", type=click.Path(exists=True), multiple=True,
-              help="Curated external SSSOM set (src/mappings/external); repeatable")
+              help="Curated external SSSOM set (e.g. mp-hp-mgi-all); repeatable")
 @click.option("--lexical-mapping", type=click.Path(exists=True), multiple=True,
-              help="Lexical external SSSOM set (src/mappings/external); repeatable")
-@click.option("--label-matches-only/--all-exact-matches", default=True,
-              help="Only use lexical exact matches between two term labels (not synonyms)")
+              help="Lexical external SSSOM set (e.g. mp-hp-mgi-lex); repeatable")
 @click.option("--output", type=click.Path(), required=True)
-def add_cross_species_mappings(cross_species_mapping, curated_mapping, lexical_mapping, label_matches_only, output):
+def add_cross_species_mappings(cross_species_mapping, curated_mapping, lexical_mapping, output):
     """Add the exact matches of external mapping sets to the cross-species mappings that
     create-upheno-groupings reads (see external_exact_matches for which ones). They replace our
     own purely lexical matches that link one of their terms to a different term of the partner's
     ontology; logically backed edges and edges to other ontologies stay."""
     df_cross = pd.read_csv(cross_species_mapping, sep="\t", dtype=str, comment="#")
-    df_external, df_rejected = external_exact_matches(curated_mapping, lexical_mapping, label_matches_only)
+    df_external, df_rejected = external_exact_matches(curated_mapping, lexical_mapping)
     click.echo(f"Skipping {len(df_rejected)} lexical external matches that a curated set contradicts")
     dropped = lexical_matches_contradicted_by(df_cross, df_external).values
     click.echo(f"Dropping {int(dropped.sum())} of our lexical cross-species edges that an external match contradicts")
@@ -691,9 +686,9 @@ def add_cross_species_mappings(cross_species_mapping, curated_mapping, lexical_m
 @upheno.command()
 @click.option("--cross-species-mapping", type=click.Path(exists=True), required=True)
 @click.option("--curated-mapping", type=click.Path(exists=True), multiple=True,
-              help="Curated external SSSOM set (src/mappings/external); repeatable")
+              help="Curated external SSSOM set (e.g. mp-hp-mgi-all); repeatable")
 @click.option("--lexical-mapping", type=click.Path(exists=True), multiple=True,
-              help="Lexical external SSSOM set (src/mappings/external); repeatable")
+              help="Lexical external SSSOM set (e.g. mp-hp-mgi-lex); repeatable")
 @click.option("--species-independent-mapping", type=click.Path(exists=True), multiple=True, required=True,
               help="SSSOM set mapping species terms to uPheno classes; repeatable")
 @click.option("--dosdp-data-directory", type=click.Path(exists=True), required=True,
@@ -701,12 +696,10 @@ def add_cross_species_mappings(cross_species_mapping, curated_mapping, lexical_m
 @click.option("--patterns-directory", type=click.Path(exists=True), multiple=True, required=True)
 @click.option("--labels-ontology", type=click.Path(exists=True), multiple=True,
               help="OFN files to take labels from (merged import, definitions, components)")
-@click.option("--label-matches-only/--all-exact-matches", default=True,
-              help="Only use lexical exact matches between two term labels (not synonyms)")
 @click.option("--output", type=click.Path(), required=True)
 def report_harmonisation(cross_species_mapping, curated_mapping, lexical_mapping, species_independent_mapping,
                          dosdp_data_directory, patterns_directory, labels_ontology,
-                         label_matches_only, output):
+                         output):
     """Report harmonisation opportunities between species phenotype ontologies.
 
     split_placement: an exact cross-species pair (ours or external) whose two terms sit under
@@ -760,7 +753,7 @@ def report_harmonisation(cross_species_mapping, curated_mapping, lexical_mapping
     for s, o, j in zip(df_cross["subject_id"], df_cross["object_id"], df_cross["mapping_justification"]):
         if not s.startswith("UPHENO:") and not o.startswith("UPHENO:"):
             sources[tuple(sorted((s, o)))].add(f"upheno:{j.replace('semapv:', '')}")
-    df_external, df_rejected = external_exact_matches(curated_mapping, lexical_mapping, label_matches_only)
+    df_external, df_rejected = external_exact_matches(curated_mapping, lexical_mapping)
     for s, o, source in zip(df_external["subject_id"], df_external["object_id"], df_external["source"]):
         sources[tuple(sorted((s, o)))].add(source)
     click.echo(f"{len(df_external)} external exact matches; {len(df_rejected)} lexical ones dropped "

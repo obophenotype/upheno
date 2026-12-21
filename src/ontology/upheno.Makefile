@@ -69,20 +69,18 @@ $(MAPPINGDIR)/uberon.sssom.tsv: .FORCE
 	wget -nv $(UBERON_SSSOM_URL) -O $@.tmp && mv $@.tmp $@
 endif
 
-# External mapping sets (see $(MAPPINGDIR)/external/README.md): extra input to the grouping
-# pipeline and evidence for the harmonisation report. Curated sets are used as they are; exact matches of lexical sets only where no curated
-# set contradicts them. Refreshed with MIR=true, otherwise the committed copy is used.
-EXTERNAL_CURATED_MAPPINGS = $(MAPPINGDIR)/external/mp-hp-mgi-all.sssom.tsv
-EXTERNAL_LEXICAL_MAPPINGS = $(MAPPINGDIR)/external/mp-hp-mgi-lex.sssom.tsv
+# MGI's MP-HP mapping sets, mirrored by ODK (mp-hp-mgi-all, mp-hp-mgi-lex in upheno-odk.yaml):
+# extra input to the grouping pipeline and evidence for the harmonisation report. Every exact
+# match of the curated set counts, and every exact match of the lexical set that the curated set
+# does not contradict.
+EXTERNAL_CURATED_MAPPINGS = $(MAPPINGDIR)/mp-hp-mgi-all.sssom.tsv
+EXTERNAL_LEXICAL_MAPPINGS = $(MAPPINGDIR)/mp-hp-mgi-lex.sssom.tsv
 EXTERNAL_MAPPINGS = $(EXTERNAL_CURATED_MAPPINGS) $(EXTERNAL_LEXICAL_MAPPINGS)
-MGI_MAPPINGS_URL = https://raw.githubusercontent.com/mapping-commons/mh_mapping_initiative/master/mappings
 
+# ODK's mirror rule has no prerequisites, so with MIR=true it only downloads a missing file.
+# .FORCE makes MIR=true refresh them, as for uberon.sssom.tsv above.
 ifeq ($(MIR),true)
-$(MAPPINGDIR)/external/mp-hp-mgi-all.sssom.tsv: .FORCE
-	wget -nv $(MGI_MAPPINGS_URL)/mp_hp_mgi_all.sssom.tsv -O $@.tmp && mv $@.tmp $@
-
-$(MAPPINGDIR)/external/mp-hp-mgi-lex.sssom.tsv: .FORCE
-	wget -nv $(MGI_MAPPINGS_URL)/mp_hp_mgi_lex.tsv -O $@.tmp && mv $@.tmp $@
+$(EXTERNAL_MAPPINGS): .FORCE
 endif
 
 $(REPORTDIR)/%_phenotype_data.csv: $(MIRRORDIR)/%.owl $(SPARQLDIR)/%_phenotypes.sparql
@@ -144,8 +142,8 @@ $(TMPDIR)/upheno-subclasses.csv: #upheno.owl
 	$(ROBOT) query -f csv -i upheno.owl --query ../sparql/metadata.sparql $@
 
 # Generate grouping classes for cases where no EQ exists. The cross-species input gets MGI's exact
-# MP-HP matches (#1013): the curated ones, and the lexical label-to-label ones the curated set
-# does not contradict. They replace our purely lexical matches that link one of their terms to
+# MP-HP matches (#1013): the curated ones, and the lexical ones the curated set does not
+# contradict. They replace our purely lexical matches that link one of their terms to
 # a different term.
 .PHONY: update_manual_alignments
 update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv $(EXTERNAL_MAPPINGS)
@@ -153,7 +151,6 @@ update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv $(EXTERNAL_MAPPINGS)
 		--cross-species-mapping $(MAPPINGDIR)/upheno-cross-species.sssom.tsv \
 		$(foreach f,$(EXTERNAL_CURATED_MAPPINGS),--curated-mapping $(f)) \
 		$(foreach f,$(EXTERNAL_LEXICAL_MAPPINGS),--lexical-mapping $(f)) \
-		--label-matches-only \
 		--output $(TMPDIR)/upheno-cross-species-for-groupings.sssom.tsv
 	python3 ../scripts/upheno_build.py create-upheno-groupings \
 		--cross-species-mapping $(TMPDIR)/upheno-cross-species-for-groupings.sssom.tsv \
@@ -185,7 +182,6 @@ harmonisation_report: $(EXTERNAL_MAPPINGS) | $(REPORTDIR)
 		--patterns-directory $(PATTERNDIR)/dosdp-dev --patterns-directory $(PATTERNDIR)/dosdp-patterns-curated \
 		--labels-ontology $(IMPORTDIR)/merged_import.owl --labels-ontology $(PATTERNDIR)/definitions.owl \
 		--labels-ontology $(COMPONENTSDIR)/upheno-manual-curation.owl \
-		--label-matches-only \
 		--output $(REPORTDIR)/upheno-harmonisation-opportunities.tsv
 
 # Compute grouping parents (#1053) from the last build, not from upheno.obo directly. The release
