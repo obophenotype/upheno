@@ -69,20 +69,17 @@ $(MAPPINGDIR)/uberon.sssom.tsv: .FORCE
 	wget -nv $(UBERON_SSSOM_URL) -O $@.tmp && mv $@.tmp $@
 endif
 
-# External mapping sets (see $(MAPPINGDIR)/external/README.md), evidence for the harmonisation
-# report. Curated sets are used as they are; exact matches of lexical sets only where no curated
-# set contradicts them. Refreshed with MIR=true, otherwise the committed copy is used.
-EXTERNAL_CURATED_MAPPINGS = $(MAPPINGDIR)/external/mp-hp-mgi-all.sssom.tsv
-EXTERNAL_LEXICAL_MAPPINGS = $(MAPPINGDIR)/external/mp-hp-mgi-lex.sssom.tsv
+# MGI's MP-HP mapping sets, mirrored by ODK (mp-hp-mgi-all, mp-hp-mgi-lex in upheno-odk.yaml):
+# evidence for the harmonisation report. Every exact match of the curated set counts, and every
+# exact match of the lexical set that the curated set does not contradict.
+EXTERNAL_CURATED_MAPPINGS = $(MAPPINGDIR)/mp-hp-mgi-all.sssom.tsv
+EXTERNAL_LEXICAL_MAPPINGS = $(MAPPINGDIR)/mp-hp-mgi-lex.sssom.tsv
 EXTERNAL_MAPPINGS = $(EXTERNAL_CURATED_MAPPINGS) $(EXTERNAL_LEXICAL_MAPPINGS)
-MGI_MAPPINGS_URL = https://raw.githubusercontent.com/mapping-commons/mh_mapping_initiative/master/mappings
 
+# ODK's mirror rule has no prerequisites, so with MIR=true it only downloads a missing file.
+# .FORCE makes MIR=true refresh them, as for uberon.sssom.tsv above.
 ifeq ($(MIR),true)
-$(MAPPINGDIR)/external/mp-hp-mgi-all.sssom.tsv: .FORCE
-	wget -nv $(MGI_MAPPINGS_URL)/mp_hp_mgi_all.sssom.tsv -O $@.tmp && mv $@.tmp $@
-
-$(MAPPINGDIR)/external/mp-hp-mgi-lex.sssom.tsv: .FORCE
-	wget -nv $(MGI_MAPPINGS_URL)/mp_hp_mgi_lex.tsv -O $@.tmp && mv $@.tmp $@
+$(EXTERNAL_MAPPINGS): .FORCE
 endif
 
 $(REPORTDIR)/%_phenotype_data.csv: $(MIRRORDIR)/%.owl $(SPARQLDIR)/%_phenotypes.sparql
@@ -176,7 +173,6 @@ harmonisation_report: $(EXTERNAL_MAPPINGS) | $(REPORTDIR)
 		--patterns-directory $(PATTERNDIR)/dosdp-dev --patterns-directory $(PATTERNDIR)/dosdp-patterns-curated \
 		--labels-ontology $(IMPORTDIR)/merged_import.owl --labels-ontology $(PATTERNDIR)/definitions.owl \
 		--labels-ontology $(COMPONENTSDIR)/upheno-manual-curation.owl \
-		--label-matches-only \
 		--output $(REPORTDIR)/upheno-harmonisation-opportunities.tsv
 
 # Compute grouping parents (#1053) from the last build, not from upheno.obo directly. The release
