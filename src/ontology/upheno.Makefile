@@ -69,6 +69,41 @@ $(MAPPINGDIR)/uberon.sssom.tsv: .FORCE
 	wget -nv $(UBERON_SSSOM_URL) -O $@.tmp && mv $@.tmp $@
 endif
 
+# MGI's MP-HP mapping sets, mirrored by ODK (mp-hp-mgi-all, mp-hp-mgi-lex in upheno-odk.yaml):
+# evidence for the harmonisation report. Every exact match of the curated set counts, and every
+# exact match of the lexical set that the curated set does not contradict.
+EXTERNAL_CURATED_MAPPINGS = $(MAPPINGDIR)/mp-hp-mgi-all.sssom.tsv
+EXTERNAL_LEXICAL_MAPPINGS = $(MAPPINGDIR)/mp-hp-mgi-lex.sssom.tsv
+EXTERNAL_MAPPINGS = $(EXTERNAL_CURATED_MAPPINGS) $(EXTERNAL_LEXICAL_MAPPINGS)
+
+MGI_MAPPINGS_URL = https://raw.githubusercontent.com/mapping-commons/mh_mapping_initiative/master/mappings
+
+# Every target reads the committed copies; only `make refresh_mgi_mappings` downloads them again
+# (MIR=true alone does not, as ODK's mirror rule has no prerequisites).
+.PHONY: refresh_mgi_mappings
+refresh_mgi_mappings:
+	$(MAKE) MIR=true MGI_REFRESH=true $(EXTERNAL_MAPPINGS)
+
+ifeq ($(MGI_REFRESH),true)
+$(EXTERNAL_MAPPINGS): .FORCE
+endif
+
+# Replace ODK's mirror recipes, which wget straight onto the tracked file (a failed download
+# leaves it empty). URLs as in mirror_from in upheno-odk.yaml.
+ifeq ($(MIR),true)
+$(MAPPINGDIR)/mp-hp-mgi-all.sssom.tsv:
+	wget -nv $(MGI_MAPPINGS_URL)/mp_hp_mgi_all.sssom.tsv -O $@.tmp && mv $@.tmp $@
+
+$(MAPPINGDIR)/mp-hp-mgi-lex.sssom.tsv:
+	wget -nv $(MGI_MAPPINGS_URL)/mp_hp_mgi_lex.tsv -O $@.tmp && mv $@.tmp $@
+endif
+
+# sssom-cli would rewrite the mirrored files (column order, header, sort), so normalize_mappings
+# leaves them as MGI publishes them. validate_mappings still checks them.
+MIRRORED_MAPPINGS = mp-hp-mgi-all mp-hp-mgi-lex
+normalize_mappings:
+	$(MAKE_FAST) $(foreach n,$(filter-out $(MIRRORED_MAPPINGS),$(MAPPINGS)),normalize-sssom-$(n))
+
 $(REPORTDIR)/%_phenotype_data.csv: $(MIRRORDIR)/%.owl $(SPARQLDIR)/%_phenotypes.sparql
 	$(ROBOT) query -f csv -i $< --query $(SPARQLDIR)/$*_phenotypes.sparql $@
 
@@ -139,6 +174,29 @@ update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv
 		--non-eq-alignments $(TEMPLATEDIR)/upheno-ssspo-alignments-no-eq.tsv \
 		--non-eq-species-independent-mapping $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv
 	$(MAKE) place_groupings
+	$(MAKE) harmonisation_report
+
+# Harmonisation opportunities (#1047, #1048): exact cross-species pairs (ours, MGI's curated and
+# lexical sets, see the source column) whose terms sit under different uPheno classes, how their
+# EQs differ, and our lexical matches that an external exact match contradicts. A worklist for
+# fixing EQs upstream or placements through upheno-species-independent-manual.sssom.tsv, not
+# applied by the pipeline. Like place_groupings, it reads the files as they are and rebuilds
+# none of them; refresh the MGI sets with refresh_mgi_mappings first. The report is committed,
+# it is the worklist the two issues point at.
+.PHONY: harmonisation_report
+harmonisation_report: $(EXTERNAL_MAPPINGS) | $(REPORTDIR)
+	test -f $(IMPORTDIR)/merged_import.owl
+	python3 ../scripts/upheno_build.py report-harmonisation \
+		--cross-species-mapping $(MAPPINGDIR)/upheno-cross-species.sssom.tsv \
+		$(foreach f,$(EXTERNAL_CURATED_MAPPINGS),--curated-mapping $(f)) \
+		$(foreach f,$(EXTERNAL_LEXICAL_MAPPINGS),--lexical-mapping $(f)) \
+		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent.sssom.tsv \
+		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv \
+		--dosdp-data-directory $(PATTERNDIR)/data \
+		--patterns-directory $(PATTERNDIR)/dosdp-dev --patterns-directory $(PATTERNDIR)/dosdp-patterns-curated \
+		--labels-ontology $(IMPORTDIR)/merged_import.owl --labels-ontology $(PATTERNDIR)/definitions.owl \
+		--labels-ontology $(COMPONENTSDIR)/upheno-manual-curation.owl \
+		--output $(REPORTDIR)/upheno-harmonisation-opportunities.tsv
 
 # Compute grouping parents (#1053) from the last build, not from upheno.obo directly. The release
 # is reduced: once a grouping G sits under X, reduce drops the members' asserted is_a X

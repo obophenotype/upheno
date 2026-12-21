@@ -10,7 +10,7 @@
 # More information: https://github.com/INCATools/ontology-development-kit/
 
 # Fingerprint of the configuration file when this Makefile was last generated
-CONFIG_HASH=                6a94f731ad7366783b365ffd1645408c80330fbb819e4534b3bb9ab54b633107
+CONFIG_HASH=                3d4d2e30cf278a9b2b3542a94f74537880099d6a5c53e19430711e6057cb82ea
 
 
 # ----------------------------------------
@@ -70,7 +70,7 @@ PATTERN_RELEASE_FILES=      $(PATTERNDIR)/definitions.owl $(PATTERNDIR)/pattern.
 MAPPINGDIR=                 ../mappings
 MAPPING_TESTER=             sssom validate
 SSSOMPY=                    sssom
-MAPPINGS=                   apo-go apo-oba apo-pato upheno-species-independent upheno-species-independent-eq upheno-species-independent-manual upheno-lexical upheno-cross-species nbo-go uberon 
+MAPPINGS=                   apo-go apo-oba apo-pato upheno-species-independent upheno-species-independent-eq upheno-species-independent-manual upheno-lexical upheno-cross-species nbo-go uberon mp-hp-mgi-all mp-hp-mgi-lex 
 MAPPING_RELEASE_FILES=      $(foreach n,$(MAPPINGS), $(MAPPINGDIR)/$(n).sssom.tsv)
 
 
@@ -233,7 +233,7 @@ all_subsets: $(SUBSET_FILES)
 # ----------------------------------------
 
 
-MAPPINGS =  apo-go apo-oba apo-pato upheno-species-independent upheno-species-independent-eq upheno-species-independent-manual upheno-lexical upheno-cross-species nbo-go uberon
+MAPPINGS =  apo-go apo-oba apo-pato upheno-species-independent upheno-species-independent-eq upheno-species-independent-manual upheno-lexical upheno-cross-species nbo-go uberon mp-hp-mgi-all mp-hp-mgi-lex
 
 
 MAPPING_FILES = $(foreach p, $(MAPPINGS), $(MAPPINGDIR)/$(p).sssom.tsv)
@@ -1061,6 +1061,16 @@ $(MAPPINGDIR)/nbo-go.sssom.tsv:
 # This mappingset is manually curated, so we only check that the file actually exists.
 $(MAPPINGDIR)/uberon.sssom.tsv:
 	test -f $@
+
+ifeq ($(MIR),true)
+$(MAPPINGDIR)/mp-hp-mgi-all.sssom.tsv:
+	wget "https://raw.githubusercontent.com/mapping-commons/mh_mapping_initiative/master/mappings/mp_hp_mgi_all.sssom.tsv" -O $@
+endif
+
+ifeq ($(MIR),true)
+$(MAPPINGDIR)/mp-hp-mgi-lex.sssom.tsv:
+	wget "https://raw.githubusercontent.com/mapping-commons/mh_mapping_initiative/master/mappings/mp_hp_mgi_lex.tsv" -O $@
+endif
 
 # ----------------------------------------
 # Release artefacts: export formats
