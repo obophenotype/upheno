@@ -46,7 +46,7 @@ jobs:
         env:
           DEFAULT_BRANCH: master
           ROBOT_JAVA_ARGS: -Xmx12G
-        # QC runs on the edit file only (see robot_report in upheno-odk.yaml); release
+        # QC runs on the edit file only (see robot: report: in upheno-odk.yaml); release
         # assets like upheno-base.owl are too big to build on a standard runner.
         run: cd src/ontology && make IMP=false MIR=false test
 

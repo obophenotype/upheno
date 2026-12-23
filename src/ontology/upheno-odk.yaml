@@ -3,6 +3,12 @@ title: "Unified Phenotype Ontology"
 github_org: obophenotype
 git_main_branch: master
 repo: upheno
+public_release: github
+# qc.yml is hand-written (merged import from the latest release, DOSDP assembly), so ODK
+# must not manage it; docs.yml is hand-written too and ODK leaves it alone without a
+# documentation section.
+workflows:
+  - docs
 report_fail_on: none
 use_dosdps: TRUE
 dosdp_tools_options: "--obo-prefixes=true"
@@ -307,12 +313,6 @@ export_formats:
   - owl
   - obo
   - json
-robot_plugins:
-  plugins:
-    - name: upheno
-      mirror_from: https://github.com/monarch-initiative/monarch-robot-plugins/releases/latest/download/monarch-robot-extensions.jar
-    - name: sssom
-      mirror_from: https://github.com/gouttegd/sssom-java/releases/download/sssom-java-0.9.0/sssom-robot-plugin-0.9.0.jar
 import_group:
   use_base_merging: TRUE
   base_merge_drop_equivalent_class_axioms: TRUE
@@ -364,7 +364,6 @@ import_group:
     - rdfs:label
     - owl:deprecated
     - IAO:0000115
-  mirror_max_time_download: 400
   products:
     - id: bfo
       make_base: TRUE
@@ -471,16 +470,20 @@ pattern_pipelines_group:
   products:
     - id: automatic
       dosdp_tools_options: "--obo-prefixes=true"
-robot_report:
-  release_reports: true
-  fail_on : None
-  use_labels : false
-  custom_profile : true
-  sparql_test_on:
-    - edit
-  report_on : []
-  custom_sparql_checks :
-    - owldef-self-reference
-    - iri-range
-    - upheno-label-obsolete
-    - upheno-deprecated-reference
+robot:
+  plugins:
+    - name: upheno
+      mirror_from: https://github.com/monarch-initiative/monarch-robot-plugins/releases/latest/download/monarch-robot-extensions.jar
+  report:
+    release_reports: true
+    fail_on : None
+    use_labels : false
+    custom_profile : true
+    sparql_test_on:
+      - edit
+    report_on : []
+    custom_sparql_checks :
+      - owldef-self-reference
+      - iri-range
+      - upheno-label-obsolete
+      - upheno-deprecated-reference

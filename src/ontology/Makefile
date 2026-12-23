@@ -12,7 +12,7 @@
 
 
 # Fingerprint of the configuration file when this Makefile was last generated
-CONFIG_HASH               = 6a94f731ad7366783b365ffd1645408c80330fbb819e4534b3bb9ab54b633107
+CONFIG_HASH               = cb054c7c39a5362fdd8af686411126edab628fc6103da562c6a40cb18ffe787e
 
 # ----------------------------------------
 # Common variables
@@ -144,7 +144,7 @@ config_check:
 	fi
 
 .PHONY: test
-test: odkversion validate_idranges dosdp_validation \
+test: odkversion validate_idranges dosdp_validation validate_mappings \
       reason_test sparql_test robot_reports \
       $(REPORTDIR)/validate_profile_owl2dl_$(ONT).owl.txt
 	@echo "INFO: Finished running all tests successfully."
@@ -182,7 +182,7 @@ export ROBOT_PLUGINS_DIRECTORY=$(TMPDIR)/plugins
 custom_robot_plugins:
 
 .PHONY: extra_robot_plugins
-extra_robot_plugins:  $(ROBOT_PLUGINS_DIRECTORY)/upheno.jar  $(ROBOT_PLUGINS_DIRECTORY)/sssom.jar 
+extra_robot_plugins:  $(ROBOT_PLUGINS_DIRECTORY)/upheno.jar 
 
 # Install all ROBOT plugins to the runtime plugins directory
 .PHONY: all_robot_plugins
@@ -202,9 +202,6 @@ $(ROBOT_PLUGINS_DIRECTORY)/%.jar:
 # Additional rules for plugins defined in the ODK configuration
 $(ROBOT_PLUGINS_DIRECTORY)/upheno.jar:
 	curl --location --output $@ https://github.com/monarch-initiative/monarch-robot-plugins/releases/latest/download/monarch-robot-extensions.jar
-
-$(ROBOT_PLUGINS_DIRECTORY)/sssom.jar:
-	curl --location --output $@ https://github.com/gouttegd/sssom-java/releases/download/sssom-java-0.9.0/sssom-robot-plugin-0.9.0.jar
 
 # Extra Python packages
 # ----------------------------------------
@@ -1011,7 +1008,7 @@ no-mirror-recreate-%:
 # SSSOM mappings sets
 # ----------------------------------------
 
-MAPPINGS               = apo-go apo-oba apo-pato upheno-species-independent upheno-species-independent-eq upheno-species-independent-manual upheno-lexical upheno-cross-species nbo-go uberon
+MAPPINGS               = apo-go apo-oba apo-pato upheno-species-independent upheno-species-independent-eq upheno-species-independent-manual upheno-lexical upheno-cross-species nbo-go uberon mp-hp-mgi-all mp-hp-mgi-lex
 RELEASED_MAPPINGS      =
 MAPPING_FILES          = $(foreach m, $(MAPPINGS), $(MAPPINGDIR)/$(m).sssom.tsv)
 RELEASED_MAPPING_FILES = $(foreach m, $(RELEASED_MAPPINGS), $(MAPPINGDIR)/$(m).sssom.tsv)
@@ -1021,16 +1018,21 @@ SSSOMPY                = sssom
 .PHONY: all_mappings
 all_mappings: $(MAPPING_FILES)
 
-validate-sssom-%:
+check-sssom-%:
 	tsvalid $(MAPPINGDIR)/$*.sssom.tsv --comment "#"
 	$(MAPPING_TESTER) $(MAPPINGDIR)/$*.sssom.tsv
 
+validate-sssom-%:
+	sssom-cli --no-stdout $(MAPPINGDIR)/$*.sssom.tsv
+
+.PHONY: validate_mappings
 validate_mappings:
 	$(MAKE_FAST) $(foreach n, $(MAPPINGS), validate-sssom-$(n))
 
 normalize-sssom-%:
 	sssom-cli --output $(MAPPINGDIR)/$*.sssom.tsv $(MAPPINGDIR)/$*.sssom.tsv
 
+.PHONY: normalize_mappings
 normalize_mappings:
 	$(MAKE_FAST) $(foreach n, $(MAPPINGS), normalize-sssom-$(n))
 
@@ -1074,6 +1076,32 @@ $(MAPPINGDIR)/nbo-go.sssom.tsv:
 $(MAPPINGDIR)/uberon.sssom.tsv:
 	test -f $@
 
+ifeq ($(MIR),true)
+.PHONY: download-sssom-mp-hp-mgi-all
+download-sssom-mp-hp-mgi-all: | $(TMPDIR)
+	odk-helper download --output $(TMPDIR)/download-sssom-mp-hp-mgi-all.sssom.tsv \
+	                    --reference $(MAPPINGDIR)/mp-hp-mgi-all.sssom.tsv \
+	                    https://raw.githubusercontent.com/mapping-commons/mh_mapping_initiative/master/mappings/mp_hp_mgi_all.sssom.tsv
+
+$(MAPPINGDIR)/mp-hp-mgi-all.sssom.tsv: download-sssom-mp-hp-mgi-all
+	@if [ -f $(TMPDIR)/download-sssom-mp-hp-mgi-all.sssom.tsv ]; then \
+	        cp $(TMPDIR)/download-sssom-mp-hp-mgi-all.sssom.tsv $@ ; \
+	fi
+endif
+
+ifeq ($(MIR),true)
+.PHONY: download-sssom-mp-hp-mgi-lex
+download-sssom-mp-hp-mgi-lex: | $(TMPDIR)
+	odk-helper download --output $(TMPDIR)/download-sssom-mp-hp-mgi-lex.sssom.tsv \
+	                    --reference $(MAPPINGDIR)/mp-hp-mgi-lex.sssom.tsv \
+	                    https://raw.githubusercontent.com/mapping-commons/mh_mapping_initiative/master/mappings/mp_hp_mgi_lex.tsv
+
+$(MAPPINGDIR)/mp-hp-mgi-lex.sssom.tsv: download-sssom-mp-hp-mgi-lex
+	@if [ -f $(TMPDIR)/download-sssom-mp-hp-mgi-lex.sssom.tsv ]; then \
+	        cp $(TMPDIR)/download-sssom-mp-hp-mgi-lex.sssom.tsv $@ ; \
+	fi
+endif
+
 
 # ----------------------------------------
 # DOSDP templates/patterns
@@ -1112,15 +1140,21 @@ patterns dosdp: dosdp_validation $(PATTERNDIR)/pattern.owl $(PATTERNDIR)/definit
 .PHONY: download_patterns
 download_patterns: | $(TMPDIR)
 	mkdir -p $(TMPDIR)/dosdp
-	$(foreach url, $(EXTERNAL_PATTERN_URLS), \
-	          odk-helper download --output $(TMPDIR)/dosdp/$(notdir $(url)) \
-	                              --reference $(PATTERNDIR)/dosdp-patterns/$(notdir $(url)) \
-	                              $(url);)
+	@status=0 ; \
+	for url in $(EXTERNAL_PATTERN_URLS) ; do \
+	        odk-helper download --output $(TMPDIR)/dosdp/$${url##*/} \
+	                            --reference $(PATTERNDIR)/dosdp-patterns/$${url##*/} \
+	                            $$url || status=1 ; \
+	done ; \
+	if [ $$status -ne 0 ]; then \
+	        rm -f $(TMPDIR)/dosdp/*.info ; \
+	fi ; \
+	exit $$status
 
 .PHONY: update_patterns
 update_patterns: download_patterns
 	@for f in $$(find $(TMPDIR) -type f -path '$(TMPDIR)/dosdp/*.yaml') ; do \
-	        cp $$f $(PATTERNDIR)/dosdp-patterns ;
+	        cp $$f $(PATTERNDIR)/dosdp-patterns ; \
 	done
 
 ifeq ($(MIR),true)
@@ -1372,7 +1406,7 @@ $(ONT).obo: $(ONT).owl
 	                 --format obo $(OBO_FORMAT_OPTIONS) --output $@
 
 $(ONT).json: $(ONT).owl
-	$(ROBOT) annotate --input $< --ontology-iri $(ONTBASE)/$@ \
+	$(ROBOT) annotate --input $< --ontology-iri $(URIBASE)/$@ \
 	         $(ANNOTATE_ONTOLOGY_VERSION) \
 	         convert --check false --format json --output $@
 
@@ -1510,12 +1544,17 @@ show_release_assets:
 # Publication
 # ----------------------------------------
 
+GHVERSION = v$(VERSION)
+
 .PHONY: public_release
 public_release:
-	@echo "ERROR: No release management system configured (or system unsupported)."
-	@echo "       Fix your configuration or override this target with a custom"
-	@echo "       public release workflow in upheno.Makefile."
-	@false
+	@echo "Pushing public release $(GHVERSION) to GitHub..."
+	@echo "Assets to be pushed:"
+	@ls -alt $(RELEASED_ASSETS)
+	@gh release create $(GHVERSION) \
+	                   --title "$(VERSION) Release" \
+	                   --generate-notes \
+	                   $(RELEASED_ASSETS)
 
 
 # ----------------------------------------
@@ -1550,7 +1589,7 @@ validate_idranges:
 	        dicer-cli policy --assume-manchester --show-owlapi-error upheno-idranges.owl ; \
 	fi
 
-# Deprecated: Use 'sh run.sh odk update' without using the Makefile.
+# Deprecated: Use 'sh run.sh update_repo' without using the Makefile.
 .PHONY: update_repo
 update_repo:
 	odk update
@@ -1620,7 +1659,7 @@ help:
 	@echo "$$ODK_HELP_MESSAGE"
 
 define ODK_HELP_MESSAGE
-Usage: [IMAGE=(odklite|odkfull)] [ODK_DEBUG=yes] sh run.sh make [(MIR|IMP|IMP_LARGE|COMP|PAT)=(false|true)] command
+Usage: [ODK_IMAGE=(odklite|odkfull)] [ODK_DEBUG=yes] sh run.sh make [(MIR|IMP|IMP_LARGE|COMP|PAT)=(false|true)] command
 
    or: odkrun [--lite] [--debug] make [(MIR|IMP|IMP_LARGE|COMP|PAT)=(false|true)] command
 
@@ -1647,7 +1686,7 @@ Imports management:
 * no-mirror-refresh-imports:		Refresh all imports without downloading mirrors.
 * refresh-imports-excluding-large:	Refresh all imports and mirrors, but skipping the ones labelled
 					as 'is_large'.
-* mirror-%:				Refresh a single mirror.
+* $(MIRRORDIR)/%.owl:				Refresh a single mirror.
 
 DOSDP templates
 * dosdp:			Run the DOSDP patterns pipeline: Run tests, then build OWL files
@@ -1659,6 +1698,14 @@ DOSDP templates
 * update_patterns:		Pull updated patterns listed in dosdp-patterns/external.txt.
 * dosdp-matches-%:		Run the DOSDP matches/query pipeline as configured in your project.
 * dosdp-docs-%:                 Generate the documentation for a given DOSDP pipeline.
+
+SSSOM mappings
+* validate_mappings:	Validate all mapping sets.
+* validate-sssom-%:	Validate a single mapping set.
+* check-sssom-%:	Check a single mapping set. Compared to validation, this may
+			provide more details about why a set is invalid.
+* normalize_mappings:	Ensure all mapping sets are in canonical SSSOM/TSV format.
+* normalize-sssom-%:	Normalize a single mapping set.
 
 Editor utilities:
 * validate_idranges:	Make sure your ID ranges file is formatted correctly.
@@ -1692,7 +1739,7 @@ Tricks:
 * To forcefully rebuild a target even if nothing has changed, either
   invoke the 'clean' target (which will wipe out intermediate files)
   or touch a file that your target depends on (typically the -edit file).
-* Use the IMAGE parameter to the run.sh script to use a different image like odklite
+* Use the ODK_IMAGE parameter to the run.sh script to use a different image like odklite
   (or use odkrun's --image option).
 * Use ODK_DEBUG=yes sh run.sh make ... to print information about timing and debugging
   (or use odkrun's --debug option).
