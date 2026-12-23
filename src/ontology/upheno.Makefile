@@ -34,7 +34,8 @@ $(TMPDIR)/upheno-species-lexical-oak.sssom.tsv: upheno.db
 
 # Currently only the oak lexical match is used for the upheno-lexical.sssom.tsv
 # Should this be a merge of the upheno-species-independent.sssom.tsv and oak lexical match?
-$(MAPPINGDIR)/upheno-lexical.sssom.tsv: $(TMPDIR)/upheno-species-lexical-oak.sssom.tsv
+# sssom filter needs pansql, which the ODK image does not install (config/python-packages.txt).
+$(MAPPINGDIR)/upheno-lexical.sssom.tsv: $(TMPDIR)/upheno-species-lexical-oak.sssom.tsv | install_python_dependencies
 	sssom filter $< -o $@ --predicate_id skos:exactMatch
 
 $(TMPDIR)/upheno-mapping-logical.csv: upheno.owl
