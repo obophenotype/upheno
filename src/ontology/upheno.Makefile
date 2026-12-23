@@ -70,8 +70,9 @@ $(MAPPINGDIR)/uberon.sssom.tsv: .FORCE
 endif
 
 # MGI's MP-HP mapping sets, mirrored by ODK (mp-hp-mgi-all, mp-hp-mgi-lex in upheno-odk.yaml):
-# evidence for the harmonisation report. Every exact match of the curated set counts, and every
-# exact match of the lexical set that the curated set does not contradict.
+# the exact matches of the curated set are extra input to the grouping pipeline, both sets are
+# evidence for the harmonisation report. The lexical set is not reviewed by hand, so it does not
+# feed the groupings.
 EXTERNAL_CURATED_MAPPINGS = $(MAPPINGDIR)/mp-hp-mgi-all.sssom.tsv
 EXTERNAL_LEXICAL_MAPPINGS = $(MAPPINGDIR)/mp-hp-mgi-lex.sssom.tsv
 EXTERNAL_MAPPINGS = $(EXTERNAL_CURATED_MAPPINGS) $(EXTERNAL_LEXICAL_MAPPINGS)
@@ -162,11 +163,22 @@ custom_reports: $(REPORTDIR)/upheno-associated-entities.csv \
 $(TMPDIR)/upheno-subclasses.csv: #upheno.owl
 	$(ROBOT) query -f csv -i upheno.owl --query ../sparql/metadata.sparql $@
 
-# Generate grouping classes for cases where no EQ exists
+# Generate grouping classes for cases where no EQ exists. The cross-species input gets the exact
+# matches of MGI's curated MP-HP set (#1013), minus pairs with a term that is not a current class
+# in the merged import. They replace our purely lexical matches that link one of their terms to
+# a different term. Alignments that only exist through an MGI edge are written to
+# upheno-species-independent-manual.sssom.tsv as semapv:MappingChaining, with MGI's
+# mapping_set_id as mapping_source and the MGI pair in the comment.
 .PHONY: update_manual_alignments
-update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv
-	python3 ../scripts/upheno_build.py create-upheno-groupings \
+update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv $(EXTERNAL_CURATED_MAPPINGS)
+	test -f $(IMPORTDIR)/merged_import.owl
+	python3 ../scripts/upheno_build.py add-cross-species-mappings \
 		--cross-species-mapping $(MAPPINGDIR)/upheno-cross-species.sssom.tsv \
+		$(foreach f,$(EXTERNAL_CURATED_MAPPINGS),--curated-mapping $(f)) \
+		--ontology $(IMPORTDIR)/merged_import.owl \
+		--output $(TMPDIR)/upheno-cross-species-for-groupings.sssom.tsv
+	python3 ../scripts/upheno_build.py create-upheno-groupings \
+		--cross-species-mapping $(TMPDIR)/upheno-cross-species-for-groupings.sssom.tsv \
 		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent.sssom.tsv \
 		--upheno-subclasses $(TMPDIR)/upheno-subclasses.csv \
 		--start-id 7000000 \
