@@ -288,6 +288,19 @@ sssom_mappingset_group:
     - id: uberon
       maintenance: manual
       # PULL IN?
+    # MGI's MP-HP mappings from mapping-commons/mh_mapping_initiative, evidence for
+    # make harmonisation_report and input to update_manual_alignments. Refresh with MIR=true.
+    # mp-hp-mgi-all: MGI's manual curation (exact, broad, narrow, related, close); wins over
+    # mp-hp-mgi-lex where they disagree, as in HMDC.
+    - id: mp-hp-mgi-all
+      maintenance: mirror
+      mirror_from: https://raw.githubusercontent.com/mapping-commons/mh_mapping_initiative/master/mappings/mp_hp_mgi_all.sssom.tsv
+    # mp-hp-mgi-lex: lexical label and synonym matches, not routinely reviewed. MGI regenerates it
+    # after each MP release (about monthly). Its subject_match_field and object_match_field are
+    # swapped (rows with an MP subject say "HP term label").
+    - id: mp-hp-mgi-lex
+      maintenance: mirror
+      mirror_from: https://raw.githubusercontent.com/mapping-commons/mh_mapping_initiative/master/mappings/mp_hp_mgi_lex.tsv
 primary_release: full
 use_mappings: TRUE
 export_formats:

@@ -69,6 +69,41 @@ $(MAPPINGDIR)/uberon.sssom.tsv: .FORCE
 	wget -nv $(UBERON_SSSOM_URL) -O $@.tmp && mv $@.tmp $@
 endif
 
+# MGI's MP-HP mapping sets, mirrored by ODK (mp-hp-mgi-all, mp-hp-mgi-lex in upheno-odk.yaml):
+# evidence for the harmonisation report. Every exact match of the curated set counts, and every
+# exact match of the lexical set that the curated set does not contradict.
+EXTERNAL_CURATED_MAPPINGS = $(MAPPINGDIR)/mp-hp-mgi-all.sssom.tsv
+EXTERNAL_LEXICAL_MAPPINGS = $(MAPPINGDIR)/mp-hp-mgi-lex.sssom.tsv
+EXTERNAL_MAPPINGS = $(EXTERNAL_CURATED_MAPPINGS) $(EXTERNAL_LEXICAL_MAPPINGS)
+
+MGI_MAPPINGS_URL = https://raw.githubusercontent.com/mapping-commons/mh_mapping_initiative/master/mappings
+
+# Every target reads the committed copies; only `make refresh_mgi_mappings` downloads them again
+# (MIR=true alone does not, as ODK's mirror rule has no prerequisites).
+.PHONY: refresh_mgi_mappings
+refresh_mgi_mappings:
+	$(MAKE) MIR=true MGI_REFRESH=true $(EXTERNAL_MAPPINGS)
+
+ifeq ($(MGI_REFRESH),true)
+$(EXTERNAL_MAPPINGS): .FORCE
+endif
+
+# Replace ODK's mirror recipes, which wget straight onto the tracked file (a failed download
+# leaves it empty). URLs as in mirror_from in upheno-odk.yaml.
+ifeq ($(MIR),true)
+$(MAPPINGDIR)/mp-hp-mgi-all.sssom.tsv:
+	wget -nv $(MGI_MAPPINGS_URL)/mp_hp_mgi_all.sssom.tsv -O $@.tmp && mv $@.tmp $@
+
+$(MAPPINGDIR)/mp-hp-mgi-lex.sssom.tsv:
+	wget -nv $(MGI_MAPPINGS_URL)/mp_hp_mgi_lex.tsv -O $@.tmp && mv $@.tmp $@
+endif
+
+# sssom-cli would rewrite the mirrored files (column order, header, sort), so normalize_mappings
+# leaves them as MGI publishes them. validate_mappings still checks them.
+MIRRORED_MAPPINGS = mp-hp-mgi-all mp-hp-mgi-lex
+normalize_mappings:
+	$(MAKE_FAST) $(foreach n,$(filter-out $(MIRRORED_MAPPINGS),$(MAPPINGS)),normalize-sssom-$(n))
+
 $(REPORTDIR)/%_phenotype_data.csv: $(MIRRORDIR)/%.owl $(SPARQLDIR)/%_phenotypes.sparql
 	$(ROBOT) query -f csv -i $< --query $(SPARQLDIR)/$*_phenotypes.sparql $@
 
@@ -96,7 +131,10 @@ $(MAPPINGDIR)/upheno-species-independent.sssom.tsv: $(MAPPINGDIR)/upheno-species
 	sssom parse $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv -I tsv --metadata config/upheno-species-independent.sssom.yml -o $(TMPDIR)/upheno-species-independent-with-meta.sssom.tsv
 	sssom merge $(MAPPINGDIR)/upheno-species-independent-eq.sssom.tsv $(TMPDIR)/upheno-species-independent-with-meta.sssom.tsv  -o $(TMPDIR)/upheno-species-independent-merged.sssom.tsv
 	sssom invert $(TMPDIR)/upheno-species-independent-merged.sssom.tsv -o $(TMPDIR)/upheno-species-independent-inverted.sssom.tsv
-	sssom sort $(TMPDIR)/upheno-species-independent-inverted.sssom.tsv -o $@
+	sssom sort $(TMPDIR)/upheno-species-independent-inverted.sssom.tsv -o $(TMPDIR)/upheno-species-independent-sorted.sssom.tsv
+	# sssom merge mints a random mapping_set_id; drop it so the fixed one from the metadata file applies (#1045)
+	grep -v '^# mapping_set_id:' $(TMPDIR)/upheno-species-independent-sorted.sssom.tsv > $(TMPDIR)/upheno-species-independent-noid.sssom.tsv
+	sssom parse $(TMPDIR)/upheno-species-independent-noid.sssom.tsv -I tsv --metadata config/upheno-species-independent.sssom.yml -C merged -o $@
 
 $(MAPPINGDIR)/upheno-cross-species.sssom.tsv: $(TMPDIR)/upheno-species-lexical.csv $(TMPDIR)/upheno-mapping-logical.csv
 	mkdir -p $(TMPDIR)/cross-species/
@@ -135,6 +173,54 @@ update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv
 		--non-eq-groupings $(TEMPLATEDIR)/upheno-ssspo-groupings-no-eq.tsv \
 		--non-eq-alignments $(TEMPLATEDIR)/upheno-ssspo-alignments-no-eq.tsv \
 		--non-eq-species-independent-mapping $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv
+	$(MAKE) place_groupings
+	$(MAKE) harmonisation_report
+
+# Harmonisation opportunities (#1047, #1048): exact cross-species pairs (ours, MGI's curated and
+# lexical sets, see the source column) whose terms sit under different uPheno classes, how their
+# EQs differ, and our lexical matches that an external exact match contradicts. A worklist for
+# fixing EQs upstream or placements through upheno-species-independent-manual.sssom.tsv, not
+# applied by the pipeline. Like place_groupings, it reads the files as they are and rebuilds
+# none of them; refresh the MGI sets with refresh_mgi_mappings first. The report is committed,
+# it is the worklist the two issues point at.
+.PHONY: harmonisation_report
+harmonisation_report: $(EXTERNAL_MAPPINGS) | $(REPORTDIR)
+	test -f $(IMPORTDIR)/merged_import.owl
+	python3 ../scripts/upheno_build.py report-harmonisation \
+		--cross-species-mapping $(MAPPINGDIR)/upheno-cross-species.sssom.tsv \
+		$(foreach f,$(EXTERNAL_CURATED_MAPPINGS),--curated-mapping $(f)) \
+		$(foreach f,$(EXTERNAL_LEXICAL_MAPPINGS),--lexical-mapping $(f)) \
+		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent.sssom.tsv \
+		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv \
+		--dosdp-data-directory $(PATTERNDIR)/data \
+		--patterns-directory $(PATTERNDIR)/dosdp-dev --patterns-directory $(PATTERNDIR)/dosdp-patterns-curated \
+		--labels-ontology $(IMPORTDIR)/merged_import.owl --labels-ontology $(PATTERNDIR)/definitions.owl \
+		--labels-ontology $(COMPONENTSDIR)/upheno-manual-curation.owl \
+		--output $(REPORTDIR)/upheno-harmonisation-opportunities.tsv
+
+# Compute grouping parents (#1053) from the last build, not from upheno.obo directly. The release
+# is reduced: once a grouping G sits under X, reduce drops the members' asserted is_a X
+# (M -> G -> X), so computing from the release would flip X on every other run (#1071). So:
+# merge the components back in (restores the asserted uPheno edges, e.g. from upheno-alignments),
+# drop every grouping class without bridging its edges (--preserve-structure false, otherwise
+# M -> G -> X becomes an asserted M -> X and computed parents confirm themselves), and re-reason.
+# OTHER_SRC includes upheno-manual-curation.owl, which is built from computed_parent. That is only
+# safe because the UPHENO_7* remove drops every axiom mentioning a grouping class (all but its 8
+# root-level UPHENO_3000xxx axioms). Don't narrow the selector (e.g. to template ids): it makes
+# this circular again.
+# Rebuilt on every run, because the inputs change outside make. No prerequisite on upheno.owl
+# on purpose (same as upheno-subclasses.csv above): we want the existing build, not a rebuild.
+.PHONY: place_groupings
+place_groupings:
+	test -f upheno.owl
+	$(ROBOT) merge -i upheno.owl $(patsubst %, -i %, $(OTHER_SRC)) \
+		remove --select "<http://purl.obolibrary.org/obo/UPHENO_7*>" --preserve-structure false \
+		reason --reasoner ELK --equivalent-classes-allowed all --exclude-tautologies structural \
+		convert --check false -f obo -o $(TMPDIR)/upheno-without-groupings.obo
+	python3 ../scripts/upheno_build.py place-upheno-groupings \
+		--ontology $(TMPDIR)/upheno-without-groupings.obo \
+		--mappings $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv \
+		--groupings $(TEMPLATEDIR)/upheno-ssspo-groupings-no-eq.tsv
 
 # $(MAPPINGDIR)/upheno-cross-species.sssom.tsv is a dependency here because that goal
 # is responsible for generating $(TMPDIR)/cross-species/upheno_lexical_mapping.robot.template.tsv as well
@@ -154,8 +240,13 @@ upheno-equivalence-model.owl: $(TMPDIR)/upheno-incl-lexical-match-equivalencies.
 		annotate --ontology-iri $(ONTBASE)/$@ --version-iri $(ONTBASE)/releases/$(TODAY)/$@ \
 	    --output $@
 
+# The old model is frozen: the metazoa.owl PURL it was built from is dead and no release ever
+# shipped metazoa.owl (#1050), so rebuild it from a pinned release copy of itself. Every release
+# since 2025-08-16 ships the same old model, re-filtering it below is idempotent.
+UPHENO_OLD_MODEL_SOURCE = https://github.com/obophenotype/upheno/releases/download/v2025-08-16/upheno-old-model.owl
+
 $(TMPDIR)/upheno-old-metazoa.owl:
-	$(ROBOT) merge --input-iri http://purl.obolibrary.org/obo/upheno/metazoa.owl -o $@
+	curl -fsSL $(UPHENO_OLD_MODEL_SOURCE) -o $@
 .PRECIOUS: $(TMPDIR)/upheno-old-metazoa.owl
 
 $(EDIT_PREPROCESSED): $(SRC)
@@ -248,24 +339,19 @@ upheno_create_profiles: ../curation/upheno-config.yaml
 ############################
 
 $(TEMPLATEDIR)/phenotypes-without-patterns.tsv:
-	wget "https://docs.google.com/spreadsheets/d/1TDDGUKLME28ZLE5YayXNOwAkBD7jDoAgLPuTkYoMAs0/pub?gid=1901003626&single=true&output=tsv" -O $@
+	wget "https://docs.google.com/spreadsheets/d/1TDDGUKLME28ZLE5YayXNOwAkBD7jDoAgLPuTkYoMAs0/pub?gid=1901003626&single=true&output=tsv" -O $@.tmp && tr -d '\r' < $@.tmp > $@ && rm $@.tmp
 
 $(TEMPLATEDIR)/phenotype-alignments.tsv:
-	wget "https://docs.google.com/spreadsheets/d/1TDDGUKLME28ZLE5YayXNOwAkBD7jDoAgLPuTkYoMAs0/pub?gid=1305526284&single=true&output=tsv" -O $@
+	wget "https://docs.google.com/spreadsheets/d/1TDDGUKLME28ZLE5YayXNOwAkBD7jDoAgLPuTkYoMAs0/pub?gid=1305526284&single=true&output=tsv" -O $@.tmp && tr -d '\r' < $@.tmp > $@ && rm $@.tmp
 
 $(TEMPLATEDIR)/phenotype-top-level.tsv:
-	wget "https://docs.google.com/spreadsheets/d/1TDDGUKLME28ZLE5YayXNOwAkBD7jDoAgLPuTkYoMAs0/pub?gid=627170903&single=true&output=tsv" -O $@
+	wget "https://docs.google.com/spreadsheets/d/1TDDGUKLME28ZLE5YayXNOwAkBD7jDoAgLPuTkYoMAs0/pub?gid=627170903&single=true&output=tsv" -O $@.tmp && tr -d '\r' < $@.tmp > $@ && rm $@.tmp
 
 $(TEMPLATEDIR)/root-alignments.tsv:
-	wget "https://docs.google.com/spreadsheets/d/1TDDGUKLME28ZLE5YayXNOwAkBD7jDoAgLPuTkYoMAs0/pub?gid=1260598340&single=true&output=tsv" -O $@
+	wget "https://docs.google.com/spreadsheets/d/1TDDGUKLME28ZLE5YayXNOwAkBD7jDoAgLPuTkYoMAs0/pub?gid=1260598340&single=true&output=tsv" -O $@.tmp && tr -d '\r' < $@.tmp > $@ && rm $@.tmp
 
 $(TEMPLATEDIR)/axiom-injections.tsv:
-	wget "https://docs.google.com/spreadsheets/d/e/2PACX-1vRx0gi2I-Ks14LGNibiy6YzW-3A45_jZOnYsBNmaIjF3M8vrXboJwBYle525RXVscXhGGlOzGe05VhX/pub?gid=1825106877&single=true&output=tsv" -O $@
-
-$(COMPONENTSDIR)/upheno-species-neutral.owl:
-	$(ROBOT) merge -i ../curation/upheno-release-prepare/all/upheno_layer.owl \
-		annotate --ontology-iri $(ONTBASE)/$@ --version-iri $(ONTBASE)/releases/$(TODAY)/$@ \
-		convert -f ofn -o $@
+	wget "https://docs.google.com/spreadsheets/d/e/2PACX-1vRx0gi2I-Ks14LGNibiy6YzW-3A45_jZOnYsBNmaIjF3M8vrXboJwBYle525RXVscXhGGlOzGe05VhX/pub?gid=1825106877&single=true&output=tsv" -O $@.tmp && tr -d '\r' < $@.tmp > $@ && rm $@.tmp
 
 ## Something in the dependency chain is still broken here.
 ## This component depends on the mappings which depend on other components
@@ -417,7 +503,7 @@ base_report:
 abnormalCellularComponent=https://docs.google.com/spreadsheets/d/e/2PACX-1vRx0gi2I-Ks14LGNibiy6YzW-3A45_jZOnYsBNmaIjF3M8vrXboJwBYle525RXVscXhGGlOzGe05VhX/pub?gid=1218954488&single=true&output=tsv
 
 $(PATTERNDIR)/data/automatic/abnormalCellularComponent.tsv:
-	wget "$(abnormalCellularComponent)" -O $@
+	wget "$(abnormalCellularComponent)" -O $@.tmp && tr -d '\r' < $@.tmp > $@ && rm $@.tmp
 
 prepare_release:
 	@echo "WARNING WARNING WARNING: DO NOT USE THIS COMMAND, use sh prepare_release.sh instead!"

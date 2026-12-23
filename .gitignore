@@ -33,6 +33,7 @@ src/ontology/mirror
 src/ontology/mirror/*
 src/ontology/reports/*
 !src/ontology/reports/release-diff.md
+!src/ontology/reports/upheno-harmonisation-opportunities.tsv
 src/ontology/upheno.owl
 src/ontology/upheno.obo
 src/ontology/upheno.json
@@ -277,7 +278,6 @@ upheno.obo
 upheno.owl
 src/ontology/semsim/upheno-0.4.semsimian.tsv
 src/ontology/imports/all_phenotype_terms.txt
-src/ontology/config/prefixes.csv
 src/ontology/upheno-test.db
 src/ontology/upheno-test.owl
 upheno-test.owl
@@ -328,3 +328,4 @@ src/ontology/imports/*.json
 src/mappings/*.owl
 .claude/
 .claude/settings.local.json
+/issues
