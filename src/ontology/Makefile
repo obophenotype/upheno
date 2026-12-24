@@ -241,7 +241,7 @@ $(EDIT_PREPROCESSED): $(SRC)
 OBO_REPORT              =
 REPORTS                 = $(OBO_REPORT)
 REPORT_FILES            = $(foreach report, $(REPORTS), $(REPORTDIR)/$(report).tsv)
-REPORT_FAIL_ON          = None
+REPORT_FAIL_ON          = none
 REPORT_LABEL            = 
 REPORT_PROFILE_OPTS     = --profile profile.txt
 
@@ -254,6 +254,7 @@ all_reports: custom_reports robot_reports
 $(REPORTDIR)/%-obo-report.tsv: % | $(REPORTDIR)
 	$(ROBOT) report --input $< $(REPORT_LABEL) $(REPORT_PROFILE_OPTS) \
 	                --fail-on $(REPORT_FAIL_ON) \
+	                --base-iri http://purl.obolibrary.org/obo/UPHENO_ \
 	                --print 5 --output $@
 
 check_for_robot_updates:
