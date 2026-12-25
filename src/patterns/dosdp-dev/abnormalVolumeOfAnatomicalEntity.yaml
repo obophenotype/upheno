@@ -1,0 +1,49 @@
+pattern_name: abnormalVolumeOfAnatomicalEntity
+pattern_iri: http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalVolumeOfAnatomicalEntity.yaml
+description: "An abnormal volume (the amount of 3-dimensional space occupied) of an anatomical entity, such as HP:0012684 'Abnormal pineal volume' or MP:0010874 'abnormal bone volume'. Parent of abnormallyIncreasedVolumeOfAnatomicalEntity and abnormallyDecreasedVolumeOfAnatomicalEntity."
+
+#  examples:
+#    - http://purl.obolibrary.org/obo/HP_0012684  # Abnormal pineal volume
+#    - http://purl.obolibrary.org/obo/MP_0010874  # abnormal bone volume
+
+contributors:
+  - https://orcid.org/0000-0002-6490-7723  # Anna V. Anagnostopoulos
+  - https://orcid.org/0000-0003-4606-0597  # Susan Bello
+  - https://orcid.org/0000-0002-7356-1779  # Nicolas Matentzoglu
+
+classes:
+  volume: PATO:0000918
+  abnormal: PATO:0000460
+  anatomical entity: UBERON:0001062
+
+relations:
+  characteristic_of: RO:0000052
+  has_modifier: RO:0002573
+  has_part: BFO:0000051
+
+annotationProperties:
+  exact_synonym: oio:hasExactSynonym
+
+vars:
+  anatomical_entity: "'anatomical entity'"
+
+name:
+  text: "abnormal volume of %s"
+  vars:
+    - anatomical_entity
+
+annotations:
+  - annotationProperty: exact_synonym
+    text: "abnormal %s volume"
+    vars:
+      - anatomical_entity
+
+def:
+  text: "A deviation from the normal volume of the %s."
+  vars:
+    - anatomical_entity
+
+equivalentTo:
+  text: "'has_part' some ('volume' and ('characteristic_of' some %s) and ('has_modifier' some 'abnormal'))"
+  vars:
+    - anatomical_entity
