@@ -654,7 +654,7 @@ $(DOSDP_OWL_FILES_AUTOMATIC): $(DOSDP_LABEL_ONTOLOGY) $(DOSDP_TSV_FILES_AUTOMATI
     --ontology=$(DOSDP_LABEL_ONTOLOGY) --obo-prefixes=true --outfile=$(PATTERNDIR)/data/automatic; fi
 
 ../patterns/dosdp-patterns/README.md: .FORCE
-	python ../scripts/patterns_create_overview.py "../patterns/dosdp-patterns|../patterns/dosdp-dev" $@
+	python ../scripts/patterns_create_overview.py "../patterns/dosdp-patterns-curated|../patterns/dosdp-dev" $@
 
 .PHONY: pattern_ontology
 pattern_ontology: ../patterns/pattern-simple.owl
