@@ -164,9 +164,10 @@ $(TMPDIR)/upheno-subclasses.csv: #upheno.owl
 	$(ROBOT) query -f csv -i upheno.owl --query ../sparql/metadata.sparql $@
 
 # Generate grouping classes for cases where no EQ exists. The cross-species input gets the exact
-# matches of MGI's curated MP-HP set (#1013), minus pairs with a term that is not a current class
-# in the merged import. They replace our purely lexical matches that link one of their terms to
-# a different term. Alignments that only exist through an MGI edge are written to
+# matches of MGI's curated MP-HP set (#1013) between terms that have no uPheno class yet, minus
+# pairs with a term that is not a current class in the merged import. Pairs with a placed term
+# go to curators instead (placement fixes through upheno-species-independent-manual.sssom.tsv).
+# Alignments that only exist through an MGI edge are written to
 # upheno-species-independent-manual.sssom.tsv as semapv:MappingChaining, with MGI's
 # mapping_set_id as mapping_source and the MGI pair in the comment.
 .PHONY: update_manual_alignments
@@ -176,6 +177,8 @@ update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv $(EXTERNAL_CURATED_MAP
 		--cross-species-mapping $(MAPPINGDIR)/upheno-cross-species.sssom.tsv \
 		$(foreach f,$(EXTERNAL_CURATED_MAPPINGS),--curated-mapping $(f)) \
 		--ontology $(IMPORTDIR)/merged_import.owl \
+		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent.sssom.tsv \
+		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv \
 		--output $(TMPDIR)/upheno-cross-species-for-groupings.sssom.tsv
 	python3 ../scripts/upheno_build.py create-upheno-groupings \
 		--cross-species-mapping $(TMPDIR)/upheno-cross-species-for-groupings.sssom.tsv \

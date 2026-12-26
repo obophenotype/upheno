@@ -730,15 +730,27 @@ def current_classes(ontology_file):
 @click.option("--ontology", type=click.Path(exists=True), required=True,
               help="OFN file with the current classes (imports/merged_import.owl); pairs with a term "
                    "that is not declared there or is deprecated are skipped")
+@click.option("--species-independent-mapping", type=click.Path(exists=True), multiple=True,
+              help="SSSOM set mapping species terms to uPheno classes; repeatable. Pairs with a term "
+                   "that already has a uPheno class are left for curator review")
 @click.option("--output", type=click.Path(), required=True)
-def add_cross_species_mappings(cross_species_mapping, curated_mapping, ontology, output):
+def add_cross_species_mappings(cross_species_mapping, curated_mapping, ontology, species_independent_mapping, output):
     """Add the exact matches of curated external mapping sets to the cross-species mappings that
     create-upheno-groupings reads. Added rows have the set's mapping_set_id as mapping_source, so
-    create-upheno-groupings can tell them apart. They replace our own purely lexical matches that
+    create-upheno-groupings can tell them apart. Only pairs between terms without a uPheno class are
+    used, so external matches add groupings but do not place a term under an existing class or join
+    two classes; the other pairs are for curator review. They replace our own purely lexical matches that
     link one of their terms to a different term of the partner's ontology; logically backed edges
     and edges to other ontologies stay."""
     df_cross = pd.read_csv(cross_species_mapping, sep="\t", dtype=str, comment="#")
     classes = current_classes(ontology)
+    placed = set()
+    for path in species_independent_mapping:
+        df_si = pd.read_csv(path, sep="\t", dtype=str, comment="#")
+        df_si = df_si[df_si["predicate_id"] == "semapv:crossSpeciesExactMatch"]
+        for s, o in zip(df_si["subject_id"], df_si["object_id"]):
+            if s.startswith("UPHENO:") != o.startswith("UPHENO:"):
+                placed.add(o if s.startswith("UPHENO:") else s)
     frames = []
     for path in curated_mapping:
         df = read_external_mappings(path)
@@ -746,7 +758,10 @@ def add_cross_species_mappings(cross_species_mapping, curated_mapping, ontology,
         known_terms = df["subject_id"].isin(classes) & df["object_id"].isin(classes)
         click.echo(f"{path}: {len(df)} exact matches, skipping {int((~known_terms).sum())} with a term that is "
                    f"not a current class in {ontology}")
-        frames.append(df[known_terms].assign(mapping_source=mapping_set_id(path)))
+        df = df[known_terms]
+        unplaced = ~df["subject_id"].isin(placed) & ~df["object_id"].isin(placed)
+        click.echo(f"{path}: not using {int((~unplaced).sum())} pairs with a term that already has a uPheno class")
+        frames.append(df[unplaced].assign(mapping_source=mapping_set_id(path)))
     df_external = pd.concat(frames) if frames else pd.DataFrame(columns=["subject_id", "object_id", "mapping_source"])
     dropped = lexical_matches_contradicted_by(df_cross, df_external).values
     click.echo(f"Dropping {int(dropped.sum())} of our lexical cross-species edges that an external match contradicts")
