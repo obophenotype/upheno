@@ -253,6 +253,14 @@ def generate_upheno_label(group, labels):
         combined += " phenotype"
     return combined
 
+def read_obsolete_template(path):
+    """{obsolete class: its replaced_by, or ""} from a ROBOT obsoletion template (src/templates/obsolete.tsv), as CURIEs."""
+    df = pd.read_csv(path, sep="\t", dtype=str, skiprows=[1]).fillna("")
+    df = df[df["Obsolete"] == "true"]
+    def curie(iri):
+        return iri.replace("http://purl.obolibrary.org/obo/", "").replace("_", ":", 1)
+    return {curie(i): curie(r) for i, r in zip(df["Ontology ID"], df["Replaced"])}
+
 @upheno.command()
 @click.option("--cross-species-mapping", type=click.Path(exists=True))
 @click.option("--species-independent-mapping", type=click.Path(exists=True))
@@ -261,7 +269,9 @@ def generate_upheno_label(group, labels):
 @click.option("--non-eq-groupings", type=click.Path())
 @click.option("--non-eq-alignments", type=click.Path())
 @click.option("--non-eq-species-independent-mapping", type=click.Path())
-def create_upheno_groupings(cross_species_mapping, species_independent_mapping, upheno_subclasses, start_id, non_eq_groupings, non_eq_alignments, non_eq_species_independent_mapping):
+@click.option("--obsolete-template", type=click.Path(exists=True),
+              help="ROBOT obsoletion template. If a parent or alignment target to be written is obsolete there, stop and write nothing.")
+def create_upheno_groupings(cross_species_mapping, species_independent_mapping, upheno_subclasses, start_id, non_eq_groupings, non_eq_alignments, non_eq_species_independent_mapping, obsolete_template):
     # 1. Read both as dataframes
     df_cross_species = pd.read_csv(cross_species_mapping, sep="\t", dtype=str, comment="#")
     df_meta = pd.read_csv(upheno_subclasses, dtype=str)
@@ -460,6 +470,19 @@ def create_upheno_groupings(cross_species_mapping, species_independent_mapping, 
                     "object_label": upheno_label,
                     "mapping_justification": "semapv:LogicalReasoning"
                 })
+
+    # Parents come from the subclasses CSV, which is built from the last upheno.owl, so classes
+    # obsoleted since then can still show up there (#1065).
+    if obsolete_template:
+        obsolete = read_obsolete_template(obsolete_template)
+        used = {p for g in new_groupings for p in g["parent"].split("|")} | {a["upheno_id"] for a in new_alignments}
+        stale = sorted(used & obsolete.keys())
+        if stale:
+            lines = [f"  {c} ({map_labels.get(c, '')})" + (f", replaced by {obsolete[c]}" if obsolete[c] else "") for c in stale]
+            raise click.ClickException(
+                f"{len(stale)} uPheno class(es) to be written as grouping parent or alignment target are obsolete in {obsolete_template}:\n"
+                + "\n".join(lines)
+                + f"\n{upheno_subclasses} predates these obsoletions. Rebuild upheno.owl (or replace the ids in the CSV) and run again. Nothing was written.")
 
     if new_groupings:
         df_new_groupings = pd.DataFrame(new_groupings).drop_duplicates().sort_values(by=["upheno_id"])
