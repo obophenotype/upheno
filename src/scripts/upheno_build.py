@@ -426,6 +426,11 @@ def create_upheno_groupings(cross_species_mapping, species_independent_mapping, 
                 upheno_id = f"UPHENO:{current_id:07d}"
                 current_id += 1
                 generated = True
+        elif len(upheno_ids) > 1 and non_upheno_ids <= map_species_independent.keys():
+            # Every member already has a uPheno class, so there is nothing to align and the group
+            # stays out of conflicts_manual_resolution.tsv. Classes that clash like this are a
+            # harmonisation question (upheno-harmonisation-opportunities.tsv).
+            continue
         elif len(upheno_ids) > 1:
             group_str = ", ".join([f"{x} ({map_labels.get(x, '')})" for x in group])
             click.echo(f"Warning: multiple UPHENO IDs found for group {group_str}", err=True)
