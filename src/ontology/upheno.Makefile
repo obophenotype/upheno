@@ -187,7 +187,8 @@ update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv $(EXTERNAL_CURATED_MAP
 		--start-id 7000000 \
 		--non-eq-groupings $(TEMPLATEDIR)/upheno-ssspo-groupings-no-eq.tsv \
 		--non-eq-alignments $(TEMPLATEDIR)/upheno-ssspo-alignments-no-eq.tsv \
-		--non-eq-species-independent-mapping $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv
+		--non-eq-species-independent-mapping $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv \
+		--obsolete-template $(TEMPLATEDIR)/obsolete.tsv
 	$(MAKE) place_groupings
 	$(MAKE) harmonisation_report
 
