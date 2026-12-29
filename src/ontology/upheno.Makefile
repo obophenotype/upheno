@@ -47,6 +47,30 @@ $(REPORTDIR)/upheno-associated-entities.csv: upheno.owl
 	#$(ROBOT) query -i tmp/mat_upheno.owl -f csv --query ../sparql/phenotype_entity_associations.sparql $@
 	touch $@
 
+# uPheno -> OBA mappings (UPHENO:phenotypeToTrait). SLOW: this merges upheno.owl with the full
+# OBA and materialises has_part over all of it, so it is not part of the release or CI (the
+# upheno-oba product is commented out in upheno-odk.yaml for the same reason). Run it by hand
+# with `make update_oba_mappings` (see below) and commit the result.
+# No prerequisite on upheno.owl on purpose (same as place_groupings): we want the existing
+# build, not a rebuild.
+$(TMPDIR)/oba.owl:
+	curl -L $(OBOBASE)/oba.owl --create-dirs -o $@ --retry 4 --max-time 400
+
+$(TMPDIR)/upheno-oba.owl: $(TMPDIR)/oba.owl $(COMPONENTSDIR)/upheno-haspart-characteristicofpartof-chain.owl
+	test -f upheno.owl
+	$(ROBOT) merge -i upheno.owl -i $(TMPDIR)/oba.owl -i $(COMPONENTSDIR)/upheno-haspart-characteristicofpartof-chain.owl \
+		remove --axioms DisjointClasses \
+		remove --term rdfs:label --select complement --select annotation-properties \
+		materialize --term BFO:0000051 \
+		query --update ../sparql/pheno_trait.ru \
+		reason reduce \
+		query --update ../sparql/pheno_trait_materialise.ru -o $@
+
+$(TMPDIR)/upheno-oba.json: $(TMPDIR)/upheno-oba.owl
+	$(ROBOT) convert -i $(TMPDIR)/upheno-oba.owl -o $@
+
+$(MAPPINGDIR)/upheno-oba.sssom.tsv: $(TMPDIR)/upheno-oba.json
+	sssom parse $(TMPDIR)/upheno-oba.json -I obographs-json -C merged -F UPHENO:phenotypeToTrait -o $@
 
 # NOT USED IN PIPELINE
 #$(MAPPINGDIR)/upheno-oba.kgx: $(TMPDIR)/upheno-oba.json
@@ -70,8 +94,9 @@ $(MAPPINGDIR)/uberon.sssom.tsv: .FORCE
 endif
 
 # MGI's MP-HP mapping sets, mirrored by ODK (mp-hp-mgi-all, mp-hp-mgi-lex in upheno-odk.yaml):
-# evidence for the harmonisation report. Every exact match of the curated set counts, and every
-# exact match of the lexical set that the curated set does not contradict.
+# the exact matches of the curated set are extra input to the grouping pipeline, both sets are
+# evidence for the harmonisation report. The lexical set is not reviewed by hand, so it does not
+# feed the groupings.
 EXTERNAL_CURATED_MAPPINGS = $(MAPPINGDIR)/mp-hp-mgi-all.sssom.tsv
 EXTERNAL_LEXICAL_MAPPINGS = $(MAPPINGDIR)/mp-hp-mgi-lex.sssom.tsv
 EXTERNAL_MAPPINGS = $(EXTERNAL_CURATED_MAPPINGS) $(EXTERNAL_LEXICAL_MAPPINGS)
@@ -162,11 +187,25 @@ custom_reports: $(REPORTDIR)/upheno-associated-entities.csv \
 $(TMPDIR)/upheno-subclasses.csv: #upheno.owl
 	$(ROBOT) query -f csv -i upheno.owl --query ../sparql/metadata.sparql $@
 
-# Generate grouping classes for cases where no EQ exists
+# Generate grouping classes for cases where no EQ exists. The cross-species input gets the exact
+# matches of MGI's curated MP-HP set (#1013) between terms that have no uPheno class yet, minus
+# pairs with a term that is not a current class in the merged import. Pairs with a placed term
+# go to curators instead (placement fixes through upheno-species-independent-manual.sssom.tsv).
+# Alignments that only exist through an MGI edge are written to
+# upheno-species-independent-manual.sssom.tsv as semapv:MappingChaining, with MGI's
+# mapping_set_id as mapping_source and the MGI pair in the comment.
 .PHONY: update_manual_alignments
-update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv
-	python3 ../scripts/upheno_build.py create-upheno-groupings \
+update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv $(EXTERNAL_CURATED_MAPPINGS)
+	test -f $(IMPORTDIR)/merged_import.owl
+	python3 ../scripts/upheno_build.py add-cross-species-mappings \
 		--cross-species-mapping $(MAPPINGDIR)/upheno-cross-species.sssom.tsv \
+		$(foreach f,$(EXTERNAL_CURATED_MAPPINGS),--curated-mapping $(f)) \
+		--ontology $(IMPORTDIR)/merged_import.owl \
+		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent.sssom.tsv \
+		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv \
+		--output $(TMPDIR)/upheno-cross-species-for-groupings.sssom.tsv
+	python3 ../scripts/upheno_build.py create-upheno-groupings \
+		--cross-species-mapping $(TMPDIR)/upheno-cross-species-for-groupings.sssom.tsv \
 		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent.sssom.tsv \
 		--upheno-subclasses $(TMPDIR)/upheno-subclasses.csv \
 		--start-id 7000000 \
@@ -198,6 +237,13 @@ harmonisation_report: $(EXTERNAL_MAPPINGS) | $(REPORTDIR)
 		--labels-ontology $(IMPORTDIR)/merged_import.owl --labels-ontology $(PATTERNDIR)/definitions.owl \
 		--labels-ontology $(COMPONENTSDIR)/upheno-manual-curation.owl \
 		--output $(REPORTDIR)/upheno-harmonisation-opportunities.tsv
+
+# Rebuild src/mappings/upheno-oba.sssom.tsv from the existing upheno.owl and a fresh OBA.
+# Slow and run by hand only, see the upheno-oba rules at the top of this file.
+.PHONY: update_oba_mappings
+update_oba_mappings:
+	rm -f $(TMPDIR)/oba.owl $(TMPDIR)/upheno-oba.owl $(TMPDIR)/upheno-oba.json
+	$(MAKE) $(MAPPINGDIR)/upheno-oba.sssom.tsv
 
 # Compute grouping parents (#1053) from the last build, not from upheno.obo directly. The release
 # is reduced: once a grouping G sits under X, reduce drops the members' asserted is_a X
