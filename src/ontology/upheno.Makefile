@@ -93,6 +93,42 @@ $(MAPPINGDIR)/uberon.sssom.tsv: .FORCE
 	wget -nv $(UBERON_SSSOM_URL) -O $@.tmp && mv $@.tmp $@
 endif
 
+# MGI's MP-HP mapping sets, mirrored by ODK (mp-hp-mgi-all, mp-hp-mgi-lex in upheno-odk.yaml):
+# the exact matches of the curated set are extra input to the grouping pipeline, both sets are
+# evidence for the harmonisation report. The lexical set is not reviewed by hand, so it does not
+# feed the groupings.
+EXTERNAL_CURATED_MAPPINGS = $(MAPPINGDIR)/mp-hp-mgi-all.sssom.tsv
+EXTERNAL_LEXICAL_MAPPINGS = $(MAPPINGDIR)/mp-hp-mgi-lex.sssom.tsv
+EXTERNAL_MAPPINGS = $(EXTERNAL_CURATED_MAPPINGS) $(EXTERNAL_LEXICAL_MAPPINGS)
+
+MGI_MAPPINGS_URL = https://raw.githubusercontent.com/mapping-commons/mh_mapping_initiative/master/mappings
+
+# Every target reads the committed copies; only `make refresh_mgi_mappings` downloads them again
+# (MIR=true alone does not, as ODK's mirror rule has no prerequisites).
+.PHONY: refresh_mgi_mappings
+refresh_mgi_mappings:
+	$(MAKE) MIR=true MGI_REFRESH=true $(EXTERNAL_MAPPINGS)
+
+ifeq ($(MGI_REFRESH),true)
+$(EXTERNAL_MAPPINGS): .FORCE
+endif
+
+# Replace ODK's mirror recipes, which wget straight onto the tracked file (a failed download
+# leaves it empty). URLs as in mirror_from in upheno-odk.yaml.
+ifeq ($(MIR),true)
+$(MAPPINGDIR)/mp-hp-mgi-all.sssom.tsv:
+	wget -nv $(MGI_MAPPINGS_URL)/mp_hp_mgi_all.sssom.tsv -O $@.tmp && mv $@.tmp $@
+
+$(MAPPINGDIR)/mp-hp-mgi-lex.sssom.tsv:
+	wget -nv $(MGI_MAPPINGS_URL)/mp_hp_mgi_lex.tsv -O $@.tmp && mv $@.tmp $@
+endif
+
+# sssom-cli would rewrite the mirrored files (column order, header, sort), so normalize_mappings
+# leaves them as MGI publishes them. validate_mappings still checks them.
+MIRRORED_MAPPINGS = mp-hp-mgi-all mp-hp-mgi-lex
+normalize_mappings:
+	$(MAKE_FAST) $(foreach n,$(filter-out $(MIRRORED_MAPPINGS),$(MAPPINGS)),normalize-sssom-$(n))
+
 $(REPORTDIR)/%_phenotype_data.csv: $(MIRRORDIR)/%.owl $(SPARQLDIR)/%_phenotypes.sparql
 	$(ROBOT) query -f csv -i $< --query $(SPARQLDIR)/$*_phenotypes.sparql $@
 
@@ -151,18 +187,56 @@ custom_reports: $(REPORTDIR)/upheno-associated-entities.csv \
 $(TMPDIR)/upheno-subclasses.csv: #upheno.owl
 	$(ROBOT) query -f csv -i upheno.owl --query ../sparql/metadata.sparql $@
 
-# Generate grouping classes for cases where no EQ exists
+# Generate grouping classes for cases where no EQ exists. The cross-species input gets the exact
+# matches of MGI's curated MP-HP set (#1013) between terms that have no uPheno class yet, minus
+# pairs with a term that is not a current class in the merged import. Pairs with a placed term
+# go to curators instead (placement fixes through upheno-species-independent-manual.sssom.tsv).
+# Alignments that only exist through an MGI edge are written to
+# upheno-species-independent-manual.sssom.tsv as semapv:MappingChaining, with MGI's
+# mapping_set_id as mapping_source and the MGI pair in the comment.
 .PHONY: update_manual_alignments
-update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv
-	python3 ../scripts/upheno_build.py create-upheno-groupings \
+update_manual_alignments: $(TMPDIR)/upheno-subclasses.csv $(EXTERNAL_CURATED_MAPPINGS)
+	test -f $(IMPORTDIR)/merged_import.owl
+	python3 ../scripts/upheno_build.py add-cross-species-mappings \
 		--cross-species-mapping $(MAPPINGDIR)/upheno-cross-species.sssom.tsv \
+		$(foreach f,$(EXTERNAL_CURATED_MAPPINGS),--curated-mapping $(f)) \
+		--ontology $(IMPORTDIR)/merged_import.owl \
+		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent.sssom.tsv \
+		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv \
+		--output $(TMPDIR)/upheno-cross-species-for-groupings.sssom.tsv
+	python3 ../scripts/upheno_build.py create-upheno-groupings \
+		--cross-species-mapping $(TMPDIR)/upheno-cross-species-for-groupings.sssom.tsv \
 		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent.sssom.tsv \
 		--upheno-subclasses $(TMPDIR)/upheno-subclasses.csv \
 		--start-id 7000000 \
 		--non-eq-groupings $(TEMPLATEDIR)/upheno-ssspo-groupings-no-eq.tsv \
 		--non-eq-alignments $(TEMPLATEDIR)/upheno-ssspo-alignments-no-eq.tsv \
-		--non-eq-species-independent-mapping $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv
+		--non-eq-species-independent-mapping $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv \
+		--obsolete-template $(TEMPLATEDIR)/obsolete.tsv
 	$(MAKE) place_groupings
+	$(MAKE) harmonisation_report
+
+# Harmonisation opportunities (#1047, #1048): exact cross-species pairs (ours, MGI's curated and
+# lexical sets, see the source column) whose terms sit under different uPheno classes, how their
+# EQs differ, and our lexical matches that an external exact match contradicts. A worklist for
+# fixing EQs upstream or placements through upheno-species-independent-manual.sssom.tsv, not
+# applied by the pipeline. Like place_groupings, it reads the files as they are and rebuilds
+# none of them; refresh the MGI sets with refresh_mgi_mappings first. The report is committed,
+# it is the worklist the two issues point at.
+.PHONY: harmonisation_report
+harmonisation_report: $(EXTERNAL_MAPPINGS) | $(REPORTDIR)
+	test -f $(IMPORTDIR)/merged_import.owl
+	python3 ../scripts/upheno_build.py report-harmonisation \
+		--cross-species-mapping $(MAPPINGDIR)/upheno-cross-species.sssom.tsv \
+		$(foreach f,$(EXTERNAL_CURATED_MAPPINGS),--curated-mapping $(f)) \
+		$(foreach f,$(EXTERNAL_LEXICAL_MAPPINGS),--lexical-mapping $(f)) \
+		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent.sssom.tsv \
+		--species-independent-mapping $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv \
+		--dosdp-data-directory $(PATTERNDIR)/data \
+		--patterns-directory $(PATTERNDIR)/dosdp-dev --patterns-directory $(PATTERNDIR)/dosdp-patterns-curated \
+		--labels-ontology $(IMPORTDIR)/merged_import.owl --labels-ontology $(PATTERNDIR)/definitions.owl \
+		--labels-ontology $(COMPONENTSDIR)/upheno-manual-curation.owl \
+		--output $(REPORTDIR)/upheno-harmonisation-opportunities.tsv
 
 # Rebuild src/mappings/upheno-oba.sssom.tsv from the existing upheno.owl and a fresh OBA.
 # Slow and run by hand only, see the upheno-oba rules at the top of this file.

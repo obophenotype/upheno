@@ -253,6 +253,14 @@ def generate_upheno_label(group, labels):
         combined += " phenotype"
     return combined
 
+def read_obsolete_template(path):
+    """{obsolete class: its replaced_by, or ""} from a ROBOT obsoletion template (src/templates/obsolete.tsv), as CURIEs."""
+    df = pd.read_csv(path, sep="\t", dtype=str, skiprows=[1]).fillna("")
+    df = df[df["Obsolete"] == "true"]
+    def curie(iri):
+        return iri.replace("http://purl.obolibrary.org/obo/", "").replace("_", ":", 1)
+    return {curie(i): curie(r) for i, r in zip(df["Ontology ID"], df["Replaced"])}
+
 @upheno.command()
 @click.option("--cross-species-mapping", type=click.Path(exists=True))
 @click.option("--species-independent-mapping", type=click.Path(exists=True))
@@ -261,7 +269,9 @@ def generate_upheno_label(group, labels):
 @click.option("--non-eq-groupings", type=click.Path())
 @click.option("--non-eq-alignments", type=click.Path())
 @click.option("--non-eq-species-independent-mapping", type=click.Path())
-def create_upheno_groupings(cross_species_mapping, species_independent_mapping, upheno_subclasses, start_id, non_eq_groupings, non_eq_alignments, non_eq_species_independent_mapping):
+@click.option("--obsolete-template", type=click.Path(exists=True),
+              help="ROBOT obsoletion template. If a parent or alignment target to be written is obsolete there, stop and write nothing.")
+def create_upheno_groupings(cross_species_mapping, species_independent_mapping, upheno_subclasses, start_id, non_eq_groupings, non_eq_alignments, non_eq_species_independent_mapping, obsolete_template):
     # 1. Read both as dataframes
     df_cross_species = pd.read_csv(cross_species_mapping, sep="\t", dtype=str, comment="#")
     df_meta = pd.read_csv(upheno_subclasses, dtype=str)
@@ -278,11 +288,30 @@ def create_upheno_groupings(cross_species_mapping, species_independent_mapping, 
     # 3. Build sets of related phenotype IDs from df_cross_species
     groups = []
     id_graph = defaultdict(set)
-    
+    # Edges from an external set (add-cross-species-mappings sets mapping_source), and the graph
+    # without them, so alignments that only exist because of an external edge can be told apart
+    external_edges = {}
+    own_graph = defaultdict(set)
 
     for _, row in df_cross_species.iterrows():
         id_graph[row["subject_id"]].add(row["object_id"])
         id_graph[row["object_id"]].add(row["subject_id"])
+        source = row.get("mapping_source")
+        if isinstance(source, str) and source:
+            external_edges[tuple(sorted((row["subject_id"], row["object_id"])))] = source
+        else:
+            own_graph[row["subject_id"]].add(row["object_id"])
+            own_graph[row["object_id"]].add(row["subject_id"])
+
+    def own_component(node):
+        """Terms reachable from node through our own cross-species edges only."""
+        seen, todo = {node}, [node]
+        while todo:
+            for neighbor in own_graph[todo.pop()]:
+                if neighbor not in seen:
+                    seen.add(neighbor)
+                    todo.append(neighbor)
+        return seen
     
     map_superclasses = {}
     map_labels = {}
@@ -343,7 +372,6 @@ def create_upheno_groupings(cross_species_mapping, species_independent_mapping, 
         ]
 
         # Build a lookup index: phenotype_id -> set of mapping rows
-        from collections import defaultdict
         mapping_index = defaultdict(set)
         for _, row in df_filtered.iterrows():
             for pid in (row["subject_id"], row["object_id"]):
@@ -351,10 +379,12 @@ def create_upheno_groupings(cross_species_mapping, species_independent_mapping, 
 
         phenotypes = [f"  {pid} ({map_labels.get(pid, pid)})\n" for pid in group]
         mappings = []
+        pairs = set()
         for pid in group:
             for subj, obj in mapping_index.get(pid, []):
                 pair = tuple(sorted([subj, obj]))
-                if pair not in mappings:
+                if pair not in pairs:
+                    pairs.add(pair)
                     pair_1 = pair[0]
                     pair_2 = pair[1]
                     pair_1_label = map_labels.get(pair_1, "")
@@ -366,12 +396,13 @@ def create_upheno_groupings(cross_species_mapping, species_independent_mapping, 
                         "object_label": pair_2_label,
                         "predicate_id": "semapv:crossSpeciesExactMatch",
                         "mapping_justification": "semapv:UnspecifiedMatching",
+                        "mapping_source": external_edges.get(pair, ""),
                         "comment": f"Mapping from group: {"|".join([map_labels.get(x, "") + " (" + x + ")" for x in group])}",
                     })
 
         mappings_str = [
             f"    {a} ({map_labels.get(a, '')}) <-> {b} ({map_labels.get(b, '')})\n"
-            for a, b in sorted(mappings)
+            for a, b in sorted(pairs)
         ]
 
         warning_str = (
@@ -391,7 +422,6 @@ def create_upheno_groupings(cross_species_mapping, species_independent_mapping, 
     conflicts_manual_resolution = []
     for group in groups:
         generated = False
-        conflict = False
         upheno_ids = set(map_species_independent.get(x) for x in group if x in map_species_independent)
         non_upheno_ids = set(x for x in group if not x.startswith("UPHENO:"))
         upheno_ids.discard(None)
@@ -418,7 +448,12 @@ def create_upheno_groupings(cross_species_mapping, species_independent_mapping, 
         elif len(upheno_ids) > 1:
             group_str = ", ".join([f"{x} ({map_labels.get(x, '')})" for x in group])
             click.echo(f"Warning: multiple UPHENO IDs found for group {group_str}", err=True)
-            conflict = True
+            # Left for manual resolution. Don't align the group: upheno_id is unset here
+            # (or still holds the previous group's ID).
+            warning_str, mappings = generate_warning_for_group(group, map_labels, df_cross_species, df_species_independent)
+            conflicts_manual_resolution.extend(mappings)
+            logger.warning(warning_str)
+            continue
         else:
             upheno_id = list(upheno_ids)[0]
 
@@ -436,12 +471,19 @@ def create_upheno_groupings(cross_species_mapping, species_independent_mapping, 
                     "comment": comment
                 })
             map_labels_reverse[upheno_label] = upheno_id
-        
-        if conflict:
-            warning_str, mappings = generate_warning_for_group(group, map_labels, df_cross_species, df_species_independent)
-            conflicts_manual_resolution.extend(mappings)
-            logger.warning(warning_str)
-        
+
+        # An alignment depends on an external edge if our own edges do not connect the term to a
+        # member already mapped to upheno_id, or (no such member) do not connect the group.
+        mapped_members = {x for x in group if map_species_independent.get(x) == upheno_id}
+        group_external = sorted((pair, src) for pair, src in external_edges.items() if pair[0] in group)
+
+        def through_external(phenotype_id):
+            if not group_external:
+                return False
+            if mapped_members:
+                return not (own_component(phenotype_id) & mapped_members)
+            return not group <= own_component(phenotype_id)
+
         for phenotype_id in non_upheno_ids:
             phenotype_label = map_labels.get(phenotype_id, phenotype_id)
             if phenotype_id not in map_species_independent:
@@ -451,14 +493,37 @@ def create_upheno_groupings(cross_species_mapping, species_independent_mapping, 
                     "phenotype_id": phenotype_id,
                     "phenotype_label": phenotype_label
                 })
-                new_mappings.append({
+                mapping = {
                     "subject_id": phenotype_id,
                     "subject_label": phenotype_label,
                     "predicate_id": "semapv:crossSpeciesExactMatch",
                     "object_id": upheno_id,
                     "object_label": upheno_label,
                     "mapping_justification": "semapv:LogicalReasoning"
-                })
+                }
+                if through_external(phenotype_id):
+                    # Chained: an external cross-species exact match plus the partner's uPheno mapping.
+                    # Name the external edges that leave the term's own component.
+                    own = own_component(phenotype_id)
+                    used = [(p, src) for p, src in group_external if (p[0] in own) != (p[1] in own)] or group_external
+                    mapping["mapping_justification"] = "semapv:MappingChaining"
+                    mapping["mapping_source"] = "|".join(sorted({src for _, src in used}))
+                    mapping["comment"] = "Aligned through external exact match " + ", ".join(
+                        f"{x} ({map_labels.get(x, '')}) = {y} ({map_labels.get(y, '')})" for (x, y), _ in used)
+                new_mappings.append(mapping)
+
+    # Parents come from the subclasses CSV, which is built from the last upheno.owl, so classes
+    # obsoleted since then can still show up there (#1065).
+    if obsolete_template:
+        obsolete = read_obsolete_template(obsolete_template)
+        used = {p for g in new_groupings for p in g["parent"].split("|")} | {a["upheno_id"] for a in new_alignments}
+        stale = sorted(used & obsolete.keys())
+        if stale:
+            lines = [f"  {c} ({map_labels.get(c, '')})" + (f", replaced by {obsolete[c]}" if obsolete[c] else "") for c in stale]
+            raise click.ClickException(
+                f"{len(stale)} uPheno class(es) to be written as grouping parent or alignment target are obsolete in {obsolete_template}:\n"
+                + "\n".join(lines)
+                + f"\n{upheno_subclasses} predates these obsoletions. Rebuild upheno.owl (or replace the ids in the CSV) and run again. Nothing was written.")
 
     if new_groupings:
         df_new_groupings = pd.DataFrame(new_groupings).drop_duplicates().sort_values(by=["upheno_id"])
@@ -571,6 +636,296 @@ def place_upheno_groupings(ontology, mappings, groupings):
 
     df_groupings.to_csv(groupings, sep="\t", index=False)
     click.echo(f"{added} computed parents on {groupings_with} grouping classes.")
+
+def read_external_mappings(path):
+    """An external SSSOM set (MGI's, mirrored into src/mappings) as subject_id, predicate_id,
+    object_id. Every row counts, whichever label or synonym a lexical match came from."""
+    df = pd.read_csv(path, sep="\t", dtype=str, comment="#")
+    return df[["subject_id", "predicate_id", "object_id"]].dropna()
+
+
+def external_exact_matches(curated, lexical):
+    """Exact matches from external sets: all exact matches of the curated sets, plus the exact
+    matches of the lexical sets that the curated sets do not contradict. A curated set
+    contradicts a lexical pair it does not have as an exact match itself when it maps the same
+    two terms with another predicate, or exact-matches either term to a different term of the
+    other's ontology.
+
+    Returns (DataFrame of subject_id, object_id, source; DataFrame of contradicted lexical pairs)."""
+    prefix = lambda curie: curie.split(":")[0]
+    frames = []
+    curated_predicates = defaultdict(set)  # (a, b) sorted -> predicates
+    curated_exact = defaultdict(set)       # term -> exact partners
+    for path in curated:
+        df = read_external_mappings(path)
+        for s, p, o in zip(df["subject_id"], df["predicate_id"], df["object_id"]):
+            curated_predicates[tuple(sorted((s, o)))].add(p)
+            if p == "skos:exactMatch":
+                curated_exact[s].add(o)
+                curated_exact[o].add(s)
+        frames.append(df[df["predicate_id"] == "skos:exactMatch"].drop_duplicates(
+            subset=["subject_id", "object_id"]).assign(source=external_source(path)))
+
+    def contradicted(s, o):
+        predicates = curated_predicates.get(tuple(sorted((s, o))), set())
+        if "skos:exactMatch" in predicates:
+            return False
+        if predicates:
+            return True
+        for a, b in ((s, o), (o, s)):
+            if any(prefix(p) == prefix(b) and p != b for p in curated_exact.get(a, ())):
+                return True
+        return False
+
+    rejected = []
+    for path in lexical:
+        df = read_external_mappings(path)
+        # One row per matched label or synonym, so the same pair can come several times
+        df = df[df["predicate_id"] == "skos:exactMatch"].drop_duplicates(subset=["subject_id", "object_id"])
+        mask = [contradicted(s, o) for s, o in zip(df["subject_id"], df["object_id"])]
+        rejected.append(df[mask].assign(source=external_source(path)))
+        frames.append(df[[not m for m in mask]].assign(source=external_source(path)))
+    columns = ["subject_id", "object_id", "source"]
+    exact = pd.concat(frames)[columns] if frames else pd.DataFrame(columns=columns)
+    rejected = pd.concat(rejected)[columns] if rejected else pd.DataFrame(columns=columns)
+    return exact, rejected
+
+
+def external_source(path):
+    return os.path.basename(path).replace(".sssom.tsv", "")
+
+
+def lexical_matches_contradicted_by(df_cross, df_external):
+    """Mask of our purely lexical (semapv:LexicalMatching) cross-species edges that link a term
+    from an external exact match to a different term of the partner's ontology."""
+    partner = defaultdict(set)
+    for s, o in zip(df_external["subject_id"], df_external["object_id"]):
+        partner[s].add(o)
+        partner[o].add(s)
+    prefix = lambda curie: curie.split(":")[0]
+
+    def contradicted(row):
+        if row["mapping_justification"] != "semapv:LexicalMatching":
+            return False
+        for a, b in ((row["subject_id"], row["object_id"]), (row["object_id"], row["subject_id"])):
+            if a in partner and b not in partner[a] and prefix(b) in {prefix(p) for p in partner[a]}:
+                return True
+        return False
+
+    if df_cross.empty:
+        return pd.Series([], dtype=bool)
+    return df_cross.apply(contradicted, axis=1)
+
+
+def mapping_set_id(path):
+    """mapping_set_id from the header of an SSSOM TSV, or the file name if it has none."""
+    with open(path) as f:
+        for line in f:
+            if not line.startswith("#"):
+                break
+            m = re.match(r"^#\s*mapping_set_id:\s*(\S+)", line)
+            if m:
+                return m.group(1)
+    return os.path.basename(path)
+
+
+def current_classes(ontology_file):
+    """CURIEs of the OBO classes declared and not deprecated in an OFN file (e.g. the merged import)."""
+    declared, deprecated = set(), set()
+    obo = re.compile(r"<http://purl\.obolibrary\.org/obo/([A-Za-z]+)_(\w+)>")
+    with open(ontology_file) as f:
+        for line in f:
+            if line.startswith("Declaration(Class("):
+                m = obo.search(line)
+                if m:
+                    declared.add(f"{m.group(1)}:{m.group(2)}")
+            elif line.startswith("AnnotationAssertion(owl:deprecated ") and '"true"' in line:
+                m = obo.search(line)
+                if m:
+                    deprecated.add(f"{m.group(1)}:{m.group(2)}")
+    return declared - deprecated
+
+
+@upheno.command()
+@click.option("--cross-species-mapping", type=click.Path(exists=True), required=True)
+@click.option("--curated-mapping", type=click.Path(exists=True), multiple=True,
+              help="Curated external SSSOM set (e.g. mp-hp-mgi-all); repeatable")
+@click.option("--ontology", type=click.Path(exists=True), required=True,
+              help="OFN file with the current classes (imports/merged_import.owl); pairs with a term "
+                   "that is not declared there or is deprecated are skipped")
+@click.option("--species-independent-mapping", type=click.Path(exists=True), multiple=True,
+              help="SSSOM set mapping species terms to uPheno classes; repeatable. Pairs with a term "
+                   "that already has a uPheno class are left for curator review")
+@click.option("--output", type=click.Path(), required=True)
+def add_cross_species_mappings(cross_species_mapping, curated_mapping, ontology, species_independent_mapping, output):
+    """Add the exact matches of curated external mapping sets to the cross-species mappings that
+    create-upheno-groupings reads. Added rows have the set's mapping_set_id as mapping_source, so
+    create-upheno-groupings can tell them apart. Only pairs between terms without a uPheno class are
+    used, so external matches add groupings but do not place a term under an existing class or join
+    two classes; the other pairs are for curator review. They replace our own purely lexical matches that
+    link one of their terms to a different term of the partner's ontology; logically backed edges
+    and edges to other ontologies stay."""
+    df_cross = pd.read_csv(cross_species_mapping, sep="\t", dtype=str, comment="#")
+    classes = current_classes(ontology)
+    placed = set()
+    for path in species_independent_mapping:
+        df_si = pd.read_csv(path, sep="\t", dtype=str, comment="#")
+        df_si = df_si[df_si["predicate_id"] == "semapv:crossSpeciesExactMatch"]
+        for s, o in zip(df_si["subject_id"], df_si["object_id"]):
+            if s.startswith("UPHENO:") != o.startswith("UPHENO:"):
+                placed.add(o if s.startswith("UPHENO:") else s)
+    frames = []
+    for path in curated_mapping:
+        df = read_external_mappings(path)
+        df = df[df["predicate_id"] == "skos:exactMatch"].drop_duplicates(subset=["subject_id", "object_id"])
+        known_terms = df["subject_id"].isin(classes) & df["object_id"].isin(classes)
+        click.echo(f"{path}: {len(df)} exact matches, skipping {int((~known_terms).sum())} with a term that is "
+                   f"not a current class in {ontology}")
+        df = df[known_terms]
+        unplaced = ~df["subject_id"].isin(placed) & ~df["object_id"].isin(placed)
+        click.echo(f"{path}: not using {int((~unplaced).sum())} pairs with a term that already has a uPheno class")
+        frames.append(df[unplaced].assign(mapping_source=mapping_set_id(path)))
+    df_external = pd.concat(frames) if frames else pd.DataFrame(columns=["subject_id", "object_id", "mapping_source"])
+    dropped = lexical_matches_contradicted_by(df_cross, df_external).values
+    click.echo(f"Dropping {int(dropped.sum())} of our lexical cross-species edges that an external match contradicts")
+    df_cross = df_cross[~dropped]
+    known = set(zip(df_cross["subject_id"], df_cross["object_id"]))
+    known |= {(o, s) for s, o in known}
+    df_new = df_external[[(s, o) not in known for s, o in zip(df_external["subject_id"], df_external["object_id"])]]
+    df_new = df_new.drop_duplicates(subset=["subject_id", "object_id"])
+    df_new = df_new[["subject_id", "object_id", "mapping_source"]].assign(
+        predicate_id="semapv:crossSpeciesExactMatch", mapping_justification="semapv:ManualMappingCuration")
+    click.echo(f"Adding {len(df_new)} of {len(df_external)} external exact matches")
+    pd.concat([df_cross, df_new]).to_csv(output, sep="\t", index=False)
+
+
+@upheno.command()
+@click.option("--cross-species-mapping", type=click.Path(exists=True), required=True)
+@click.option("--curated-mapping", type=click.Path(exists=True), multiple=True,
+              help="Curated external SSSOM set (e.g. mp-hp-mgi-all); repeatable")
+@click.option("--lexical-mapping", type=click.Path(exists=True), multiple=True,
+              help="Lexical external SSSOM set (e.g. mp-hp-mgi-lex); repeatable")
+@click.option("--species-independent-mapping", type=click.Path(exists=True), multiple=True, required=True,
+              help="SSSOM set mapping species terms to uPheno classes; repeatable")
+@click.option("--dosdp-data-directory", type=click.Path(exists=True), required=True,
+              help="src/patterns/data, with one subdirectory per pattern pipeline")
+@click.option("--patterns-directory", type=click.Path(exists=True), multiple=True, required=True)
+@click.option("--labels-ontology", type=click.Path(exists=True), multiple=True,
+              help="OFN files to take labels from (merged import, definitions, components)")
+@click.option("--output", type=click.Path(), required=True)
+def report_harmonisation(cross_species_mapping, curated_mapping, lexical_mapping, species_independent_mapping,
+                         dosdp_data_directory, patterns_directory, labels_ontology,
+                         output):
+    """Report harmonisation opportunities between species phenotype ontologies.
+
+    split_placement: an exact cross-species pair (ours or external) whose two terms sit under
+    different uPheno classes, at least one of them not logically defined (e.g. a grouping).
+    unharmonised_eq: the same, with two different logically defined classes; pattern, PATO and
+    fillers of both, and what differs. conflicting_match: one of our purely lexical matches that
+    links a term from an external exact match to a different term."""
+    import glob
+    import yaml
+    OBO = "http://purl.obolibrary.org/obo/"
+    curie = lambda iri: iri.replace(OBO, "").replace("_", ":", 1)
+
+    # uPheno class -> (pattern, {variable: filler}); pattern -> PATO qualities it fixes
+    fills = {}
+    for f in glob.glob(os.path.join(dosdp_data_directory, "*", "*.tsv")):
+        pattern = os.path.basename(f)[:-4]
+        for _, r in pd.read_csv(f, sep="\t", dtype=str).fillna("").iterrows():
+            if r.get("defined_class"):
+                fills[curie(r["defined_class"])] = (pattern, {k: curie(v) for k, v in r.items()
+                    if k not in ("defined_class", "defined_class_name") and v})
+    fixed_pato = {}
+    for d in patterns_directory:
+        for f in glob.glob(os.path.join(d, "*.yaml")):
+            try:
+                y = yaml.safe_load(open(f)) or {}
+            except yaml.YAMLError:
+                continue
+            fixed_pato[os.path.basename(f)[:-5]] = [v for v in (y.get("classes") or {}).values()
+                                                    if str(v).startswith("PATO:") and v != "PATO:0000460"]
+
+    labels = {}
+    label_line = re.compile(r'^AnnotationAssertion\(rdfs:label <http://purl\.obolibrary\.org/obo/([A-Za-z]+_\w+)> "(.*?)"')
+    for f in labels_ontology:
+        for line in open(f):
+            m = label_line.match(line)
+            if m:
+                labels.setdefault(curie(OBO + m.group(1)), m.group(2))
+    lab = lambda c: f"{c} {labels.get(c, '')}".strip()
+
+    # Root-level placements (phenotypic effect, taxon specific phenotype) say nothing about harmonisation
+    roots = {"UPHENO:0001001", "UPHENO:0001003"}
+    to_upheno = defaultdict(set)
+    for path in species_independent_mapping:
+        df_si = pd.read_csv(path, sep="\t", dtype=str, comment="#")
+        for s, o in zip(df_si["subject_id"], df_si["object_id"]):
+            if o.startswith("UPHENO:") and not s.startswith("UPHENO:") and o not in roots:
+                to_upheno[s].add(o)
+
+    sources = defaultdict(set)  # (a, b) sorted -> sources
+    df_cross = pd.read_csv(cross_species_mapping, sep="\t", dtype=str, comment="#")
+    for s, o, j in zip(df_cross["subject_id"], df_cross["object_id"], df_cross["mapping_justification"]):
+        if not s.startswith("UPHENO:") and not o.startswith("UPHENO:"):
+            sources[tuple(sorted((s, o)))].add(f"upheno:{j.replace('semapv:', '')}")
+    df_external, df_rejected = external_exact_matches(curated_mapping, lexical_mapping)
+    for s, o, source in zip(df_external["subject_id"], df_external["object_id"], df_external["source"]):
+        sources[tuple(sorted((s, o)))].add(source)
+    click.echo(f"{len(df_external)} external exact matches; {len(df_rejected)} lexical ones dropped "
+               f"because a curated set contradicts them")
+
+    conflicts = defaultdict(set)  # (a, b) sorted -> external sources that contradict it
+    for source, df_source in df_external.groupby("source"):
+        for s, o in df_cross[lexical_matches_contradicted_by(df_cross, df_source).values][["subject_id", "object_id"]].values:
+            conflicts[tuple(sorted((s, o)))].add(source)
+    rows = [{"type": "conflicting_match", "source": "|".join(sorted(source)), "term_a": lab(a), "term_b": lab(b),
+             "note": "our lexical match links a term of an external exact match to a different term"}
+            for (a, b), source in sorted(conflicts.items())]
+
+    def side(classes):
+        kinds, pats, quals, others = [], [], [], []
+        for c in sorted(classes):
+            if c.startswith("UPHENO:7"):
+                kinds.append("grouping")
+                continue
+            if c not in fills:
+                kinds.append("other")
+                continue
+            kinds.append("defined")
+            p, fs = fills[c]
+            pats.append(p)
+            quals += [lab(q) for q in fixed_pato.get(p, [])]
+            for var, v in fs.items():
+                if v.startswith("PATO:"):
+                    quals.append(lab(v))
+                else:
+                    others.append(f"{var}={lab(v)}")
+        return "+".join(sorted(set(kinds))), "; ".join(pats), "; ".join(quals), "; ".join(others)
+
+    for (a, b), source in sorted(sources.items()):
+        ua, ub = to_upheno.get(a, set()), to_upheno.get(b, set())
+        if not ua or not ub or ua & ub:
+            continue
+        sa, sb = side(ua), side(ub)
+        case = f"{sa[0]}/{sb[0]}"
+        if case == "defined/defined":
+            differs = [n for n, x, y in (("pattern", sa[1], sb[1]), ("PATO", sa[2], sb[2]), ("filler", sa[3], sb[3])) if x != y]
+            kind, note = "unharmonised_eq", "differs in " + (", ".join(differs) or "nothing visible")
+        else:
+            kind, note = "split_placement", case
+        rows.append({"type": kind, "source": "|".join(sorted(source)), "term_a": lab(a),
+                     "upheno_a": "|".join(lab(c) for c in sorted(ua)), "pattern_a": sa[1], "pato_a": sa[2], "fillers_a": sa[3],
+                     "term_b": lab(b), "upheno_b": "|".join(lab(c) for c in sorted(ub)),
+                     "pattern_b": sb[1], "pato_b": sb[2], "fillers_b": sb[3], "note": note})
+
+    cols = ["type", "source", "term_a", "upheno_a", "pattern_a", "pato_a", "fillers_a",
+            "term_b", "upheno_b", "pattern_b", "pato_b", "fillers_b", "note"]
+    df_rows = pd.DataFrame(rows, columns=cols)
+    df_rows.to_csv(output, sep="\t", index=False)
+    click.echo(f"Wrote {len(rows)} harmonisation opportunities to {output}:\n"
+               f"{df_rows.groupby(['type', 'source']).size().to_string()}")
+
 
 # Subcommand: help
 @upheno.command()
