@@ -12,7 +12,7 @@
 
 
 # Fingerprint of the configuration file when this Makefile was last generated
-CONFIG_HASH               = cb054c7c39a5362fdd8af686411126edab628fc6103da562c6a40cb18ffe787e
+CONFIG_HASH               = c6bcb3f43ff43b702c49d5fcb49c4c8c17e59aeda91d94eff4e17ad20ee9fd33
 
 # ----------------------------------------
 # Common variables
@@ -1594,6 +1594,10 @@ validate_idranges:
 .PHONY: update_repo
 update_repo:
 	odk update
+
+.PHONY: update_docs
+update_docs:
+	mkdocs gh-deploy --config-file ../../mkdocs.yaml
 
 .PHONY: clean
 clean:

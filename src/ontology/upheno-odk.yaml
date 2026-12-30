@@ -5,10 +5,12 @@ git_main_branch: master
 repo: upheno
 public_release: github
 # qc.yml is hand-written (merged import from the latest release, DOSDP assembly), so ODK
-# must not manage it; docs.yml is hand-written too and ODK leaves it alone without a
-# documentation section.
+# must not manage it. docs.yml and docs/odk-workflows/ are ODK's (documentation section
+# below); mkdocs.yaml and the other docs pages are ours, ODK only installs them if missing.
 workflows:
   - docs
+documentation:
+  documentation_system: mkdocs
 report_fail_on: none
 use_dosdps: TRUE
 dosdp_tools_options: "--obo-prefixes=true"
