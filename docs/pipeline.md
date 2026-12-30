@@ -190,8 +190,10 @@ directory at the top level of the repo.
 
 Follow the ODK release workflow: eyeball `upheno.owl` in Protégé, commit on the release
 branch, open a PR and review `upheno.obo` / `upheno-base.owl` / `upheno-full.owl`, merge
-after CI + review, then draft a GitHub release tagged `v<data-version>` (the date from
-`upheno.obo`'s `data-version:`).
+after CI + review, then run `sh run.sh make public_release VERSION=<data-version>` on the
+merged `master` (the date from `upheno.obo`'s `data-version:`). This is the ODK 1.7 target: it
+publishes the release tagged `v<data-version>` straight away, with no draft step (see
+[the release how-to](howto/run-upheno2-release.md)).
 
 **The merged import ships with the release.** CI downloads `merged_import.owl.gz` from the
 latest release instead of rebuilding imports (the file is ~200MB and gitignored).
