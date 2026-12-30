@@ -43,8 +43,10 @@ jobs:
       - name: Run ontology QC checks
         # The ODK Makefile ignores ROBOT_ENV, so the heap has to be set in the environment;
         # without it ROBOT gets the JVM default (a quarter of the runner's memory).
+        # The ODK 1.7 robot wrapper reads JAVA_OPTS only; ROBOT_JAVA_ARGS is kept for 1.6.
         env:
           DEFAULT_BRANCH: master
+          JAVA_OPTS: -Xmx12G
           ROBOT_JAVA_ARGS: -Xmx12G
         # QC runs on the edit file only (see robot: report: in upheno-odk.yaml); release
         # assets like upheno-base.owl are too big to build on a standard runner.
