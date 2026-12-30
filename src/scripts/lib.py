@@ -2165,7 +2165,9 @@ class LexicalMapping:
             {
                 "lexical": "semapv:LexicalMatching",
                 "logical": "semapv:LogicalReasoning",
-                "lexical-logical": "semapv:LexicalAndLogicalMatching",
+                # found by both: SSSOM has no lexical-and-logical justification, CompositeMatching
+                # is the one for several combined matching approaches
+                "lexical-logical": "semapv:CompositeMatching",
             }
         )
 

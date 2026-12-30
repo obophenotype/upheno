@@ -124,14 +124,11 @@ MIRRORED_MAPPINGS = mp-hp-mgi-all mp-hp-mgi-lex
 normalize_mappings:
 	$(MAKE_FAST) $(foreach n,$(filter-out $(MIRRORED_MAPPINGS),$(MAPPINGS)),normalize-sssom-$(n))
 
-# ODK 1.7 runs validate_mappings (sssom-cli) in make test. These sets do not load yet: the apo-*
-# sets have no SSSOM metadata, the manual set is a header-less pipeline input (its metadata comes
-# from config/upheno-species-independent.sssom.yml) and the cross-species set uses
-# semapv:LexicalAndLogicalMatching, which is not a valid justification. Drop a set from this list
-# once make validate-sssom-<id> passes for it.
-UNVALIDATED_MAPPINGS = apo-go apo-oba apo-pato upheno-species-independent-manual upheno-cross-species
-validate_mappings:
-	$(MAKE_FAST) $(foreach n,$(filter-out $(UNVALIDATED_MAPPINGS),$(MAPPINGS)),validate-sssom-$(n))
+# The manual set is a header-less pipeline input: upheno_build.py rewrites it with pandas, and the
+# pipeline reads it with config/upheno-species-independent.sssom.yml as its metadata. Validate it
+# the same way.
+validate-sssom-upheno-species-independent-manual:
+	sssom-cli --no-stdout $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv:config/upheno-species-independent.sssom.yml
 
 $(REPORTDIR)/%_phenotype_data.csv: $(MIRRORDIR)/%.owl $(SPARQLDIR)/%_phenotypes.sparql
 	$(ROBOT) query -f csv -i $< --query $(SPARQLDIR)/$*_phenotypes.sparql $@
