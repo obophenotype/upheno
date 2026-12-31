@@ -3691,7 +3691,6 @@ HP:0001933	Subcutaneous hemorrhage	semapv:crossSpeciesExactMatch	MP:0031152	subc
 HP:0001933	Subcutaneous hemorrhage	semapv:crossSpeciesExactMatch	UPHENO:7000303		semapv:LogicalReasoning	obo:hp	obo:upheno
 HP:0001935	Microcytic anemia	semapv:crossSpeciesExactMatch	MP:0002810	microcytic anemia	semapv:CompositeMatching	obo:hp	obo:mp
 HP:0001935	Microcytic anemia	semapv:crossSpeciesExactMatch	UPHENO:7000304		semapv:LogicalReasoning	obo:hp	obo:upheno
-HP:0001939	Abnormality of metabolism/homeostasis	semapv:crossSpeciesExactMatch	UPHENO:0049904		semapv:LogicalReasoning	obo:hp	obo:upheno
 HP:0001941	Acidosis	semapv:crossSpeciesExactMatch	MP:0003031	acidosis	semapv:CompositeMatching	obo:hp	obo:mp
 HP:0001941	Acidosis	semapv:crossSpeciesExactMatch	UPHENO:7000305		semapv:LogicalReasoning	obo:hp	obo:upheno
 HP:0001942	Metabolic acidosis	semapv:crossSpeciesExactMatch	MP:0012551	metabolic acidosis	semapv:CompositeMatching	obo:hp	obo:mp
@@ -30126,7 +30125,6 @@ UPHENO:0049891		semapv:crossSpeciesExactMatch	ZP:0002438	developmental pigmentat
 UPHENO:0049893		semapv:crossSpeciesExactMatch	WBPhenotype:0000223	acetylcholine metabolism variant	semapv:LogicalReasoning	obo:upheno	obo:wbphenotype
 UPHENO:0049899		semapv:crossSpeciesExactMatch	ZP:0101208	synaptic signaling process quality, abnormal	semapv:LogicalReasoning	obo:upheno	obo:zp
 UPHENO:0049902		semapv:crossSpeciesExactMatch	ZP:0019025	cytoplasm organization process quality, abnormal	semapv:LogicalReasoning	obo:upheno	obo:zp
-UPHENO:0049904		semapv:crossSpeciesExactMatch	HP:0001939	Abnormality of metabolism/homeostasis	semapv:LogicalReasoning	obo:upheno	obo:hp
 UPHENO:0049904		semapv:crossSpeciesExactMatch	XPO:0141754	abnormal homeostatic process	semapv:LogicalReasoning	obo:upheno	obo:xpo
 UPHENO:0049905		semapv:crossSpeciesExactMatch	DDPHENO:0001466	aberrant microtubule nucleation	semapv:LogicalReasoning	obo:upheno	obo:ddpheno
 UPHENO:0049905		semapv:crossSpeciesExactMatch	FYPO:0007484	abnormal microtubule nucleation	semapv:LogicalReasoning	obo:upheno	obo:fypo

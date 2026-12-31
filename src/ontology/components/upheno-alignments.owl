@@ -7,8 +7,8 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 
 
 Ontology(<http://purl.obolibrary.org/obo/upheno/components/upheno-alignments.owl>
-<http://purl.obolibrary.org/obo/upheno/releases/2026-11-01/components/upheno-alignments.owl>
-Annotation(owl:versionInfo "2026-11-01")
+<http://purl.obolibrary.org/obo/upheno/releases/2026-12-31/components/upheno-alignments.owl>
+Annotation(owl:versionInfo "2026-12-31")
 
 Declaration(Class(<http://purl.obolibrary.org/obo/APO_0000017>))
 Declaration(Class(<http://purl.obolibrary.org/obo/APO_0000082>))
@@ -677,6 +677,7 @@ Declaration(Class(<http://purl.obolibrary.org/obo/HP_0001941>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0001942>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0001943>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0001944>))
+Declaration(Class(<http://purl.obolibrary.org/obo/HP_0001946>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0001947>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0001948>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0001959>))
@@ -797,6 +798,8 @@ Declaration(Class(<http://purl.obolibrary.org/obo/HP_0003042>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0003063>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0003074>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0003103>))
+Declaration(Class(<http://purl.obolibrary.org/obo/HP_0003110>))
+Declaration(Class(<http://purl.obolibrary.org/obo/HP_0003111>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0003115>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0003117>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0003198>))
@@ -1205,6 +1208,8 @@ Declaration(Class(<http://purl.obolibrary.org/obo/HP_0025382>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0025407>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0025435>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0025439>))
+Declaration(Class(<http://purl.obolibrary.org/obo/HP_0025454>))
+Declaration(Class(<http://purl.obolibrary.org/obo/HP_0025456>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0025461>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0025487>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0025491>))
@@ -1381,11 +1386,13 @@ Declaration(Class(<http://purl.obolibrary.org/obo/HP_0031965>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0032016>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0032044>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0032156>))
+Declaration(Class(<http://purl.obolibrary.org/obo/HP_0032180>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0032195>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0032198>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0032199>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0032200>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0032226>))
+Declaration(Class(<http://purl.obolibrary.org/obo/HP_0032243>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0032245>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0032251>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0032308>))
@@ -1412,6 +1419,7 @@ Declaration(Class(<http://purl.obolibrary.org/obo/HP_0032944>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0032948>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0032984>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0033006>))
+Declaration(Class(<http://purl.obolibrary.org/obo/HP_0033012>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0033041>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0033088>))
 Declaration(Class(<http://purl.obolibrary.org/obo/HP_0033122>))
@@ -9053,7 +9061,7 @@ SubClassOf(<http://purl.obolibrary.org/obo/HP_0001935> <http://purl.obolibrary.o
 
 # Class: <http://purl.obolibrary.org/obo/HP_0001939> (<http://purl.obolibrary.org/obo/HP_0001939>)
 
-SubClassOf(<http://purl.obolibrary.org/obo/HP_0001939> <http://purl.obolibrary.org/obo/UPHENO_0049904>)
+SubClassOf(<http://purl.obolibrary.org/obo/HP_0001939> <http://purl.obolibrary.org/obo/UPHENO_0049587>)
 
 # Class: <http://purl.obolibrary.org/obo/HP_0001941> (<http://purl.obolibrary.org/obo/HP_0001941>)
 
@@ -9070,6 +9078,10 @@ SubClassOf(<http://purl.obolibrary.org/obo/HP_0001943> <http://purl.obolibrary.o
 # Class: <http://purl.obolibrary.org/obo/HP_0001944> (<http://purl.obolibrary.org/obo/HP_0001944>)
 
 SubClassOf(<http://purl.obolibrary.org/obo/HP_0001944> <http://purl.obolibrary.org/obo/UPHENO_7000308>)
+
+# Class: <http://purl.obolibrary.org/obo/HP_0001946> (<http://purl.obolibrary.org/obo/HP_0001946>)
+
+SubClassOf(<http://purl.obolibrary.org/obo/HP_0001946> <http://purl.obolibrary.org/obo/UPHENO_0049904>)
 
 # Class: <http://purl.obolibrary.org/obo/HP_0001947> (<http://purl.obolibrary.org/obo/HP_0001947>)
 
@@ -9550,6 +9562,14 @@ SubClassOf(<http://purl.obolibrary.org/obo/HP_0003074> <http://purl.obolibrary.o
 # Class: <http://purl.obolibrary.org/obo/HP_0003103> (<http://purl.obolibrary.org/obo/HP_0003103>)
 
 SubClassOf(<http://purl.obolibrary.org/obo/HP_0003103> <http://purl.obolibrary.org/obo/UPHENO_0087488>)
+
+# Class: <http://purl.obolibrary.org/obo/HP_0003110> (<http://purl.obolibrary.org/obo/HP_0003110>)
+
+SubClassOf(<http://purl.obolibrary.org/obo/HP_0003110> <http://purl.obolibrary.org/obo/UPHENO_0049904>)
+
+# Class: <http://purl.obolibrary.org/obo/HP_0003111> (<http://purl.obolibrary.org/obo/HP_0003111>)
+
+SubClassOf(<http://purl.obolibrary.org/obo/HP_0003111> <http://purl.obolibrary.org/obo/UPHENO_0049904>)
 
 # Class: <http://purl.obolibrary.org/obo/HP_0003115> (<http://purl.obolibrary.org/obo/HP_0003115>)
 
@@ -10805,6 +10825,7 @@ SubClassOf(<http://purl.obolibrary.org/obo/HP_0012334> <http://purl.obolibrary.o
 
 # Class: <http://purl.obolibrary.org/obo/HP_0012337> (<http://purl.obolibrary.org/obo/HP_0012337>)
 
+SubClassOf(<http://purl.obolibrary.org/obo/HP_0012337> <http://purl.obolibrary.org/obo/UPHENO_0049904>)
 SubClassOf(<http://purl.obolibrary.org/obo/HP_0012337> <http://purl.obolibrary.org/obo/UPHENO_7000630>)
 
 # Class: <http://purl.obolibrary.org/obo/HP_0012338> (<http://purl.obolibrary.org/obo/HP_0012338>)
@@ -11182,6 +11203,14 @@ SubClassOf(<http://purl.obolibrary.org/obo/HP_0025435> <http://purl.obolibrary.o
 # Class: <http://purl.obolibrary.org/obo/HP_0025439> (<http://purl.obolibrary.org/obo/HP_0025439>)
 
 SubClassOf(<http://purl.obolibrary.org/obo/HP_0025439> <http://purl.obolibrary.org/obo/UPHENO_7000684>)
+
+# Class: <http://purl.obolibrary.org/obo/HP_0025454> (<http://purl.obolibrary.org/obo/HP_0025454>)
+
+SubClassOf(<http://purl.obolibrary.org/obo/HP_0025454> <http://purl.obolibrary.org/obo/UPHENO_0049904>)
+
+# Class: <http://purl.obolibrary.org/obo/HP_0025456> (<http://purl.obolibrary.org/obo/HP_0025456>)
+
+SubClassOf(<http://purl.obolibrary.org/obo/HP_0025456> <http://purl.obolibrary.org/obo/UPHENO_0049904>)
 
 # Class: <http://purl.obolibrary.org/obo/HP_0025461> (<http://purl.obolibrary.org/obo/HP_0025461>)
 
@@ -11887,6 +11916,10 @@ SubClassOf(<http://purl.obolibrary.org/obo/HP_0032044> <http://purl.obolibrary.o
 
 SubClassOf(<http://purl.obolibrary.org/obo/HP_0032156> <http://purl.obolibrary.org/obo/UPHENO_7000791>)
 
+# Class: <http://purl.obolibrary.org/obo/HP_0032180> (<http://purl.obolibrary.org/obo/HP_0032180>)
+
+SubClassOf(<http://purl.obolibrary.org/obo/HP_0032180> <http://purl.obolibrary.org/obo/UPHENO_0049904>)
+
 # Class: <http://purl.obolibrary.org/obo/HP_0032195> (<http://purl.obolibrary.org/obo/HP_0032195>)
 
 SubClassOf(<http://purl.obolibrary.org/obo/HP_0032195> <http://purl.obolibrary.org/obo/UPHENO_7000792>)
@@ -11906,6 +11939,10 @@ SubClassOf(<http://purl.obolibrary.org/obo/HP_0032200> <http://purl.obolibrary.o
 # Class: <http://purl.obolibrary.org/obo/HP_0032226> (<http://purl.obolibrary.org/obo/HP_0032226>)
 
 SubClassOf(<http://purl.obolibrary.org/obo/HP_0032226> <http://purl.obolibrary.org/obo/UPHENO_0087564>)
+
+# Class: <http://purl.obolibrary.org/obo/HP_0032243> (<http://purl.obolibrary.org/obo/HP_0032243>)
+
+SubClassOf(<http://purl.obolibrary.org/obo/HP_0032243> <http://purl.obolibrary.org/obo/UPHENO_0049904>)
 
 # Class: <http://purl.obolibrary.org/obo/HP_0032245> (<http://purl.obolibrary.org/obo/HP_0032245>)
 
@@ -12010,6 +12047,10 @@ SubClassOf(<http://purl.obolibrary.org/obo/HP_0032984> <http://purl.obolibrary.o
 # Class: <http://purl.obolibrary.org/obo/HP_0033006> (<http://purl.obolibrary.org/obo/HP_0033006>)
 
 SubClassOf(<http://purl.obolibrary.org/obo/HP_0033006> <http://purl.obolibrary.org/obo/UPHENO_7000812>)
+
+# Class: <http://purl.obolibrary.org/obo/HP_0033012> (<http://purl.obolibrary.org/obo/HP_0033012>)
+
+SubClassOf(<http://purl.obolibrary.org/obo/HP_0033012> <http://purl.obolibrary.org/obo/UPHENO_0049904>)
 
 # Class: <http://purl.obolibrary.org/obo/HP_0033041> (<http://purl.obolibrary.org/obo/HP_0033041>)
 
@@ -13322,6 +13363,7 @@ SubClassOf(<http://purl.obolibrary.org/obo/MP_0001695> <http://purl.obolibrary.o
 
 # Class: <http://purl.obolibrary.org/obo/MP_0001764> (<http://purl.obolibrary.org/obo/MP_0001764>)
 
+SubClassOf(<http://purl.obolibrary.org/obo/MP_0001764> <http://purl.obolibrary.org/obo/UPHENO_0049904>)
 SubClassOf(<http://purl.obolibrary.org/obo/MP_0001764> <http://purl.obolibrary.org/obo/UPHENO_7000630>)
 
 # Class: <http://purl.obolibrary.org/obo/MP_0001765> (<http://purl.obolibrary.org/obo/MP_0001765>)
@@ -14770,7 +14812,7 @@ SubClassOf(<http://purl.obolibrary.org/obo/MP_0005375> <http://purl.obolibrary.o
 
 # Class: <http://purl.obolibrary.org/obo/MP_0005376> (<http://purl.obolibrary.org/obo/MP_0005376>)
 
-SubClassOf(<http://purl.obolibrary.org/obo/MP_0005376> <http://purl.obolibrary.org/obo/UPHENO_0049904>)
+SubClassOf(<http://purl.obolibrary.org/obo/MP_0005376> <http://purl.obolibrary.org/obo/UPHENO_0049587>)
 
 # Class: <http://purl.obolibrary.org/obo/MP_0005377> (<http://purl.obolibrary.org/obo/MP_0005377>)
 

@@ -2226,7 +2226,7 @@ HP:0001927	Acanthocytosis	semapv:crossSpeciesExactMatch	UPHENO:7000301	acanthocy
 HP:0001931	Hypochromic anemia	semapv:crossSpeciesExactMatch	UPHENO:7000302	hypochromic anemia	semapv:LogicalReasoning	https://creativecommons.org/publicdomain/zero/1.0/
 HP:0001933	Subcutaneous hemorrhage	semapv:crossSpeciesExactMatch	UPHENO:7000303	subcutaneous hemorrhage	semapv:LogicalReasoning	https://creativecommons.org/publicdomain/zero/1.0/
 HP:0001935	Microcytic anemia	semapv:crossSpeciesExactMatch	UPHENO:7000304	microcytic anemia	semapv:LogicalReasoning	https://creativecommons.org/publicdomain/zero/1.0/
-HP:0001939	Abnormality of metabolism/homeostasis	semapv:crossSpeciesExactMatch	UPHENO:0049904	abnormal homeostatic process	semapv:ManualMappingCuration	https://creativecommons.org/publicdomain/zero/1.0/
+HP:0001939	Abnormality of metabolism/homeostasis	semapv:crossSpeciesBroadMatch	UPHENO:0049587	biological_process phenotype	semapv:ManualMappingCuration	https://creativecommons.org/publicdomain/zero/1.0/
 HP:0001941	Acidosis	semapv:crossSpeciesExactMatch	UPHENO:7000305	acidosis	semapv:LogicalReasoning	https://creativecommons.org/publicdomain/zero/1.0/
 HP:0001942	Metabolic acidosis	semapv:crossSpeciesExactMatch	UPHENO:7000306	metabolic acidosis	semapv:LogicalReasoning	https://creativecommons.org/publicdomain/zero/1.0/
 HP:0001943	Hypoglycemia	semapv:crossSpeciesExactMatch	UPHENO:7000307	hypoglycemia	semapv:LogicalReasoning	https://creativecommons.org/publicdomain/zero/1.0/
@@ -9810,7 +9810,7 @@ MP:0005369	muscle phenotype	semapv:crossSpeciesExactMatch	UPHENO:0002816	abnorma
 MP:0005370	liver/biliary system phenotype	semapv:crossSpeciesExactMatch	UPHENO:0003405	abnormal liver	semapv:ManualMappingCuration	https://creativecommons.org/publicdomain/zero/1.0/
 MP:0005371	limbs/digits/tail phenotype	semapv:crossSpeciesExactMatch	UPHENO:0002830	abnormal limb	semapv:ManualMappingCuration	https://creativecommons.org/publicdomain/zero/1.0/
 MP:0005375	adipose tissue phenotype	semapv:crossSpeciesExactMatch	UPHENO:0076797	abnormal adipose tissue morphology	semapv:ManualMappingCuration	https://creativecommons.org/publicdomain/zero/1.0/
-MP:0005376	homeostasis/metabolism phenotype	semapv:crossSpeciesBroadMatch	UPHENO:0049904	abnormal homeostatic process	semapv:ManualMappingCuration	https://creativecommons.org/publicdomain/zero/1.0/
+MP:0005376	homeostasis/metabolism phenotype	semapv:crossSpeciesBroadMatch	UPHENO:0049587	biological_process phenotype	semapv:ManualMappingCuration	https://creativecommons.org/publicdomain/zero/1.0/
 MP:0005377	hearing/vestibular/ear phenotype	semapv:crossSpeciesBroadMatch	UPHENO:0002903	abnormal ear	semapv:ManualMappingCuration	https://creativecommons.org/publicdomain/zero/1.0/
 MP:0005378	growth/size/body region phenotype	semapv:crossSpeciesBroadMatch	UPHENO:0049874	abnormal growth	semapv:ManualMappingCuration	https://creativecommons.org/publicdomain/zero/1.0/
 MP:0005379	endocrine/exocrine gland phenotype	semapv:crossSpeciesBroadMatch	UPHENO:0003116	abnormal endocrine system	semapv:ManualMappingCuration	https://creativecommons.org/publicdomain/zero/1.0/
@@ -22858,6 +22858,8 @@ UPHENO:0049586		semapv:crossSpeciesExactMatch	ZP:0102333		semapv:LogicalReasonin
 UPHENO:0049587		semapv:crossSpeciesExactMatch	WBPhenotype:0000519		semapv:LogicalReasoning	https://w3id.org/sssom/license/unspecified
 UPHENO:0049587		semapv:crossSpeciesExactMatch	XPO:0116434		semapv:LogicalReasoning	https://w3id.org/sssom/license/unspecified
 UPHENO:0049587	biological_process phenotype	semapv:crossSpeciesExactMatch	FYPO:0005447	abnormal biological process	semapv:MappingInversion	https://creativecommons.org/publicdomain/zero/1.0/
+UPHENO:0049587	biological_process phenotype	semapv:crossSpeciesNarrowMatch	HP:0001939	Abnormality of metabolism/homeostasis	semapv:MappingInversion	https://creativecommons.org/publicdomain/zero/1.0/
+UPHENO:0049587	biological_process phenotype	semapv:crossSpeciesNarrowMatch	MP:0005376	homeostasis/metabolism phenotype	semapv:MappingInversion	https://creativecommons.org/publicdomain/zero/1.0/
 UPHENO:0049588		semapv:crossSpeciesExactMatch	FBcv:0000408		semapv:LogicalReasoning	https://w3id.org/sssom/license/unspecified
 UPHENO:0049588		semapv:crossSpeciesExactMatch	WBPhenotype:0000067		semapv:LogicalReasoning	https://w3id.org/sssom/license/unspecified
 UPHENO:0049588		semapv:crossSpeciesExactMatch	ZP:0100495		semapv:LogicalReasoning	https://w3id.org/sssom/license/unspecified
@@ -23123,8 +23125,6 @@ UPHENO:0049893		semapv:crossSpeciesExactMatch	WBPhenotype:0000223		semapv:Logica
 UPHENO:0049899		semapv:crossSpeciesExactMatch	ZP:0101208		semapv:LogicalReasoning	https://w3id.org/sssom/license/unspecified
 UPHENO:0049902		semapv:crossSpeciesExactMatch	ZP:0019025		semapv:LogicalReasoning	https://w3id.org/sssom/license/unspecified
 UPHENO:0049904		semapv:crossSpeciesExactMatch	XPO:0141754		semapv:LogicalReasoning	https://w3id.org/sssom/license/unspecified
-UPHENO:0049904	abnormal homeostatic process	semapv:crossSpeciesExactMatch	HP:0001939	Abnormality of metabolism/homeostasis	semapv:MappingInversion	https://creativecommons.org/publicdomain/zero/1.0/
-UPHENO:0049904	abnormal homeostatic process	semapv:crossSpeciesNarrowMatch	MP:0005376	homeostasis/metabolism phenotype	semapv:MappingInversion	https://creativecommons.org/publicdomain/zero/1.0/
 UPHENO:0049905		semapv:crossSpeciesExactMatch	DDPHENO:0001466		semapv:LogicalReasoning	https://w3id.org/sssom/license/unspecified
 UPHENO:0049905		semapv:crossSpeciesExactMatch	WBPhenotype:0001589		semapv:LogicalReasoning	https://w3id.org/sssom/license/unspecified
 UPHENO:0049905	microtubule nucleation phenotype	semapv:crossSpeciesExactMatch	FYPO:0007484	abnormal microtubule nucleation	semapv:MappingInversion	https://creativecommons.org/publicdomain/zero/1.0/

@@ -11,7 +11,8 @@ MP:0005379	endocrine/exocrine gland phenotype	UPHENO:0003116	abnormal endocrine 
 MP:0005378	growth/size/body region phenotype	UPHENO:0049874	abnormal growth
 MP:0005377	hearing/vestibular/ear phenotype	UPHENO:0002903	abnormal ear
 MP:0005397	hematopoietic system phenotype	UPHENO:0004459	abnormal hematopoietic system
-MP:0005376	homeostasis/metabolism phenotype	UPHENO:0049904	abnormal homeostatic process
+MP:0005376	homeostasis/metabolism phenotype	UPHENO:0049587	biological_process phenotype
+MP:0001764	abnormal homeostasis	UPHENO:0049904	abnormal homeostatic process
 MP:0005387	immune system phenotype	UPHENO:0002948	abnormal immune system
 MP:0010771	integument phenotype	UPHENO:0002635	abnormal integument
 MP:0005371	limbs/digits/tail phenotype	UPHENO:0002830	abnormal limb
@@ -39,7 +40,16 @@ HP:0000818	Abnormality of the endocrine system	UPHENO:0003116	abnormal endocrine
 HP:0001507	Growth abnormality	UPHENO:0049874	abnormal growth
 HP:0000598	Abnormality of the ear	UPHENO:0002903	abnormal ear
 HP:0001871	Abnormality of blood and blood-forming tissues	UPHENO:0004459	abnormal hematopoietic system
-HP:0001939	Abnormality of metabolism/homeostasis	UPHENO:0049904	abnormal homeostatic process
+HP:0001939	Abnormality of metabolism/homeostasis	UPHENO:0049587	biological_process phenotype
+HP:0012337	Abnormal homeostasis	UPHENO:0049904	abnormal homeostatic process
+HP:0003110	Abnormality of urine homeostasis	UPHENO:0049904	abnormal homeostatic process
+HP:0003111	Abnormal circulating electrolyte concentration	UPHENO:0049904	abnormal homeostatic process
+HP:0032180	Abnormal circulating metabolite concentration	UPHENO:0049904	abnormal homeostatic process
+HP:0025454	Abnormal CSF metabolite concentration	UPHENO:0049904	abnormal homeostatic process
+HP:0025456	Abnormal CSF protein concentration	UPHENO:0049904	abnormal homeostatic process
+HP:0032243	Abnormal tissue metabolite concentration	UPHENO:0049904	abnormal homeostatic process
+HP:0033012	Abnormal salivary metabolite concentration	UPHENO:0049904	abnormal homeostatic process
+HP:0001946	Ketosis	UPHENO:0049904	abnormal homeostatic process
 HP:0002715	Abnormality of the immune system	UPHENO:0002948	abnormal immune system
 HP:0001574	Abnormality of the integument	UPHENO:0002635	abnormal integument
 HP:0040064	Abnormality of limbs	UPHENO:0002830	abnormal limb
