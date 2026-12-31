@@ -7,9 +7,15 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 
 
 Ontology(<http://purl.obolibrary.org/obo/upheno/components/upheno-manual-curation.owl>
-<http://purl.obolibrary.org/obo/upheno/releases/2026-11-06/components/upheno-manual-curation.owl>
-Annotation(owl:versionInfo "2026-11-06")
+<http://purl.obolibrary.org/obo/upheno/releases/2026-12-15/components/upheno-manual-curation.owl>
+Annotation(owl:versionInfo "2026-12-15")
 
+Declaration(Class(<http://purl.obolibrary.org/obo/PATO_0000001>))
+Declaration(Class(<http://purl.obolibrary.org/obo/PATO_0000460>))
+Declaration(Class(<http://purl.obolibrary.org/obo/UBERON_0000916>))
+Declaration(Class(<http://purl.obolibrary.org/obo/UBERON_0002193>))
+Declaration(Class(<http://purl.obolibrary.org/obo/UBERON_0002330>))
+Declaration(Class(<http://purl.obolibrary.org/obo/UBERON_0005473>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_0000527>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_0000546>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_0001001>))
@@ -996,6 +1002,9 @@ Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_0089753>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_0089921>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_0089950>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_0090176>))
+Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_1000000>))
+Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_1000001>))
+Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_1000002>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_3000000>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_3000001>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_3000002>))
@@ -1003,6 +1012,8 @@ Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_3000003>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_3000004>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_3000006>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_3000007>))
+Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_3000008>))
+Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_3000009>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_7000000>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_7000001>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_7000002>))
@@ -2195,7 +2206,12 @@ Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_7001213>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_7001214>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_7001215>))
 Declaration(Class(<http://purl.obolibrary.org/obo/UPHENO_7001216>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/BFO_0000051>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/RO_0002314>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/RO_0002573>))
 Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000115>))
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000233>))
+
 
 
 ############################
@@ -2208,47 +2224,82 @@ AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.ob
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/UPHENO_0001003> "taxon specific phenotype")
 SubClassOf(<http://purl.obolibrary.org/obo/UPHENO_0001003> <http://purl.obolibrary.org/obo/UPHENO_0001001>)
 
+# Class: <http://purl.obolibrary.org/obo/UPHENO_1000000> (whole organism phenotype)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/UPHENO_1000000> "A phenotype that affects the organism as a whole, such as its behavior, growth, homeostasis, metabolism, pigmentation, life span or development.")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000233> <http://purl.obolibrary.org/obo/UPHENO_1000000> <https://github.com/obophenotype/upheno/issues/1076>)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/UPHENO_1000000> "whole organism phenotype")
+SubClassOf(<http://purl.obolibrary.org/obo/UPHENO_1000000> <http://purl.obolibrary.org/obo/UPHENO_0001001>)
+
+# Class: <http://purl.obolibrary.org/obo/UPHENO_1000001> (exocrine system phenotype)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/UPHENO_1000001> "Changed exocrine system.")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000233> <http://purl.obolibrary.org/obo/UPHENO_1000001> <https://github.com/obophenotype/upheno/issues/1076>)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/UPHENO_1000001> "exocrine system phenotype")
+EquivalentClasses(<http://purl.obolibrary.org/obo/UPHENO_1000001> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/PATO_0000001> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002314> <http://purl.obolibrary.org/obo/UBERON_0002330>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002573> <http://purl.obolibrary.org/obo/PATO_0000460>))))
+
+# Class: <http://purl.obolibrary.org/obo/UPHENO_1000002> (hemolymphoid system phenotype)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/UPHENO_1000002> "Changed hemolymphoid system.")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000233> <http://purl.obolibrary.org/obo/UPHENO_1000002> <https://github.com/obophenotype/upheno/issues/1076>)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/UPHENO_1000002> "hemolymphoid system phenotype")
+EquivalentClasses(<http://purl.obolibrary.org/obo/UPHENO_1000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/PATO_0000001> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002314> <http://purl.obolibrary.org/obo/UBERON_0002193>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002573> <http://purl.obolibrary.org/obo/PATO_0000460>))))
+
 # Class: <http://purl.obolibrary.org/obo/UPHENO_3000000> (craniofacial/craniocervical phenotype)
 
 AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/UPHENO_3000000> "A phenotype involving the craniofacial and craniocervical regions, encompassing abnormalities in the head, face, and neck junction.")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/UPHENO_3000000> "craniofacial/craniocervical phenotype")
-SubClassOf(<http://purl.obolibrary.org/obo/UPHENO_3000000> <http://purl.obolibrary.org/obo/UPHENO_0001001>)
+SubClassOf(<http://purl.obolibrary.org/obo/UPHENO_3000000> <http://purl.obolibrary.org/obo/UPHENO_0002764>)
 
 # Class: <http://purl.obolibrary.org/obo/UPHENO_3000001> (embryonic development/birth phenotype)
 
 AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/UPHENO_3000001> "A phenotype involving the development of the embryo or fetus and conditions present at birth.")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/UPHENO_3000001> "embryonic development/birth phenotype")
-SubClassOf(<http://purl.obolibrary.org/obo/UPHENO_3000001> <http://purl.obolibrary.org/obo/UPHENO_0001001>)
+SubClassOf(<http://purl.obolibrary.org/obo/UPHENO_3000001> <http://purl.obolibrary.org/obo/UPHENO_1000000>)
 
 # Class: <http://purl.obolibrary.org/obo/UPHENO_3000002> (mortality/aging phenotype)
 
 AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/UPHENO_3000002> "A mortality/aging phenotype refers to the observable characteristics and traits associated with both the processes of aging and the factors influencing mortality (death) in an organism.")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/UPHENO_3000002> "mortality/aging phenotype")
-SubClassOf(<http://purl.obolibrary.org/obo/UPHENO_3000002> <http://purl.obolibrary.org/obo/UPHENO_0001001>)
+SubClassOf(<http://purl.obolibrary.org/obo/UPHENO_3000002> <http://purl.obolibrary.org/obo/UPHENO_1000000>)
 
 # Class: <http://purl.obolibrary.org/obo/UPHENO_3000003> (neoplasm phenotype)
 
 AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/UPHENO_3000003> "An organ or organ-system phenotype that consists of uncontrolled autonomous cell-proliferation which can occur in any part of the body as a benign or malignant neoplasm (tumor).")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/UPHENO_3000003> "neoplasm phenotype")
-SubClassOf(<http://purl.obolibrary.org/obo/UPHENO_3000003> <http://purl.obolibrary.org/obo/UPHENO_0001001>)
+SubClassOf(<http://purl.obolibrary.org/obo/UPHENO_3000003> <http://purl.obolibrary.org/obo/UPHENO_1000000>)
 
 # Class: <http://purl.obolibrary.org/obo/UPHENO_3000004> (renal/urinary system phenotype)
 
 AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/UPHENO_3000004> "The observable morphological and physiological characteristics of any of the organs or tissues responsible for fluid volume regulation, regulating electrolytes, maintaining acid-base homeostasis, and elimination of water and water soluble waste products in a mammalian organism that are manifested through development and lifespan.")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/UPHENO_3000004> "renal/urinary system phenotype")
-SubClassOf(<http://purl.obolibrary.org/obo/UPHENO_3000004> <http://purl.obolibrary.org/obo/UPHENO_0001001>)
+SubClassOf(<http://purl.obolibrary.org/obo/UPHENO_3000004> <http://purl.obolibrary.org/obo/UPHENO_0002832>)
 
 # Class: <http://purl.obolibrary.org/obo/UPHENO_3000006> (taste/olfaction phenotype)
 
 AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/UPHENO_3000006> "The observable morphological and physiological characteristics of the organs involved in and perception of taste and smell in an organism that are manifested through development and lifespan")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/UPHENO_3000006> "taste/olfaction phenotype")
-SubClassOf(<http://purl.obolibrary.org/obo/UPHENO_3000006> <http://purl.obolibrary.org/obo/UPHENO_0001001>)
+SubClassOf(<http://purl.obolibrary.org/obo/UPHENO_3000006> <http://purl.obolibrary.org/obo/UPHENO_0004494>)
 
 # Class: <http://purl.obolibrary.org/obo/UPHENO_3000007> (vision/eye phenotype)
 
 AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/UPHENO_3000007> "The observable morphological and physiological characteristics of the spheroid organ and optic nerve that serve to detect light that are manifested through development and lifespan.")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/UPHENO_3000007> "vision/eye phenotype")
-SubClassOf(<http://purl.obolibrary.org/obo/UPHENO_3000007> <http://purl.obolibrary.org/obo/UPHENO_0001001>)
+SubClassOf(<http://purl.obolibrary.org/obo/UPHENO_3000007> <http://purl.obolibrary.org/obo/UPHENO_0004494>)
+
+# Class: <http://purl.obolibrary.org/obo/UPHENO_3000008> (abdomen phenotype)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/UPHENO_3000008> "Changed abdomen.")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000233> <http://purl.obolibrary.org/obo/UPHENO_3000008> <https://github.com/obophenotype/upheno/issues/1076>)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/UPHENO_3000008> "abdomen phenotype")
+EquivalentClasses(<http://purl.obolibrary.org/obo/UPHENO_3000008> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/PATO_0000001> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002314> <http://purl.obolibrary.org/obo/UBERON_0000916>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002573> <http://purl.obolibrary.org/obo/PATO_0000460>))))
+
+# Class: <http://purl.obolibrary.org/obo/UPHENO_3000009> (sacral region phenotype)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/UPHENO_3000009> "Changed sacral region.")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000233> <http://purl.obolibrary.org/obo/UPHENO_3000009> <https://github.com/obophenotype/upheno/issues/1076>)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/UPHENO_3000009> "sacral region phenotype")
+EquivalentClasses(<http://purl.obolibrary.org/obo/UPHENO_3000009> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000051> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/PATO_0000001> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002314> <http://purl.obolibrary.org/obo/UBERON_0005473>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002573> <http://purl.obolibrary.org/obo/PATO_0000460>))))
 
 # Class: <http://purl.obolibrary.org/obo/UPHENO_7000000> (osmotic stress resistance; resistance to osmotic stress (phenotype grouping))
 
