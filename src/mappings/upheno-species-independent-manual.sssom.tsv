@@ -23,7 +23,7 @@ MP:0005379	endocrine/exocrine gland phenotype	semapv:crossSpeciesBroadMatch	UPHE
 MP:0005378	growth/size/body region phenotype	semapv:crossSpeciesBroadMatch	UPHENO:0049874	abnormal growth	semapv:ManualMappingCuration
 MP:0005377	hearing/vestibular/ear phenotype	semapv:crossSpeciesBroadMatch	UPHENO:0002903	abnormal ear	semapv:ManualMappingCuration
 MP:0005397	hematopoietic system phenotype	semapv:crossSpeciesExactMatch	UPHENO:0004459	abnormal hematopoietic system	semapv:ManualMappingCuration
-MP:0005376	homeostasis/metabolism phenotype	semapv:crossSpeciesBroadMatch	UPHENO:0049904	abnormal homeostatic process	semapv:ManualMappingCuration
+MP:0005376	homeostasis/metabolism phenotype	semapv:crossSpeciesBroadMatch	UPHENO:0049587	biological_process phenotype	semapv:ManualMappingCuration
 MP:0005387	immune system phenotype	semapv:crossSpeciesExactMatch	UPHENO:0002948	abnormal immune system	semapv:ManualMappingCuration
 MP:0010771	integument phenotype	semapv:crossSpeciesExactMatch	UPHENO:0002635	abnormal integument	semapv:ManualMappingCuration
 MP:0005371	limbs/digits/tail phenotype	semapv:crossSpeciesExactMatch	UPHENO:0002830	abnormal limb	semapv:ManualMappingCuration
@@ -51,7 +51,7 @@ HP:0000818	Abnormality of the endocrine system	semapv:crossSpeciesExactMatch	UPH
 HP:0001507	Growth abnormality	semapv:crossSpeciesExactMatch	UPHENO:0049874	abnormal growth	semapv:ManualMappingCuration
 HP:0000598	Abnormality of the ear	semapv:crossSpeciesExactMatch	UPHENO:0002903	abnormal ear	semapv:ManualMappingCuration
 HP:0001871	Abnormality of blood and blood-forming tissues	semapv:crossSpeciesExactMatch	UPHENO:0004459	abnormal hematopoietic system	semapv:ManualMappingCuration
-HP:0001939	Abnormality of metabolism/homeostasis	semapv:crossSpeciesExactMatch	UPHENO:0049904	abnormal homeostatic process	semapv:ManualMappingCuration
+HP:0001939	Abnormality of metabolism/homeostasis	semapv:crossSpeciesBroadMatch	UPHENO:0049587	biological_process phenotype	semapv:ManualMappingCuration
 HP:0002715	Abnormality of the immune system	semapv:crossSpeciesExactMatch	UPHENO:0002948	abnormal immune system	semapv:ManualMappingCuration
 HP:0001574	Abnormality of the integument	semapv:crossSpeciesExactMatch	UPHENO:0002635	abnormal integument	semapv:ManualMappingCuration
 HP:0040064	Abnormality of limbs	semapv:crossSpeciesExactMatch	UPHENO:0002830	abnormal limb	semapv:ManualMappingCuration
