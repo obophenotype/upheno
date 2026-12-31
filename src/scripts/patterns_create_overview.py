@@ -6,15 +6,10 @@ Created on Mon Oct 8 14:24:37 2018
 @author: Nicolas Matentzoglu
 """
 
-import os, shutil, sys
+import os, sys
 import yaml
 import re
 import pandas as pd
-import requests
-from time import sleep
-from requests.adapters import HTTPAdapter
-from requests.packages.urllib3.util.retry import Retry
-import urllib.request
 
 
 ### Configuration
@@ -22,24 +17,22 @@ import urllib.request
 pattern_dirs = sys.argv[1]
 md_file = sys.argv[2]
 
-#pattern_dir="/ws/upheno/src/patterns/dosdp-dev"
-#md_file=pattern_dir+"/README.md"
-config_file = "https://raw.githubusercontent.com/obophenotype/upheno-dev/master/src/curation/upheno-config.yaml"
-pattern_matches_location = "https://raw.githubusercontent.com/obophenotype/upheno/master/src/curation/pattern-matches"
-pattern_matches_location_gh = "https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches"
-config = yaml.load(urllib.request.urlopen(config_file), Loader=yaml.FullLoader)
+# Config and pattern matches are read from this checkout, links point at the same files on master.
+repo_dir = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+gh_base = "https://github.com/obophenotype/upheno/blob/master/"
+config_file = os.path.join(repo_dir, "src/curation/upheno-config.yaml")
+pattern_matches_dir = os.path.join(repo_dir, "src/curation/pattern-matches")
+pattern_matches_location_gh = gh_base + "src/curation/pattern-matches"
+with open(config_file) as cf:
+    config = yaml.load(cf, Loader=yaml.FullLoader)
 
 phenotype_ontologies = config.get("species_modules")
-
-THRESHOLD=99999999
 
 lines = []
 
 lines.append("# Pattern directory")
 lines.append("This is a listing of all the patterns hosted as part of this directory")
 lines.append("")
-
-i = 0
 
 for pattern_dir in pattern_dirs.split("|"):
     lines.append("## Patterns in {}".format(os.path.basename(pattern_dir)))
@@ -76,27 +69,22 @@ for pattern_dir in pattern_dirs.split("|"):
                 examples = []
                 tsv = fn.replace(".yaml",".tsv")
                 for o in phenotype_ontologies:
-                    url = "{}/{}/{}".format(pattern_matches_location,o,tsv)
+                    matches_file = os.path.join(pattern_matches_dir, o, tsv)
                     ghurl = "{}/{}/{}".format(pattern_matches_location_gh,o,tsv)
-                    print(url)
-                    if i < THRESHOLD:
-                        try:
-                            df=pd.read_csv(url,sep="\t")
-                            if not df.empty:
-                                examples.append('[{}]({})'.format(o,ghurl))
-                                i = i +1
-                            else:
-                                print("No matches!")
-                            sleep(0.2)
-                        except Exception as e:
-                            print("No matches!")
-                
+                    try:
+                        df=pd.read_csv(matches_file,sep="\t")
+                        if not df.empty:
+                            examples.append('[{}]({})'.format(o,ghurl))
+                    except Exception as e:
+                        pass
+
                 lines.append("### "+splitted)
                 lines.append("*" + y['description']+"*")
                 lines.append("")
                 lines.append("| Attribute | Info |")
                 lines.append("|----------|----------|")
-                gh_pattern_url = "https://github.com/obophenotype/upheno/blob/master/" + f_path
+                # Link the IRI to the YAML on GitHub: some pattern IRIs do not resolve (#1018).
+                gh_pattern_url = gh_base + os.path.relpath(os.path.abspath(f_path), repo_dir)
                 lines.append("| IRI | [{}]({}) |".format(y['pattern_iri'], gh_pattern_url))
                 lines.append("| Name | " + y['pattern_name'] + " |")
                 lines.append("| Classes | "+classes+" |")

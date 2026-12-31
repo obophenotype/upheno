@@ -1,42 +1,30 @@
 # Pattern directory
 This is a listing of all the patterns hosted as part of this directory
 
-## Patterns in dosdp-patterns
-### Abnormal anatomical entity
-*Any unspecified abnormality of an anatomical entity.*
+## Patterns in dosdp-patterns-curated
+### Phenotype
+**
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns/abnormalAnatomicalEntity.yaml |
-| Name | abnormalAnatomicalEntity |
-| Classes | PATO:0000001, PATO:0000460, UBERON:0001062,  |
-| Variables | anatomical entity (UBERON:0001062),  |
-| Contributors | [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597),  |
-| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormalAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormalAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormalAnatomicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormalAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalAnatomicalEntity.tsv) |
+| IRI | [http://purl.obolibrary.org/obo/upheno/phenotype.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-patterns-curated/phenotype.yaml) |
+| Name | phenotype |
+| Classes | owl:Thing, PATO:0000001,  |
+| Variables | bearer (owl:Thing),  |
+| Contributors | [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779),  |
+| Examples |  |
 
-### Abnormal level of chemical entity
-*An abnormal amount of a chemical or protein. For example, MP_0011230 'abnormal folic acid level or HP:0012146 Abnormality of von Willebrand factor.'*
-
-| Attribute | Info |
-|----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns/abnormalLevelOfChemicalEntity.yaml |
-| Name | abnormalLevelOfChemicalEntity |
-| Classes | PATO:0000070, PATO:0000460, CHEBI:24431,  |
-| Variables | chemical entity (CHEBI:24431),  |
-| Contributors | [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalLevelOfChemicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalLevelOfChemicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormalLevelOfChemicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormalLevelOfChemicalEntity.tsv) [mgpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mgpo/abnormalLevelOfChemicalEntity.tsv) |
-
-### Abnormal level of chemical entity in location
-*An abnormal level of a chemical in an anatomical entity, such as abnormal level of sodium in the blood.*
+### Phenotype_modified
+**
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns/abnormalLevelOfChemicalEntityInLocation.yaml |
-| Name | abnormalLevelOfChemicalEntityInLocation |
-| Classes | PATO:0000070, PATO:0000460, CHEBI:24431, BFO:0000004,  |
-| Variables | chemical entity (CHEBI:24431), independent continuant (BFO:0000004),  |
-| Contributors | [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalLevelOfChemicalEntityInLocation.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalLevelOfChemicalEntityInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalLevelOfChemicalEntityInLocation.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormalLevelOfChemicalEntityInLocation.tsv) |
+| IRI | [http://purl.obolibrary.org/obo/upheno/phenotype_modified.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-patterns-curated/phenotype_modified.yaml) |
+| Name | phenotype_modified |
+| Classes | PATO:0000460, owl:Thing, PATO:0000001, PATO:0000001,  |
+| Variables | bearer (owl:Thing), modifier (PATO:0000001),  |
+| Contributors | [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779),  |
+| Examples |  |
 
 ## Patterns in dosdp-dev
 ### Abnormal absence of anatomical entity
@@ -44,19 +32,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalAbsenceOfAnatomicalEntity.yaml) |
 | Name | abnormalAbsenceOfAnatomicalEntity |
 | Classes | PATO:0000462, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalAbsenceOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalAbsenceOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormalAbsenceOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormalAbsenceOfAnatomicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormalAbsenceOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalAbsenceOfAnatomicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalAbsenceOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalAbsenceOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormalAbsenceOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormalAbsenceOfAnatomicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormalAbsenceOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalAbsenceOfAnatomicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormalAbsenceOfAnatomicalEntity.tsv) |
 
 ### Abnormal absence of anatomical entity due to degeneration
 *The complete loss of an antomical entity due to degeneration.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfAnatomicalEntityDueToDegeneration.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfAnatomicalEntityDueToDegeneration.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalAbsenceOfAnatomicalEntityDueToDegeneration.yaml) |
 | Name | abnormalAbsenceOfAnatomicalEntityDueToDegeneration |
 | Classes | PATO:0015001, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -68,7 +56,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalAbsenceOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormalAbsenceOfAnatomicalEntityInLocation |
 | Classes | PATO:0000462, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -80,19 +68,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfBehavior.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfBehavior.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalAbsenceOfBehavior.yaml) |
 | Name | abnormalAbsenceOfBehavior |
 | Classes | PATO:0000462, PATO:0000460, NBO:0000313,  |
 | Variables | behavior process (NBO:0000313),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0002-1373-1705](https://orcid.org/0000-0002-1373-1705),  |
-| Examples | |
+| Examples |  |
 
 ### Abnormal absence of biological process
 **
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfBiologicalProcess.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfBiologicalProcess.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalAbsenceOfBiologicalProcess.yaml) |
 | Name | abnormalAbsenceOfBiologicalProcess |
 | Classes | PATO:0000462, PATO:0000460, GO:0008150,  |
 | Variables | biological process (GO:0008150),  |
@@ -104,7 +92,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfBiologicalProcessInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfBiologicalProcessInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalAbsenceOfBiologicalProcessInLocation.yaml) |
 | Name | abnormalAbsenceOfBiologicalProcessInLocation |
 | Classes | PATO:0000462, PATO:0000460, GO:0008150, BFO:0000004,  |
 | Variables | biological process (GO:0008150), independent continuant (BFO:0000004),  |
@@ -116,19 +104,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfChemicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfChemicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalAbsenceOfChemicalEntity.yaml) |
 | Name | abnormalAbsenceOfChemicalEntity |
 | Classes | PATO:0000462, PATO:0000460, CHEBI:24431,  |
 | Variables | chemical entity (CHEBI:24431),  |
 | Contributors | [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalAbsenceOfChemicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalAbsenceOfChemicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormalAbsenceOfChemicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalAbsenceOfChemicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalAbsenceOfChemicalEntity.tsv) [ddpheno](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/ddpheno/abnormalAbsenceOfChemicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormalAbsenceOfChemicalEntity.tsv) |
 
 ### Abnormal absence of chemical entity in location
 *A chemical (entity) such as sodium is missing from an anatomical location, such as blood.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfChemicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfChemicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalAbsenceOfChemicalEntityInLocation.yaml) |
 | Name | abnormalAbsenceOfChemicalEntityInLocation |
 | Classes | PATO:0000462, PATO:0000460, CHEBI:24431, BFO:0000004,  |
 | Variables | chemical entity (CHEBI:24431), independent continuant (BFO:0000004),  |
@@ -140,7 +128,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfMolecularFunction.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfMolecularFunction.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalAbsenceOfMolecularFunction.yaml) |
 | Name | abnormalAbsenceOfMolecularFunction |
 | Classes | PATO:0000462, PATO:0000460, GO:0003674,  |
 | Variables | molecular function (GO:0003674),  |
@@ -152,7 +140,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfMotilityOfCellularComponentInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfMotilityOfCellularComponentInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalAbsenceOfMotilityOfCellularComponentInLocation.yaml) |
 | Name | abnormalAbsenceOfMotilityOfCellularComponentInLocation |
 | Classes | PATO:0000462, PATO:0000460, GO:0005575, BFO:0000004, GO:0006928,  |
 | Variables | cellular component (GO:0005575), independent continuant (BFO:0000004),  |
@@ -164,7 +152,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfPigmentationOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfPigmentationOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalAbsenceOfPigmentationOfAnatomicalEntity.yaml) |
 | Name | abnormalAbsenceOfPigmentationOfAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0002249,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -176,7 +164,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfProteinLocalizationInCellularComponent.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAbsenceOfProteinLocalizationInCellularComponent.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalAbsenceOfProteinLocalizationInCellularComponent.yaml) |
 | Name | abnormalAbsenceOfProteinLocalizationInCellularComponent |
 | Classes | PATO:0000460, PATO:0000462, GO:0008104, GO:0005575,  |
 | Variables | cellular component (GO:0005575),  |
@@ -188,31 +176,43 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAgenesisOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAgenesisOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalAgenesisOfAnatomicalEntity.yaml) |
 | Name | abnormalAgenesisOfAnatomicalEntity |
 | Classes | PATO:0002291, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
 | Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalAgenesisOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormalAgenesisOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalAgenesisOfAnatomicalEntity.tsv) |
 
+### Abnormal anatomical entity
+*Any unspecified abnormality of an anatomical entity.*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns/abnormalAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalAnatomicalEntity.yaml) |
+| Name | abnormalAnatomicalEntity |
+| Classes | PATO:0000001, PATO:0000460, UBERON:0001062,  |
+| Variables | anatomical entity (UBERON:0001062),  |
+| Contributors | [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597),  |
+| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormalAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormalAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormalAnatomicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormalAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalAnatomicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormalAnatomicalEntity.tsv) |
+
 ### Abnormal anatomical entity not parts
 *Any unspecified abnormality of an anatomical entity, but excluding its parts. For example, abnormal cardiovascular system if it is not supposed to subsume abnormal heart.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAnatomicalEntityNotParts.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalAnatomicalEntityNotParts.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalAnatomicalEntityNotParts.yaml) |
 | Name | abnormalAnatomicalEntityNotParts |
 | Classes | PATO:0000001, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779),  |
-| Examples | |
+| Examples |  |
 
 ### Abnormal arrested development during stage
 *Arrest or prematurely terminated development at a specific development stage in an organism.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalArrestedDevelopmentDuringStage.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalArrestedDevelopmentDuringStage.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalArrestedDevelopmentDuringStage.yaml) |
 | Name | abnormalArrestedDevelopmentDuringStage |
 | Classes | PATO:0000297, PATO:0000460, GO:0032502, UBERON:0000105,  |
 | Variables | developmental_process (GO:0032502), life_cycle_stage (UBERON:0000105),  |
@@ -224,7 +224,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalBehavior.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalBehavior.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalBehavior.yaml) |
 | Name | abnormalBehavior |
 | Classes | PATO:0001236, PATO:0000460, NBO:0000313,  |
 | Variables | behavior process (NBO:0000313),  |
@@ -236,7 +236,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalBiologicalProcess.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalBiologicalProcess.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalBiologicalProcess.yaml) |
 | Name | abnormalBiologicalProcess |
 | Classes | PATO:0001236, PATO:0000460, GO:0008150,  |
 | Variables | biological_process (GO:0008150),  |
@@ -248,7 +248,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalBiologicalProcessInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalBiologicalProcessInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalBiologicalProcessInLocation.yaml) |
 | Name | abnormalBiologicalProcessInLocation |
 | Classes | PATO:0001236, PATO:0000460, GO:0008150, BFO:0000004,  |
 | Variables | biological process (GO:0008150), independent continuant (BFO:0000004),  |
@@ -260,7 +260,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalCellDifferentiation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalCellDifferentiation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalCellDifferentiation.yaml) |
 | Name | abnormalCellDifferentiation |
 | Classes | PATO:0001236, PATO:0000460, GO:0048869, CL:0000003,  |
 | Variables | cell type (CL:0000003),  |
@@ -272,7 +272,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalCellProliferationActingOnCellsOfType.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalCellProliferationActingOnCellsOfType.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalCellProliferationActingOnCellsOfType.yaml) |
 | Name | abnormalCellProliferationActingOnCellsOfType |
 | Classes | PATO:0000460, GO:0008283, CL:0000003, PATO:0001236,  |
 | Variables | cell (CL:0000003),  |
@@ -284,7 +284,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalCellProliferationActingOnCellsOfTypeInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalCellProliferationActingOnCellsOfTypeInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalCellProliferationActingOnCellsOfTypeInLocation.yaml) |
 | Name | abnormalCellProliferationActingOnCellsOfTypeInLocation |
 | Classes | PATO:0000460, GO:0008283, CL:0000003, PATO:0001236, UBERON:0001062,  |
 | Variables | cell (CL:0000003), anatomical entity (UBERON:0001062),  |
@@ -296,7 +296,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalCellProliferationInAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalCellProliferationInAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalCellProliferationInAnatomicalEntity.yaml) |
 | Name | abnormalCellProliferationInAnatomicalEntity |
 | Classes | PATO:0001236, PATO:0000460, GO:0008283, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
@@ -308,7 +308,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns/abnormalCellularComponent.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns/abnormalCellularComponent.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalCellularComponent.yaml) |
 | Name | abnormalCellularComponent |
 | Classes | PATO:0000001, PATO:0000460, GO:0005575,  |
 | Variables | cellular component (GO:0005575),  |
@@ -320,7 +320,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalCellularComponentProcess.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalCellularComponentProcess.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalCellularComponentProcess.yaml) |
 | Name | abnormalCellularComponentProcess |
 | Classes | PATO:0001236, PATO:0000460, GO:0008150, GO:0005575,  |
 | Variables | cellular component (GO:0005575), biological process (GO:0008150),  |
@@ -332,7 +332,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalCoilingOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalCoilingOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalCoilingOfAnatomicalEntity.yaml) |
 | Name | abnormalCoilingOfAnatomicalEntity |
 | Classes | PATO:0000404, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -344,7 +344,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalColorOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalColorOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalColorOfAnatomicalEntity.yaml) |
 | Name | abnormalColorOfAnatomicalEntity |
 | Classes | PATO:0000014, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -356,7 +356,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalColorOfAnatomicalEntityByColor.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalColorOfAnatomicalEntityByColor.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalColorOfAnatomicalEntityByColor.yaml) |
 | Name | abnormalColorOfAnatomicalEntityByColor |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000014,  |
 | Variables | anatomical_entity (UBERON:0001062), color (PATO:0000014),  |
@@ -368,7 +368,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalConcentrationOfChemicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalConcentrationOfChemicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalConcentrationOfChemicalEntity.yaml) |
 | Name | abnormalConcentrationOfChemicalEntity |
 | Classes | PATO:0000033, PATO:0000460, CHEBI:24431,  |
 | Variables | chemical (CHEBI:24431),  |
@@ -380,7 +380,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalConcentrationOfChemicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalConcentrationOfChemicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalConcentrationOfChemicalEntityInLocation.yaml) |
 | Name | abnormalConcentrationOfChemicalEntityInLocation |
 | Classes | PATO:0000033, PATO:0000460, CHEBI:24431, BFO:0000004,  |
 | Variables | chemical (CHEBI:24431), independent continuant (BFO:0000004),  |
@@ -388,23 +388,23 @@ This is a listing of all the patterns hosted as part of this directory
 | Examples |  |
 
 ### Abnormal constriction of anatomical entity
-*An anatomical entity that is being drawn together, compressed or squeezed physically, such as HP_0001650	Aortic valve stenosis.*
+*An anatomical entity that is being drawn together, compressed or squeezed physically.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalConstrictionOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalConstrictionOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalConstrictionOfAnatomicalEntity.yaml) |
 | Name | abnormalConstrictionOfAnatomicalEntity |
 | Classes | PATO:0001847, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
-| Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalConstrictionOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalConstrictionOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalConstrictionOfAnatomicalEntity.tsv) |
+| Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0001-6757-4744](https://orcid.org/0000-0001-6757-4744), [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723), [0000-0002-4142-7153](https://orcid.org/0000-0002-4142-7153), [0000-0002-8361-2795](https://orcid.org/0000-0002-8361-2795),  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalConstrictionOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalConstrictionOfAnatomicalEntity.tsv) |
 
 ### Abnormal degeneration of anatomical entity
 *deterioration or loss of function of a tissue that was once present, such as HP_0000546 retinal degeneration.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalDegenerationOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalDegenerationOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalDegenerationOfAnatomicalEntity.yaml) |
 | Name | abnormalDegenerationOfAnatomicalEntity |
 | Classes | PATO:0000639, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -416,19 +416,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalDegenerationOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalDegenerationOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalDegenerationOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormalDegenerationOfAnatomicalEntityInLocation |
 | Classes | PATO:0000639, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
-| Examples | [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalDegenerationOfAnatomicalEntityInLocation.tsv) |
+| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalDegenerationOfAnatomicalEntityInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalDegenerationOfAnatomicalEntityInLocation.tsv) |
 
 ### Abnormal degeneration of cellular component
 *Deterioration or loss of function of a cellular component that was once present.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalDegenerationOfCellularComponent.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalDegenerationOfCellularComponent.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalDegenerationOfCellularComponent.yaml) |
 | Name | abnormalDegenerationOfCellularComponent |
 | Classes | PATO:0000639, PATO:0000460, GO:0005575,  |
 | Variables | cellular component (GO:0005575),  |
@@ -440,7 +440,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalDegenerationOfCellularComponentInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalDegenerationOfCellularComponentInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalDegenerationOfCellularComponentInLocation.yaml) |
 | Name | abnormalDegenerationOfCellularComponentInLocation |
 | Classes | PATO:0000639, PATO:0000460, GO:0005575, BFO:0000004,  |
 | Variables | cellular component (GO:0005575), independent continuant (BFO:0000004),  |
@@ -452,7 +452,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalDevelopmentOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalDevelopmentOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalDevelopmentOfAnatomicalEntity.yaml) |
 | Name | abnormalDevelopmentOfAnatomicalEntity |
 | Classes | PATO:0001236, PATO:0000460, GO:0032502, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -464,7 +464,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalDistanceBetweenAnatomicalEntities.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalDistanceBetweenAnatomicalEntities.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalDistanceBetweenAnatomicalEntities.yaml) |
 | Name | abnormalDistanceBetweenAnatomicalEntities |
 | Classes | PATO:0000460, UBERON:0001062, UBERON:0001062, PATO:0000040,  |
 | Variables | anatomical_entity1 (UBERON:0001062), anatomical_entity2 (UBERON:0001062),  |
@@ -476,7 +476,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalEfficacyOfProteinLocalizationInCellularComponent.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalEfficacyOfProteinLocalizationInCellularComponent.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalEfficacyOfProteinLocalizationInCellularComponent.yaml) |
 | Name | abnormalEfficacyOfProteinLocalizationInCellularComponent |
 | Classes | PATO:0000460, PATO:0015002, GO:0008104, GO:0005575,  |
 | Variables | cellular component (GO:0005575),  |
@@ -488,7 +488,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalFunctionalityOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalFunctionalityOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalFunctionalityOfAnatomicalEntity.yaml) |
 | Name | abnormalFunctionalityOfAnatomicalEntity |
 | Classes | PATO:0001509, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -500,7 +500,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalFunctionalityOfCellularComponent.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalFunctionalityOfCellularComponent.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalFunctionalityOfCellularComponent.yaml) |
 | Name | abnormalFunctionalityOfCellularComponent |
 | Classes | PATO:0001509, PATO:0000460, GO:0005575,  |
 | Variables | cellular component (GO:0005575),  |
@@ -512,19 +512,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalFunctionalityOfPartOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalFunctionalityOfPartOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalFunctionalityOfPartOfAnatomicalEntity.yaml) |
 | Name | abnormalFunctionalityOfPartOfAnatomicalEntity |
 | Classes | PATO:0001509, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
-| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalFunctionalityOfPartOfAnatomicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalFunctionalityOfPartOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalFunctionalityOfPartOfAnatomicalEntity.tsv) |
 
 ### Abnormal has extra parts of type anatomical entity
 *extra parts of an anatomical entity. For example, has extra parts of type eye.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalHasExtraPartsOfTypeAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalHasExtraPartsOfTypeAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalHasExtraPartsOfTypeAnatomicalEntity.yaml) |
 | Name | abnormalHasExtraPartsOfTypeAnatomicalEntity |
 | Classes | PATO:0002002, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -536,7 +536,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns/abnormalHasExtraPartsOfTypeAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns/abnormalHasExtraPartsOfTypeAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalHasExtraPartsOfTypeAnatomicalEntityInLocation.yaml) |
 | Name | abnormalHasExtraPartsOfTypeAnatomicalEntityInLocation |
 | Classes | PATO:0002002, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -548,7 +548,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalHasFewerPartsOfTypeAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalHasFewerPartsOfTypeAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalHasFewerPartsOfTypeAnatomicalEntity.yaml) |
 | Name | abnormalHasFewerPartsOfTypeAnatomicalEntity |
 | Classes | PATO:0002001, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062), anatomical entity (UBERON:0001062),  |
@@ -560,7 +560,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns/abnormalHasFewerPartsOfTypeAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns/abnormalHasFewerPartsOfTypeAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalHasFewerPartsOfTypeAnatomicalEntityInLocation.yaml) |
 | Name | abnormalHasFewerPartsOfTypeAnatomicalEntityInLocation |
 | Classes | PATO:0002001, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -572,7 +572,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalHeightOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalHeightOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalHeightOfAnatomicalEntity.yaml) |
 | Name | abnormalHeightOfAnatomicalEntity |
 | Classes | PATO:0000119, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -584,21 +584,45 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalLengthOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalLengthOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalLengthOfAnatomicalEntity.yaml) |
 | Name | abnormalLengthOfAnatomicalEntity |
 | Classes | PATO:0000122, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723),  |
-| Examples |  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalLengthOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalLengthOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalLengthOfAnatomicalEntity.tsv) [fypo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/fypo/abnormalLengthOfAnatomicalEntity.tsv) |
+
+### Abnormal level of chemical entity
+*An abnormal amount of a chemical or protein. For example, MP_0011230 'abnormal folic acid level or HP:0012146 Abnormality of von Willebrand factor.'*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns/abnormalLevelOfChemicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalLevelOfChemicalEntity.yaml) |
+| Name | abnormalLevelOfChemicalEntity |
+| Classes | PATO:0000070, PATO:0000460, CHEBI:24431, UBERON:0001062,  |
+| Variables | chemical entity (CHEBI:24431),  |
+| Contributors | [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015),  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalLevelOfChemicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalLevelOfChemicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormalLevelOfChemicalEntity.tsv) [ddpheno](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/ddpheno/abnormalLevelOfChemicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormalLevelOfChemicalEntity.tsv) [mgpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mgpo/abnormalLevelOfChemicalEntity.tsv) |
+
+### Abnormal level of chemical entity in location
+*An abnormal level of a chemical in an anatomical entity, such as abnormal level of sodium in the blood.*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns/abnormalLevelOfChemicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalLevelOfChemicalEntityInLocation.yaml) |
+| Name | abnormalLevelOfChemicalEntityInLocation |
+| Classes | PATO:0000070, PATO:0000460, CHEBI:24431, BFO:0000004,  |
+| Variables | chemical entity (CHEBI:24431), independent continuant (BFO:0000004),  |
+| Contributors | [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015),  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalLevelOfChemicalEntityInLocation.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalLevelOfChemicalEntityInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalLevelOfChemicalEntityInLocation.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormalLevelOfChemicalEntityInLocation.tsv) |
 
 ### Abnormal level of chemical entity with role
 *An abnormal level of a chemical with a specific role, such as a metabolite or hormone like androgen, for example, 'abnormal androgen level'.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalLevelOfChemicalEntityWithRole.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalLevelOfChemicalEntityWithRole.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalLevelOfChemicalEntityWithRole.yaml) |
 | Name | abnormalLevelOfChemicalEntityWithRole |
-| Classes | PATO:0000070, PATO:0000460, CHEBI:24431, CHEBI:50906,  |
+| Classes | PATO:0000070, PATO:0000460, CHEBI:24431, CHEBI:50906, UBERON:0001062,  |
 | Variables | role (CHEBI:50906),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267),  |
 | Examples |  |
@@ -608,19 +632,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalLevelOfChemicalEntityWithRoleInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalLevelOfChemicalEntityWithRoleInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalLevelOfChemicalEntityWithRoleInLocation.yaml) |
 | Name | abnormalLevelOfChemicalEntityWithRoleInLocation |
 | Classes | PATO:0000070, PATO:0000460, CHEBI:24431, CHEBI:50906, BFO:0000004,  |
 | Variables | role (CHEBI:50906), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267),  |
-| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalLevelOfChemicalEntityWithRoleInLocation.tsv) |
+| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalLevelOfChemicalEntityWithRoleInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalLevelOfChemicalEntityWithRoleInLocation.tsv) |
 
 ### Abnormal mass density of anatomical entity
 *Abnormal mass density (mass per unit volume) of an anatomical entity,  for example abnormal bone mineral density. This pattern is not to be used for count per area (e.g. cell count) phenotypes.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMassDensityOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMassDensityOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalMassDensityOfAnatomicalEntity.yaml) |
 | Name | abnormalMassDensityOfAnatomicalEntity |
 | Classes | PATO:0001019, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
@@ -632,7 +656,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMassDensityOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMassDensityOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalMassDensityOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormalMassDensityOfAnatomicalEntityInLocation.yaml |
 | Classes | PATO:0001019, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical_entity (UBERON:0001062), independent_continuant (BFO:0000004),  |
@@ -644,7 +668,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMobilityOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMobilityOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalMobilityOfAnatomicalEntity.yaml) |
 | Name | abnormalMobilityOfAnatomicalEntity |
 | Classes | PATO:0000004, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -656,67 +680,91 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMolecularFunction.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMolecularFunction.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalMolecularFunction.yaml) |
 | Name | abnormalMolecularFunction |
 | Classes | PATO:0001236, PATO:0000460, GO:0003674,  |
 | Variables | molecular function (GO:0003674),  |
 | Contributors | [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961),  |
-| Examples | [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormalMolecularFunction.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormalMolecularFunction.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalMolecularFunction.tsv) [ddpheno](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/ddpheno/abnormalMolecularFunction.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormalMolecularFunction.tsv) |
+| Examples | [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormalMolecularFunction.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormalMolecularFunction.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalMolecularFunction.tsv) [ddpheno](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/ddpheno/abnormalMolecularFunction.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormalMolecularFunction.tsv) [mgpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mgpo/abnormalMolecularFunction.tsv) |
 
 ### Abnormal morphology of anatomical entity
 *An morphologically abnormal anatomical entity. Morphological encompasses shape and colour, but more specific patterns exist.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMorphologyOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMorphologyOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalMorphologyOfAnatomicalEntity.yaml) |
 | Name | abnormalMorphologyOfAnatomicalEntity |
 | Classes | PATO:0000051, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606),  |
-| Examples | |
+| Examples |  |
 
 ### Abnormal morphology of anatomical entity in location
 *An abnormally shaped anatomical entity, in a specific location, like an abnormally shaped tip of the finger, or bone of the lower limb.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMorphologyOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMorphologyOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalMorphologyOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormalMorphologyOfAnatomicalEntityInLocation |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000051, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015),  |
-| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalMorphologyOfAnatomicalEntityInLocation.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormalMorphologyOfAnatomicalEntityInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalMorphologyOfAnatomicalEntityInLocation.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalMorphologyOfAnatomicalEntityInLocation.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalMorphologyOfAnatomicalEntityInLocation.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormalMorphologyOfAnatomicalEntityInLocation.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormalMorphologyOfAnatomicalEntityInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalMorphologyOfAnatomicalEntityInLocation.tsv) |
 
 ### Abnormal morphology of cellular component
 *An abnormality in the morphology of a cellular component, like an abnormal morphology of mitochondria.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMorphologyOfCellularComponent.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMorphologyOfCellularComponent.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalMorphologyOfCellularComponent.yaml) |
 | Name | abnormalMorphologyOfCellularComponent |
 | Classes | PATO:0000051, PATO:0000460, GO:0005575,  |
 | Variables | cellular component (GO:0005575),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
 | Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalMorphologyOfCellularComponent.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalMorphologyOfCellularComponent.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormalMorphologyOfCellularComponent.tsv) [ddpheno](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/ddpheno/abnormalMorphologyOfCellularComponent.tsv) [fypo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/fypo/abnormalMorphologyOfCellularComponent.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormalMorphologyOfCellularComponent.tsv) |
 
+### Abnormal morphology of cellular component in location
+*An abnormality in the morphology of a cellular component in a specific type of cell or tissue, like an abnormal morphology of mitochondria in spermatozoa.*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMorphologyOfCellularComponentInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalMorphologyOfCellularComponentInLocation.yaml) |
+| Name | abnormalMorphologyOfCellularComponentInLocation |
+| Classes | PATO:0000051, PATO:0000460, GO:0005575, BFO:0000004,  |
+| Variables | cellular component (GO:0005575), independent continuant (BFO:0000004),  |
+| Contributors | [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597),  |
+| Examples |  |
+
 ### Abnormal morphology of part of anatomical entity
 *An morphological abnormality in a part of an anatomical entity. Morphology encompasses shape and colour, but more specific patterns exist. Example: HP:0012718 Morphological abnormality of the gastrointestinal tract. Note that pattern is very powerful, because it captures all parts of an anatomical entity, down to the cells! If in doubt, consider using abnormalMorphologyOfAnatomicalEntity instead, which captures only the abnormal morphology of the referenced anatomical entity as a whole.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMorphologyOfPartOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMorphologyOfPartOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalMorphologyOfPartOfAnatomicalEntity.yaml) |
 | Name | abnormalMorphologyOfPartOfAnatomicalEntity |
 | Classes | PATO:0000051, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
 | Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalMorphologyOfPartOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalMorphologyOfPartOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormalMorphologyOfPartOfAnatomicalEntity.tsv) |
 
+### Abnormal morphology of part of cellular component
+*An abnormality in the morphology of a cellular component or any part of a cellular component, using this pattern abnormal synaptic vesicle morphology would be inferred to be a child of abnormal synapse morphology.*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMorphologyOfPartOfCellularComponent.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalMorphologyOfPartOfCellularComponent.yaml) |
+| Name | abnormalMorphologyOfPartOfCellularComponent |
+| Classes | PATO:0000051, PATO:0000460, GO:0005575,  |
+| Variables | cellular component (GO:0005575),  |
+| Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
+| Examples |  |
+
 ### Abnormal motility of cellular component
 *An abnormality of the ability to move (motility) a cellular component/cells. Examples include 'Abnormal cilium motility'.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMotilityOfCellularComponent.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalMotilityOfCellularComponent.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalMotilityOfCellularComponent.yaml) |
 | Name | abnormalMotilityOfCellularComponent |
 | Classes | PATO:0001236, PATO:0000460, GO:0005575, GO:0006928,  |
 | Variables | cellular component (GO:0005575),  |
@@ -728,31 +776,31 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalNumberOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalNumberOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalNumberOfAnatomicalEntity.yaml) |
 | Name | abnormalNumberOfAnatomicalEntity |
 | Classes | PATO:0000070, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalNumberOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalNumberOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormalNumberOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormalNumberOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormalNumberOfAnatomicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormalNumberOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalNumberOfAnatomicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalNumberOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalNumberOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormalNumberOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormalNumberOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormalNumberOfAnatomicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormalNumberOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalNumberOfAnatomicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormalNumberOfAnatomicalEntity.tsv) |
 
 ### Abnormal number of anatomical entity in location
 *abnormal or altered number of anatomical entities in location. For example, has abnormal number of eyes in the head.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalNumberOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalNumberOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalNumberOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormalNumberOfAnatomicalEntityInLocation |
 | Classes | PATO:0000070, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalNumberOfAnatomicalEntityInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalNumberOfAnatomicalEntityInLocation.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalNumberOfAnatomicalEntityInLocation.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalNumberOfAnatomicalEntityInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalNumberOfAnatomicalEntityInLocation.tsv) |
 
 ### Abnormal number of cellular component
 *abnormal or altered number of cellular components. For example, HP_0012102 Abnormal mitochondrial number.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalNumberOfCellularComponent.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalNumberOfCellularComponent.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalNumberOfCellularComponent.yaml) |
 | Name | abnormalNumberOfCellularComponent |
 | Classes | PATO:0000070, PATO:0000460, GO:0005575,  |
 | Variables | cellular component (GO:0005575),  |
@@ -764,7 +812,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalPersistenceOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalPersistenceOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalPersistenceOfAnatomicalEntity.yaml) |
 | Name | abnormalPersistenceOfAnatomicalEntity |
 | Classes | PATO:0000082, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -776,7 +824,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalPigmentationOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalPigmentationOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalPigmentationOfAnatomicalEntity.yaml) |
 | Name | abnormalPigmentationOfAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0002247,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -788,7 +836,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalPositionOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalPositionOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalPositionOfAnatomicalEntity.yaml) |
 | Name | abnormalPositionOfAnatomicalEntity |
 | Classes | PATO:0000140, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -800,19 +848,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalPositionOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalPositionOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalPositionOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormalPositionOfAnatomicalEntityInLocation |
 | Classes | PATO:0000140, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606),  |
-| Examples | [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalPositionOfAnatomicalEntityInLocation.tsv) |
+| Examples | [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormalPositionOfAnatomicalEntityInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalPositionOfAnatomicalEntityInLocation.tsv) |
 
 ### Abnormal proportion of cell type in location
 *An abnormal proportion of a cell, in a location, like the blood. For example: HP_0020111 'Abnormal CD4+CD25+ regulatory T cell proportion'.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalProportionOfCellTypeInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalProportionOfCellTypeInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalProportionOfCellTypeInLocation.yaml) |
 | Name | abnormalProportionOfCellTypeInLocation |
 | Classes | PATO:0001470, PATO:0000460, CL:0000000, BFO:0000004,  |
 | Variables | cell (CL:0000000), independent continuant (BFO:0000004),  |
@@ -824,7 +872,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalProportionOfCellTypeTowardsCellTypeInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalProportionOfCellTypeTowardsCellTypeInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalProportionOfCellTypeTowardsCellTypeInLocation.yaml) |
 | Name | abnormalProportionOfCellTypeTowardsCellTypeInLocation |
 | Classes | PATO:0001470, PATO:0000460, CL:0000000, BFO:0000004,  |
 | Variables | cell (CL:0000000), cell (CL:0000000), independent continuant (BFO:0000004),  |
@@ -836,7 +884,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalRateOfBiologicalProcess.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalRateOfBiologicalProcess.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalRateOfBiologicalProcess.yaml) |
 | Name | abnormalRateOfBiologicalProcess |
 | Classes | PATO:0000161, PATO:0000460, GO:0008150,  |
 | Variables | biological_process (GO:0008150),  |
@@ -848,7 +896,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalRateOfBiologicalProcessBeforeStage.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalRateOfBiologicalProcessBeforeStage.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalRateOfBiologicalProcessBeforeStage.yaml) |
 | Name | abnormalRateOfBiologicalProcessBeforeStage |
 | Classes | PATO:0000460, PATO:0000161, GO:0008150, UBERON:0000105,  |
 | Variables | biological_process (GO:0008150), life_cycle_stage (UBERON:0000105),  |
@@ -860,19 +908,31 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalRateOfBiologicalProcessInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalRateOfBiologicalProcessInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalRateOfBiologicalProcessInLocation.yaml) |
 | Name | abnormalRateOfBiologicalProcessInLocation |
 | Classes | PATO:0000161, PATO:0000460, GO:0008150, BFO:0000004,  |
 | Variables | biological_process (GO:0008150), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779),  |
 | Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalRateOfBiologicalProcessInLocation.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalRateOfBiologicalProcessInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalRateOfBiologicalProcessInLocation.tsv) |
 
+### Abnormal rate of continuous biological process
+*Abnormal rate of a continuous biological process, e.g. rate of an enzyme reaction or growth rate. Does not include changes in rates of occurrence/frequency. Different to patterns using PATO:0002242 'velocity', which inheres in a physical object (continuant), rather than a process (occurrent).*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalRateOfContinuousBiologicalProcess.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalRateOfContinuousBiologicalProcess.yaml) |
+| Name | abnormalRateOfContinuousBiologicalProcess |
+| Classes | PATO:0050001, PATO:0000460, GO:0008150,  |
+| Variables | biological_process (GO:0008150),  |
+| Contributors | [0000-0002-1373-1705](https://orcid.org/0000-0002-1373-1705), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140),  |
+| Examples | [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalRateOfContinuousBiologicalProcess.tsv) |
+
 ### Abnormal rate of development during stage
 *An abnormally delayed or accelerated rate of a developmental process during a developmental stage in an organism.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalRateOfDevelopmentDuringStage.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalRateOfDevelopmentDuringStage.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalRateOfDevelopmentDuringStage.yaml) |
 | Name | abnormalRateOfDevelopmentDuringStage |
 | Classes | PATO:0000460, PATO:0000161, GO:0032502, UBERON:0000105,  |
 | Variables | developmental_process (GO:0032502), life_cycle_stage (UBERON:0000105),  |
@@ -884,9 +944,9 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalResistanceOfWholeOrganismToEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalResistanceOfWholeOrganismToEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalResistanceOfWholeOrganismToEntity.yaml) |
 | Name | abnormalResistanceOfWholeOrganismToEntity.yaml |
-| Classes | PATO:0001178, PATO:0000460, CARO:0010004, BFO:0000001,  |
+| Classes | PATO:0001178, PATO:0000460, UBERON:0000468, BFO:0000001,  |
 | Variables | entity (BFO:0000001),  |
 | Contributors | [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779),  |
 | Examples |  |
@@ -896,19 +956,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalShapeOfAnatomicalEntityByShapeType.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalShapeOfAnatomicalEntityByShapeType.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalShapeOfAnatomicalEntityByShapeType.yaml) |
 | Name | abnormalShapeOfAnatomicalEntityByShapeType |
 | Classes | PATO:0000052, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062), shape (PATO:0000052),  |
 | Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalShapeOfAnatomicalEntityByShapeType.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalShapeOfAnatomicalEntityByShapeType.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormalShapeOfAnatomicalEntityByShapeType.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormalShapeOfAnatomicalEntityByShapeType.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormalShapeOfAnatomicalEntityByShapeType.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormalShapeOfAnatomicalEntityByShapeType.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalShapeOfAnatomicalEntityByShapeType.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalShapeOfAnatomicalEntityByShapeType.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalShapeOfAnatomicalEntityByShapeType.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormalShapeOfAnatomicalEntityByShapeType.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormalShapeOfAnatomicalEntityByShapeType.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormalShapeOfAnatomicalEntityByShapeType.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormalShapeOfAnatomicalEntityByShapeType.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalShapeOfAnatomicalEntityByShapeType.tsv) [fypo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/fypo/abnormalShapeOfAnatomicalEntityByShapeType.tsv) |
 
 ### Abnormal shape of anatomical entity by shape type in location
 *Anatomical entity with an abnormal shape of a specified shape in a particular location, e.g. Y-shaped bone in the leg.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalShapeOfAnatomicalEntityByShapeTypeInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalShapeOfAnatomicalEntityByShapeTypeInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalShapeOfAnatomicalEntityByShapeTypeInLocation.yaml) |
 | Name | abnormalShapeOfAnatomicalEntityByShapeTypeInLocation |
 | Classes | PATO:0000052, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), shape (PATO:0000052), independent continuant (BFO:0000004),  |
@@ -920,31 +980,43 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalShapeOfPhysicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalShapeOfPhysicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalShapeOfPhysicalEntity.yaml) |
 | Name | abnormalShapeOfPhysicalEntity |
 | Classes | PATO:0000052, PATO:0000460, BFO:0000002,  |
 | Variables | entity (BFO:0000002),  |
 | Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606),  |
 | Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalShapeOfPhysicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalShapeOfPhysicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormalShapeOfPhysicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormalShapeOfPhysicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalShapeOfPhysicalEntity.tsv) [fypo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/fypo/abnormalShapeOfPhysicalEntity.tsv) |
 
+### Abnormal shape of physical entity in location
+*abnormal shape of an anatomical entity in a location.*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalShapeOfPhysicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalShapeOfPhysicalEntityInLocation.yaml) |
+| Name | abnormalShapeOfPhysicalEntityInLocation |
+| Classes | PATO:0000052, PATO:0000460, BFO:0000002, BFO:0000004,  |
+| Variables | entity (BFO:0000002), independent continuant (BFO:0000004),  |
+| Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606), [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140),  |
+| Examples |  |
+
 ### Abnormal size of anatomical entity
 *An abnormal size (the relative extent of something) of an anatomical entity, such as HP_0012504 'Abnormal size of pituitary gland'.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalSizeOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalSizeOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalSizeOfAnatomicalEntity.yaml) |
 | Name | abnormalSizeOfAnatomicalEntity |
 | Classes | PATO:0000117, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0002-9611-1279](https://orcid.org/0000-0002-9611-1279), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0002-1373-1705](https://orcid.org/0000-0002-1373-1705), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalSizeOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalSizeOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormalSizeOfAnatomicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormalSizeOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalSizeOfAnatomicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalSizeOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalSizeOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormalSizeOfAnatomicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormalSizeOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalSizeOfAnatomicalEntity.tsv) [fypo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/fypo/abnormalSizeOfAnatomicalEntity.tsv) |
 
 ### Abnormal size of cellular component
 *An abnormal size (the relative extent of something) of a cellular component, such as abnormal vacuole size.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalSizeOfCellularComponent.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalSizeOfCellularComponent.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalSizeOfCellularComponent.yaml) |
 | Name | abnormalSizeOfCellularComponent |
 | Classes | PATO:0000117, PATO:0000460, GO:0005575,  |
 | Variables | cellular component (GO:0005575),  |
@@ -956,7 +1028,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalSpatialPatternOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalSpatialPatternOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalSpatialPatternOfAnatomicalEntity.yaml) |
 | Name | abnormalSpatialPatternOfAnatomicalEntity |
 | Classes | PATO:0000060, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -968,7 +1040,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalStabilityOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalStabilityOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalStabilityOfAnatomicalEntity.yaml) |
 | Name | abnormalStabilityOfAnatomicalEntity |
 | Classes | PATO:0015026, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -980,31 +1052,31 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalThicknessOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalThicknessOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalThicknessOfAnatomicalEntity.yaml) |
 | Name | abnormalThicknessOfAnatomicalEntity |
 | Classes | PATO:0000915, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597),  |
-| Examples |  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalThicknessOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalThicknessOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormalThicknessOfAnatomicalEntity.tsv) |
 
 ### Abnormal weight of anatomical entity
 *An abnormality of the mass of an anatomical entity, e.g. increased or decreased mass of the whole organism. NOTE: We are using mass (PATO:0000125), not weight, to model this phenotype, see also https://github.com/obophenotype/bio-attribute-ontology/issues/39*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalWeightOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormalWeightOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormalWeightOfAnatomicalEntity.yaml) |
 | Name | abnormalWeightOfAnatomicalEntity |
 | Classes | PATO:0000125, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0002-9611-1279](https://orcid.org/0000-0002-9611-1279),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalWeightOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalWeightOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormalWeightOfAnatomicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormalWeightOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormalWeightOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormalWeightOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormalWeightOfAnatomicalEntity.tsv) |
 
 ### Abnormally apoptotic anatomical entity
 *The abnormal presence of programmed cell death (apoptosis), consisting of blebbing of the nucleus and DNA fragmentation, in an anatomical entity.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyApoptoticAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyApoptoticAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyApoptoticAnatomicalEntity.yaml) |
 | Name | abnormallyApoptoticAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000638,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1016,19 +1088,31 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyApoptoticAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyApoptoticAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyApoptoticAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyApoptoticAnatomicalEntityInLocation |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000638, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-9611-1279](https://orcid.org/0000-0002-9611-1279),  |
 | Examples | [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyApoptoticAnatomicalEntityInLocation.tsv) |
 
+### Abnormally arched anatomical entity
+*Use this phenotype pattern when an anatomical entity shows an abnormal shape or structure with a curve forming or resembling an arch.*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyArchedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyArchedAnatomicalEntity.yaml) |
+| Name | abnormallyArchedAnatomicalEntity |
+| Classes | PATO:0001594, PATO:0000460, UBERON:0001062,  |
+| Variables | anatomical_entity (UBERON:0001062),  |
+| Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-7073-9172](https://orcid.org/0000-0002-7073-9172), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-1373-1705](https://orcid.org/0000-0002-1373-1705),  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyArchedAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyArchedAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyArchedAnatomicalEntity.tsv) |
+
 ### Abnormally arrested biological process
 *A partial failure or arrested development of a biological process, such as arrested cell migration.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyArrestedBiologicalProcess.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyArrestedBiologicalProcess.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyArrestedBiologicalProcess.yaml) |
 | Name | abnormallyArrestedBiologicalProcess |
 | Classes | PATO:0000297, PATO:0000460, GO:0008150,  |
 | Variables | biological_process (GO:0008150),  |
@@ -1040,19 +1124,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyArrestedBiologicalProcessInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyArrestedBiologicalProcessInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyArrestedBiologicalProcessInLocation.yaml) |
 | Name | abnormallyArrestedBiologicalProcessInLocation |
 | Classes | PATO:0000297, PATO:0000460, GO:0008150, BFO:0000004,  |
 | Variables | biological_process (GO:0008150), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0002-9611-1279](https://orcid.org/0000-0002-9611-1279),  |
-| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyArrestedBiologicalProcessInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyArrestedBiologicalProcessInLocation.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyArrestedBiologicalProcessInLocation.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyArrestedBiologicalProcessInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyArrestedBiologicalProcessInLocation.tsv) |
 
 ### Abnormally asymmetrical anatomical entity
 *Use this pattern for morphologically asymmetrical anatomical entity phenotypes. Here abnormal asymmetry includes the lack of radial, bilateral and other types of symmetry in size, shape, and relative position of anatomical entities, e.g. craniofacial asymmetry or foot asymmetry.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyAsymmetricalAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyAsymmetricalAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyAsymmetricalAnatomicalEntity.yaml) |
 | Name | abnormallyAsymmetricalAnatomicalEntity |
 | Classes | PATO:0000616, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
@@ -1064,7 +1148,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyBentAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyBentAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyBentAnatomicalEntity.yaml) |
 | Name | abnormallyBentAnatomicalEntity |
 | Classes | PATO:0000617, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1076,7 +1160,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyClosedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyClosedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyClosedAnatomicalEntity.yaml) |
 | Name | abnormallyClosedAnatomicalEntity |
 | Classes | PATO:0000608, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1088,19 +1172,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyCurledAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyCurledAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyCurledAnatomicalEntity.yaml) |
 | Name | abnormallyCurledAnatomicalEntity |
 | Classes | PATO:0000405, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723),  |
-| Examples |  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyCurledAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyCurledAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyCurledAnatomicalEntity.tsv) |
 
 ### Abnormally curved anatomical entity by orientation
 **
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyCurvedAnatomicalEntityByOrientation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyCurvedAnatomicalEntityByOrientation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyCurvedAnatomicalEntityByOrientation.yaml) |
 | Name | abnormallyCurvedAnatomicalEntityByOrientation |
 | Classes | PATO:0000406, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062), curved (PATO:0000406),  |
@@ -1112,7 +1196,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedCoilingOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedCoilingOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedCoilingOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedCoilingOfAnatomicalEntity |
 | Classes | PATO:0001796, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1124,7 +1208,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedDistanceBetweenAnatomicalEntities.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedDistanceBetweenAnatomicalEntities.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedDistanceBetweenAnatomicalEntities.yaml) |
 | Name | abnormallyDecreasedDistanceBetweenAnatomicalEntities |
 | Classes | PATO:0000460, UBERON:0001062, UBERON:0001062, PATO:0000375,  |
 | Variables | anatomical entity1 (UBERON:0001062), anatomical entity2 (UBERON:0001062),  |
@@ -1136,7 +1220,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedEfficacyOfBehavior.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedEfficacyOfBehavior.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedEfficacyOfBehavior.yaml) |
 | Name | abnormallyDecreasedEfficacyOfBehavior |
 | Classes | PATO:0015003, PATO:0000460, NBO:0000313,  |
 | Variables | behavior process (NBO:0000313),  |
@@ -1148,7 +1232,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedEfficacyOfProteinLocalizationInCellularComponent.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedEfficacyOfProteinLocalizationInCellularComponent.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedEfficacyOfProteinLocalizationInCellularComponent.yaml) |
 | Name | abnormallyDecreasedEfficacyOfProteinLocalizationInCellularComponent |
 | Classes | PATO:0000460, PATO:0015003, GO:0008104, GO:0005575,  |
 | Variables | cellular component (GO:0005575),  |
@@ -1160,7 +1244,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedFunctionalityOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedFunctionalityOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedFunctionalityOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedFunctionalityOfAnatomicalEntity |
 | Classes | PATO:0001624, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1172,19 +1256,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedFunctionalityOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedFunctionalityOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedFunctionalityOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyDecreasedFunctionalityOfAnatomicalEntityInLocation |
 | Classes | PATO:0001624, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
-| Examples | [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDecreasedFunctionalityOfAnatomicalEntityInLocation.tsv) |
+| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDecreasedFunctionalityOfAnatomicalEntityInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDecreasedFunctionalityOfAnatomicalEntityInLocation.tsv) |
 
 ### Abnormally decreased height of anatomical entity
 *An abnormally short anatomical structure, such as HP:0004322 Short stature.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedHeightOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedHeightOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedHeightOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedHeightOfAnatomicalEntity |
 | Classes | PATO:0000569, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1196,19 +1280,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedLengthOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedLengthOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedLengthOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedLengthOfAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000574,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDecreasedLengthOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDecreasedLengthOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyDecreasedLengthOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyDecreasedLengthOfAnatomicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormallyDecreasedLengthOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDecreasedLengthOfAnatomicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDecreasedLengthOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDecreasedLengthOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyDecreasedLengthOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyDecreasedLengthOfAnatomicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormallyDecreasedLengthOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDecreasedLengthOfAnatomicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormallyDecreasedLengthOfAnatomicalEntity.tsv) |
 
 ### Abnormally decreased length of anatomical entity attached to location
 *Anatomical entity is observed to be of decreased length while attached to another anatomical entity. This pattern is primary used for HPO contracture terms, such as HP_0001239 'Wrist flexion contracture'.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedLengthOfAnatomicalEntityAttachedToLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedLengthOfAnatomicalEntityAttachedToLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedLengthOfAnatomicalEntityAttachedToLocation.yaml) |
 | Name | abnormallyDecreasedLengthOfAnatomicalEntityAttachedToLocation |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000574, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -1220,7 +1304,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedLengthOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedLengthOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedLengthOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyDecreasedLengthOfAnatomicalEntityInLocation |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000574, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -1232,19 +1316,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedLevelOfChemicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedLevelOfChemicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedLevelOfChemicalEntity.yaml) |
 | Name | abnormallyDecreasedLevelOfChemicalEntity |
 | Classes | PATO:0001997, PATO:0000460, CHEBI:24431,  |
 | Variables | chemical entity (CHEBI:24431),  |
 | Contributors | [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDecreasedLevelOfChemicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDecreasedLevelOfChemicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyDecreasedLevelOfChemicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormallyDecreasedLevelOfChemicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDecreasedLevelOfChemicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDecreasedLevelOfChemicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyDecreasedLevelOfChemicalEntity.tsv) [ddpheno](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/ddpheno/abnormallyDecreasedLevelOfChemicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormallyDecreasedLevelOfChemicalEntity.tsv) |
 
 ### Abnormally decreased level of chemical entity in location
 **
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedLevelOfChemicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedLevelOfChemicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedLevelOfChemicalEntityInLocation.yaml) |
 | Name | abnormallyDecreasedLevelOfChemicalEntityInLocation |
 | Classes | PATO:0001997, PATO:0000460, CHEBI:24431, BFO:0000004,  |
 | Variables | chemical entity (CHEBI:24431), independent continuant (BFO:0000004),  |
@@ -1256,7 +1340,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedLevelOfChemicalEntityWithRole.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedLevelOfChemicalEntityWithRole.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedLevelOfChemicalEntityWithRole.yaml) |
 | Name | abnormallyDecreasedLevelOfChemicalEntityWithRole |
 | Classes | PATO:0001997, PATO:0000460, CHEBI:24431, CHEBI:50906,  |
 | Variables | role (CHEBI:50906),  |
@@ -1268,19 +1352,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedLevelOfChemicalEntityWithRoleInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedLevelOfChemicalEntityWithRoleInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedLevelOfChemicalEntityWithRoleInLocation.yaml) |
 | Name | abnormallyDecreasedLevelOfChemicalEntityWithRoleInLocation |
 | Classes | PATO:0001997, PATO:0000460, CHEBI:24431, CHEBI:50906, BFO:0000004,  |
 | Variables | role (CHEBI:50906), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267),  |
-| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDecreasedLevelOfChemicalEntityWithRoleInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDecreasedLevelOfChemicalEntityWithRoleInLocation.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDecreasedLevelOfChemicalEntityWithRoleInLocation.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDecreasedLevelOfChemicalEntityWithRoleInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDecreasedLevelOfChemicalEntityWithRoleInLocation.tsv) |
 
 ### Abnormally decreased mass density of anatomical entity
 *The mass density (its mass per unit volume) of anatomical entity is lower than normal, such as HP_0004349 Reduced bone mineral density.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedMassDensityOfAnatomicalEntity |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedMassDensityOfAnatomicalEntity](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedMassDensityOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedMassDensityOfAnatomicalEntity |
 | Classes | PATO:0001790, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1292,7 +1376,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedMassOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedMassOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedMassOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedMassOfAnatomicalEntity |
 | Classes | PATO:0001562, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1304,7 +1388,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedMobilityOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedMobilityOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedMobilityOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedMobilityOfAnatomicalEntity |
 | Classes | PATO:0002283, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1316,7 +1400,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedMotilityOfCellularComponentInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedMotilityOfCellularComponentInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedMotilityOfCellularComponentInLocation.yaml) |
 | Name | abnormallyDecreasedMotilityOfCellularComponentInLocation |
 | Classes | PATO:0000911, PATO:0000460, GO:0005575, BFO:0000004, GO:0006928,  |
 | Variables | cellular component (GO:0005575), independent continuant (BFO:0000004),  |
@@ -1328,19 +1412,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedNumberOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedNumberOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedNumberOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedNumberOfAnatomicalEntity |
 | Classes | PATO:0001997, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDecreasedNumberOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDecreasedNumberOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyDecreasedNumberOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyDecreasedNumberOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyDecreasedNumberOfAnatomicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormallyDecreasedNumberOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDecreasedNumberOfAnatomicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDecreasedNumberOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDecreasedNumberOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyDecreasedNumberOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyDecreasedNumberOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyDecreasedNumberOfAnatomicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormallyDecreasedNumberOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDecreasedNumberOfAnatomicalEntity.tsv) [ddpheno](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/ddpheno/abnormallyDecreasedNumberOfAnatomicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormallyDecreasedNumberOfAnatomicalEntity.tsv) |
 
 ### Abnormally decreased number of anatomical entity in location
 *A decreased number of an anatomical entity in a location, such a decreased number of teeth in the mouth.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedNumberOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedNumberOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedNumberOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyDecreasedNumberOfAnatomicalEntityInLocation |
 | Classes | PATO:0001997, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -1352,7 +1436,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedNumberOfCellularComponent.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedNumberOfCellularComponent.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedNumberOfCellularComponent.yaml) |
 | Name | abnormallyDecreasedNumberOfCellularComponent |
 | Classes | PATO:0001997, PATO:0000460, GO:0005575,  |
 | Variables | cellular component (GO:0005575),  |
@@ -1364,7 +1448,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedOccurrenceOfBiologicalProcess.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedOccurrenceOfBiologicalProcess.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedOccurrenceOfBiologicalProcess.yaml) |
 | Name | abnormallyDecreasedOccurrenceOfBiologicalProcess |
 | Classes | PATO:0002052, PATO:0000460, GO:0008150,  |
 | Variables | biological_process (GO:0008150),  |
@@ -1376,7 +1460,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedOccurrenceOfBiologicalProcessInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedOccurrenceOfBiologicalProcessInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedOccurrenceOfBiologicalProcessInLocation.yaml) |
 | Name | abnormallyDecreasedOccurrenceOfBiologicalProcessInLocation |
 | Classes | PATO:0002052, PATO:0000460, GO:0008150, BFO:0000004,  |
 | Variables | biological process (GO:0008150), independent continuant (BFO:0000004),  |
@@ -1388,7 +1472,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedPigmentationOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedPigmentationOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedPigmentationOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedPigmentationOfAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0002251,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1400,7 +1484,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedPositionOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedPositionOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedPositionOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedPositionOfAnatomicalEntity |
 | Classes | PATO:0001476, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1412,7 +1496,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedQualityOfBiologicalProcess.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedQualityOfBiologicalProcess.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedQualityOfBiologicalProcess.yaml) |
 | Name | abnormallyDecreasedQualityOfBiologicalProcess |
 | Classes | PATO:0002302, PATO:0000460, GO:0008150,  |
 | Variables | biological process (GO:0008150),  |
@@ -1424,7 +1508,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedQualityOfBiologicalProcessInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedQualityOfBiologicalProcessInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedQualityOfBiologicalProcessInLocation.yaml) |
 | Name | abnormallyDecreasedQualityOfBiologicalProcessInLocation |
 | Classes | PATO:0002302, PATO:0000460, GO:0008150, BFO:0000004,  |
 | Variables | biological process (GO:0008150), independent continuant (BFO:0000004),  |
@@ -1432,15 +1516,15 @@ This is a listing of all the patterns hosted as part of this directory
 | Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDecreasedQualityOfBiologicalProcessInLocation.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDecreasedQualityOfBiologicalProcessInLocation.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyDecreasedQualityOfBiologicalProcessInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDecreasedQualityOfBiologicalProcessInLocation.tsv) |
 
 ### Abnormally decreased rate of behavior
-*Behavior occurs with a lower frequency (less often) than usual (per unit of time).*
+*Behavior occurs with a lower frequency (less often) or more slowly than usual (less behavior per unit of time).*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedRateOfBehavior.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedRateOfBehavior.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedRateOfBehavior.yaml) |
 | Name | abnormallyDecreasedRateOfBehavior |
 | Classes | PATO:0000911, PATO:0000460, NBO:0000313,  |
 | Variables | behavior process (NBO:0000313),  |
-| Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
+| Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0002-1373-1705](https://orcid.org/0000-0002-1373-1705), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
 | Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDecreasedRateOfBehavior.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDecreasedRateOfBehavior.tsv) |
 
 ### Abnormally decreased rate of biological process
@@ -1448,7 +1532,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedRateOfBiologicalProcess.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedRateOfBiologicalProcess.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedRateOfBiologicalProcess.yaml) |
 | Name | abnormallyDecreasedRateOfBiologicalProcess |
 | Classes | PATO:0000911, PATO:0000460, GO:0008150,  |
 | Variables | biological_process (GO:0008150),  |
@@ -1460,19 +1544,31 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedRateOfBiologicalProcessInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedRateOfBiologicalProcessInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedRateOfBiologicalProcessInLocation.yaml) |
 | Name | abnormallyDecreasedRateOfBiologicalProcessInLocation |
 | Classes | PATO:0000911, PATO:0000460, GO:0008150, BFO:0000004,  |
 | Variables | biological_process (GO:0008150), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDecreasedRateOfBiologicalProcessInLocation.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDecreasedRateOfBiologicalProcessInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDecreasedRateOfBiologicalProcessInLocation.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDecreasedRateOfBiologicalProcessInLocation.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDecreasedRateOfBiologicalProcessInLocation.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyDecreasedRateOfBiologicalProcessInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDecreasedRateOfBiologicalProcessInLocation.tsv) |
+
+### Abnormally decreased rate of continuous biological process
+*Abnormally decreased rate of a continuous biological process, e.g. rate of an enzyme reaction or growth rate. Does not include decreases in rates of occurrence/frequency. Different to patterns using PATO:0002472 'decreased velocity', which inheres in a physical object (continuant), rather than a process (occurrent).*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedRateOfContinuousBiologicalProcess.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedRateOfContinuousBiologicalProcess.yaml) |
+| Name | abnormallyDecreasedRateOfContinuousBiologicalProcess |
+| Classes | PATO:0055006, PATO:0000460, GO:0008150,  |
+| Variables | biological_process (GO:0008150),  |
+| Contributors | [0000-0002-1373-1705](https://orcid.org/0000-0002-1373-1705), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140),  |
+| Examples | [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDecreasedRateOfContinuousBiologicalProcess.tsv) |
 
 ### Abnormally decreased rate of molecular function
 *Decreased or reduced functionality of a molecular function, which is a process that can be carried out by the action of a single macromolecular machine, usually via direct physical interactions with other molecular entities, such as binding, catalysis, enzyme activities (like hydrolases, ligases), etc. Example: HP_0002932 'Aldehyde oxidase deficiency'*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedRateOfMolecularFunction.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedRateOfMolecularFunction.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedRateOfMolecularFunction.yaml) |
 | Name | abnormallyDecreasedRateOfMolecularFunction |
 | Classes | PATO:0000911, PATO:0000460, GO:0003674,  |
 | Variables | molecular function (GO:0003674),  |
@@ -1484,43 +1580,43 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedResistanceOfWholeOrganismToChemicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedResistanceOfWholeOrganismToChemicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedResistanceOfWholeOrganismToChemicalEntity.yaml) |
 | Name | abnormallyDecreasedResistanceOfWholeOrganismToChemicalEntity.yaml |
-| Classes | PATO:0001651, PATO:0000460, CARO:0010004, CHEBI:24431,  |
+| Classes | PATO:0001651, PATO:0000460, UBERON:0000468, CHEBI:24431,  |
 | Variables | chemical entity (CHEBI:24431),  |
 | Contributors | [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0001-7487-610X](https://orcid.org/0000-0001-7487-610X), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015),  |
-| Examples | [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyDecreasedResistanceOfWholeOrganismToChemicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyDecreasedResistanceOfWholeOrganismToChemicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormallyDecreasedResistanceOfWholeOrganismToChemicalEntity.tsv) |
+| Examples | [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyDecreasedResistanceOfWholeOrganismToChemicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyDecreasedResistanceOfWholeOrganismToChemicalEntity.tsv) [ddpheno](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/ddpheno/abnormallyDecreasedResistanceOfWholeOrganismToChemicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormallyDecreasedResistanceOfWholeOrganismToChemicalEntity.tsv) |
 
 ### Abnormally decreased resistance of whole organism to entity
 *A phenotype in which an organism shows decreased resistance to a something, like radiation.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedResistanceOfWholeOrganismToEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedResistanceOfWholeOrganismToEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedResistanceOfWholeOrganismToEntity.yaml) |
 | Name | abnormallyDecreasedResistanceOfWholeOrganismToEntity.yaml |
-| Classes | PATO:0001651, PATO:0000460, CARO:0010004, BFO:0000001,  |
+| Classes | PATO:0001651, PATO:0000460, UBERON:0000468, BFO:0000001,  |
 | Variables | entity (BFO:0000001),  |
 | Contributors | [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267),  |
-| Examples | [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyDecreasedResistanceOfWholeOrganismToEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyDecreasedResistanceOfWholeOrganismToEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormallyDecreasedResistanceOfWholeOrganismToEntity.tsv) |
+| Examples | [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyDecreasedResistanceOfWholeOrganismToEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyDecreasedResistanceOfWholeOrganismToEntity.tsv) [ddpheno](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/ddpheno/abnormallyDecreasedResistanceOfWholeOrganismToEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormallyDecreasedResistanceOfWholeOrganismToEntity.tsv) |
 
 ### Abnormally decreased size of anatomical entity
 *Abnormally small anatomical entity, e.g. MP:0020533 'decreased pons size'*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedSizeOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedSizeOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedSizeOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedSizeOfAnatomicalEntity |
 | Classes | PATO:0000587, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0002-9611-1279](https://orcid.org/0000-0002-9611-1279), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDecreasedSizeOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDecreasedSizeOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyDecreasedSizeOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyDecreasedSizeOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyDecreasedSizeOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDecreasedSizeOfAnatomicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDecreasedSizeOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDecreasedSizeOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyDecreasedSizeOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyDecreasedSizeOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyDecreasedSizeOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDecreasedSizeOfAnatomicalEntity.tsv) [ddpheno](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/ddpheno/abnormallyDecreasedSizeOfAnatomicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormallyDecreasedSizeOfAnatomicalEntity.tsv) |
 
 ### Abnormally decreased size of anatomical entity in location
 *Abnormally small anatomical entity in a location, e.g. and abnormally small finger on the right hand.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedSizeOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedSizeOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedSizeOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyDecreasedSizeOfAnatomicalEntityInLocation |
 | Classes | PATO:0000587, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -1532,7 +1628,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedSizeOfCellularComponent.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedSizeOfCellularComponent.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedSizeOfCellularComponent.yaml) |
 | Name | abnormallyDecreasedSizeOfCellularComponent |
 | Classes | PATO:0000587, PATO:0000460, GO:0005575,  |
 | Variables | cellular component (GO:0005575),  |
@@ -1544,7 +1640,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedSpeedOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedSpeedOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedSpeedOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedSpeedOfAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000304,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1556,7 +1652,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedStabilityOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedStabilityOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedStabilityOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedStabilityOfAnatomicalEntity |
 | Classes | PATO:0015028, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1568,7 +1664,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedStrengthOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedStrengthOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedStrengthOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedStrengthOfAnatomicalEntity |
 | Classes | PATO:0001779, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1580,7 +1676,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedThicknessOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedThicknessOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedThicknessOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedThicknessOfAnatomicalEntity |
 | Classes | PATO:0000592, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1592,7 +1688,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedStrengthOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedStrengthOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedTonicityOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedTonicityOfAnatomicalEntity |
 | Classes | PATO:0001619, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1604,7 +1700,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedVolumeOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedVolumeOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedVolumeOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedVolumeOfAnatomicalEntity |
 | Classes | PATO:0000596, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1616,19 +1712,31 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedWeightOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedWeightOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedWeightOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedWeightOfAnatomicalEntity |
 | Classes | PATO:0001562, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0002-9611-1279](https://orcid.org/0000-0002-9611-1279),  |
 | Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDecreasedWeightOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDecreasedWeightOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyDecreasedWeightOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyDecreasedWeightOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDecreasedWeightOfAnatomicalEntity.tsv) |
 
+### Abnormally decreased wetness of anatomical entity
+*Use this phenotype pattern when an anatomical entity exhibits decreased liquid coverage, for example, when the aqueous or oily layer on its surface is reduced. Consider the alternative 'PATO:0001801 decreased water composition' phenotype pattern when the water contained in an entity is reduced as opposed to a reduced amount of liquid on its surface.*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedWetnessOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedWetnessOfAnatomicalEntity.yaml) |
+| Name | abnormallyDecreasedWetnessOfAnatomicalEntity |
+| Classes | PATO:0001826, PATO:0000460, UBERON:0001062,  |
+| Variables | anatomical_entity (UBERON:0001062),  |
+| Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723), [0000-0002-4142-7153](https://orcid.org/0000-0002-4142-7153), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961),  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDecreasedWetnessOfAnatomicalEntity.tsv) |
+
 ### Abnormally decreased width of anatomical entity
 *Decrease in the width of an anatomical entity. i.e., decreased width, skinny, tail*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedWidthOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedWidthOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedWidthOfAnatomicalEntity.yaml) |
 | Name | abnormallyDecreasedWidthOfAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000599,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1640,7 +1748,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedWidthOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDecreasedWidthOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDecreasedWidthOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyDecreasedWidthOfAnatomicalEntityInLocation |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000599, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -1652,7 +1760,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDelayedBiologicalProcess.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDelayedBiologicalProcess.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDelayedBiologicalProcess.yaml) |
 | Name | abnormallyDelayedBiologicalProcess |
 | Classes | PATO:0000502, PATO:0000460, GO:0008150,  |
 | Variables | biological process (GO:0008150),  |
@@ -1664,7 +1772,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDelayedBiologicalProcessInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDelayedBiologicalProcessInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDelayedBiologicalProcessInLocation.yaml) |
 | Name | abnormallyDelayedBiologicalProcessInLocation |
 | Classes | PATO:0000502, PATO:0000460, GO:0008150, BFO:0000004,  |
 | Variables | biological process (GO:0008150), independent continuant (BFO:0000004),  |
@@ -1676,7 +1784,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDetachedAnatomicalEntities.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDetachedAnatomicalEntities.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDetachedAnatomicalEntities.yaml) |
 | Name | abnormallyDetachedAnatomicalEntities |
 | Classes | PATO:0001453, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062), anatomical entity (UBERON:0001062),  |
@@ -1684,23 +1792,35 @@ This is a listing of all the patterns hosted as part of this directory
 | Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDetachedAnatomicalEntities.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDetachedAnatomicalEntities.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDetachedAnatomicalEntities.tsv) |
 
 ### Abnormally dilated anatomical entity
-*An abnormally dilated anatomical entity, for example, an abnormally dilated cardiac ventricle.*
+*An abnormally dilated immaterial anatomical entity, for example, an abnormally dilated cavity of a cardiac ventricle. This pattern should be used when there is a term for the lumen/cavity/space within the anatomical entity. If no space term exists, use the abnormallyDilatedAnatomicalEntityLumen pattern.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDilatedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDilatedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDilatedAnatomicalEntity.yaml) |
 | Name | abnormallyDilatedAnatomicalEntity |
-| Classes | PATO:0000460, UBERON:0001062, PATO:0001571,  |
-| Variables | anatomical_entity (UBERON:0001062),  |
+| Classes | PATO:0000460, UBERON:0000466, PATO:0001571,  |
+| Variables | immaterial_anatomical_entity (UBERON:0000466),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880),  |
 | Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyDilatedAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyDilatedAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyDilatedAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyDilatedAnatomicalEntity.tsv) |
+
+### Abnormally dilated anatomical entity lumen
+*An abnormally dilated lumen/cavity/space of anatomical entity, for example, an abnormally dilated capillary lumen. This covers anatomical entities for which there is not a separate term for the lumen/cavity/space within the entity. If there is a term for the space within an entity you should use the abnormallyDilatedAnatomicalEntity pattern.*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDilatedAnatomicalEntityLumen.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDilatedAnatomicalEntityLumen.yaml) |
+| Name | abnormallyDilatedAnatomicalEntityLumen |
+| Classes | PATO:0000460, UBERON:0000465, PATO:0001571, UBERON:0000464,  |
+| Variables | material_anatomical_entity (UBERON:0000465),  |
+| Contributors | [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597),  |
+| Examples |  |
 
 ### Abnormally duplicated anatomical entity
 *An anatomical entity that was abnormally duplicated, such as a duplicated digit 1.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDuplicatedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDuplicatedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDuplicatedAnatomicalEntity.yaml) |
 | Name | abnormallyDuplicatedAnatomicalEntity |
 | Classes | PATO:0001473, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1712,7 +1832,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDuplicatedAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyDuplicatedAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyDuplicatedAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyDuplicatedAnatomicalEntityInLocation |
 | Classes | PATO:0001473, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -1724,7 +1844,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyEvertedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyEvertedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyEvertedAnatomicalEntity.yaml) |
 | Name | abnormallyEvertedAnatomicalEntity |
 | Classes | PATO:0001597, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1736,7 +1856,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyFusedAnatomicalEntities.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyFusedAnatomicalEntities.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyFusedAnatomicalEntities.yaml) |
 | Name | abnormallyFusedAnatomicalEntities |
 | Classes | PATO:0000642, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062), anatomical entity (UBERON:0001062),  |
@@ -1748,19 +1868,43 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyFusedAnatomicalEntitiesInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyFusedAnatomicalEntitiesInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyFusedAnatomicalEntitiesInLocation.yaml) |
 | Name | abnormallyFusedAnatomicalEntitiesInLocation |
 | Classes | PATO:0000642, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), anatomical entity (UBERON:0001062), independent continuant (BFO:0000004), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267),  |
 | Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyFusedAnatomicalEntitiesInLocation.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyFusedAnatomicalEntitiesInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyFusedAnatomicalEntitiesInLocation.tsv) |
 
+### Abnormally glistening anatomical entity
+*Use this phenotype pattern when an anatomical entity reflects more light than it does normally.*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyGlisteningAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyGlisteningAnatomicalEntity.yaml) |
+| Name | abnormallyGlisteningAnatomicalEntity |
+| Classes | PATO:0001373, PATO:0000460, UBERON:0001062,  |
+| Variables | anatomical_entity (UBERON:0001062),  |
+| Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0002-1373-1705](https://orcid.org/0000-0002-1373-1705), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723), [0000-0002-7073-9172](https://orcid.org/0000-0002-7073-9172), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0003-2699-3066](https://orcid.org/0000-0003-2699-3066), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597),  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyGlisteningAnatomicalEntity.tsv) |
+
+### Abnormally greasy anatomical entity
+*Use this phenotype pattern when an anatomical entity has an abnormal coating which is oily and slippery.*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyGreasyAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyGreasyAnatomicalEntity.yaml) |
+| Name | abnormallyGreasyAnatomicalEntity |
+| Classes | PATO:0001606, PATO:0000460, UBERON:0001062,  |
+| Variables | anatomical_entity (UBERON:0001062),  |
+| Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-1373-1705](https://orcid.org/0000-0002-1373-1705), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723), [0000-0002-7073-9172](https://orcid.org/0000-0002-7073-9172), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0003-2699-3066](https://orcid.org/0000-0003-2699-3066),  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyGreasyAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyGreasyAnatomicalEntity.tsv) |
+
 ### Abnormally immobile anatomical entity
 *An abnormality of the complete lack of the ability to move (immobility) an anatomical entity, including cells.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyImmobileAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyImmobileAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyImmobileAnatomicalEntity.yaml) |
 | Name | abnormallyImmobileAnatomicalEntity |
 | Classes | PATO:0000300, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1772,7 +1916,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns/abnormallyIncompleteClosureOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns/abnormallyIncompleteClosureOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncompleteClosureOfAnatomicalEntity.yaml) |
 | Name | abnormallyIncompleteClosureOfAnatomicalEntity |
 | Classes | PATO:0000609, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1784,19 +1928,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedCoilingOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedCoilingOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedCoilingOfAnatomicalEntity.yaml) |
 | Name | abnormallyIncreasedCoilingOfAnatomicalEntity |
 | Classes | PATO:0001795, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267),  |
-| Examples |  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyIncreasedCoilingOfAnatomicalEntity.tsv) |
 
 ### Abnormally increased distance between anatomical entities
 *The distance between two anatomical entites has increased. For example the distance between eyes.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedDistanceBetweenAnatomicalEntities.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedDistanceBetweenAnatomicalEntities.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedDistanceBetweenAnatomicalEntities.yaml) |
 | Name | abnormallyIncreasedDistanceBetweenAnatomicalEntities |
 | Classes | PATO:0000460, UBERON:0001062, UBERON:0001062, PATO:0000374,  |
 | Variables | entity1 (UBERON:0001062), entity2 (UBERON:0001062),  |
@@ -1808,7 +1952,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedEfficacyOfBehavior.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedEfficacyOfBehavior.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedEfficacyOfBehavior.yaml) |
 | Name | abnormallyIncreasedEfficacyOfBehavior |
 | Classes | PATO:0015004, PATO:0000460, NBO:0000313,  |
 | Variables | behavior process (NBO:0000313),  |
@@ -1820,7 +1964,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedEfficacyOfProteinLocalizationInCellularComponent.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedEfficacyOfProteinLocalizationInCellularComponent.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedEfficacyOfProteinLocalizationInCellularComponent.yaml) |
 | Name | abnormallyIncreasedEfficacyOfProteinLocalizationInCellularComponent |
 | Classes | PATO:0000460, PATO:0015004, GO:0008104, GO:0005575,  |
 | Variables | cellular component (GO:0005575),  |
@@ -1832,19 +1976,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedFunctionalityOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedFunctionalityOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedFunctionalityOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyIncreasedFunctionalityOfAnatomicalEntityInLocation |
 | Classes | PATO:0001625, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
-| Examples |  |
+| Examples | [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyIncreasedFunctionalityOfAnatomicalEntityInLocation.tsv) |
 
 ### Abnormally increased height of anatomical entity
 *An abnormally tall anatomical structure, such as HP_0000348 High forehead.'*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedHeightOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedHeightOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedHeightOfAnatomicalEntity.yaml) |
 | Name | abnormallyIncreasedHeightOfAnatomicalEntity |
 | Classes | PATO:0000570, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1856,7 +2000,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedHeightOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedHeightOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedHeightOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyIncreasedHeightOfAnatomicalEntityInLocation |
 | Classes | PATO:0000570, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -1868,19 +2012,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedLengthOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedLengthOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedLengthOfAnatomicalEntity.yaml) |
 | Name | abnormallyIncreasedLengthOfAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000573,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyIncreasedLengthOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyIncreasedLengthOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyIncreasedLengthOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyIncreasedLengthOfAnatomicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormallyIncreasedLengthOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyIncreasedLengthOfAnatomicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyIncreasedLengthOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyIncreasedLengthOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyIncreasedLengthOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyIncreasedLengthOfAnatomicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormallyIncreasedLengthOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyIncreasedLengthOfAnatomicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormallyIncreasedLengthOfAnatomicalEntity.tsv) |
 
 ### Abnormally increased length of anatomical entity in location
 *Increased length/abnormally long in a particular anatomical entity. Example: HP_0012743 'Abdominal obesity'*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedLengthOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedLengthOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedLengthOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyIncreasedLengthOfAnatomicalEntityInLocation |
 | Classes | PATO:0000573, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -1892,19 +2036,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedLevelOfChemicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedLevelOfChemicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedLevelOfChemicalEntity.yaml) |
 | Name | abnormallyIncreasedLevelOfChemicalEntity |
 | Classes | PATO:0000470, PATO:0000460, CHEBI:24431,  |
 | Variables | chemical entity (CHEBI:24431),  |
 | Contributors | [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyIncreasedLevelOfChemicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyIncreasedLevelOfChemicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyIncreasedLevelOfChemicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormallyIncreasedLevelOfChemicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyIncreasedLevelOfChemicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyIncreasedLevelOfChemicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyIncreasedLevelOfChemicalEntity.tsv) [ddpheno](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/ddpheno/abnormallyIncreasedLevelOfChemicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormallyIncreasedLevelOfChemicalEntity.tsv) |
 
 ### Abnormally increased level of chemical entity in location
 *An abnormal increase of a chemical entity in a lcoation. Example 'Increased CSF lactate', i.e. increased lactate in cerebrospinal fluid (HP_0002490).*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedLevelOfChemicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedLevelOfChemicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedLevelOfChemicalEntityInLocation.yaml) |
 | Name | abnormallyIncreasedLevelOfChemicalEntityInLocation |
 | Classes | PATO:0000470, PATO:0000460, CHEBI:24431, BFO:0000004,  |
 | Variables | chemical entity (CHEBI:24431), independent continuant (BFO:0000004),  |
@@ -1916,7 +2060,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedLevelOfChemicalEntityWithRole.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedLevelOfChemicalEntityWithRole.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedLevelOfChemicalEntityWithRole.yaml) |
 | Name | abnormallyIncreasedLevelOfChemicalEntityWithRole |
 | Classes | PATO:0000470, PATO:0000460, CHEBI:24431, CHEBI:50906,  |
 | Variables | role (CHEBI:50906),  |
@@ -1928,19 +2072,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedLevelOfChemicalEntityWithRoleInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedLevelOfChemicalEntityWithRoleInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedLevelOfChemicalEntityWithRoleInLocation.yaml) |
 | Name | abnormallyIncreasedLevelOfChemicalEntityWithRoleInLocation |
 | Classes | PATO:0000470, PATO:0000460, CHEBI:24431, CHEBI:50906, BFO:0000004,  |
 | Variables | role (CHEBI:50906), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
-| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyIncreasedLevelOfChemicalEntityWithRoleInLocation.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyIncreasedLevelOfChemicalEntityWithRoleInLocation.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyIncreasedLevelOfChemicalEntityWithRoleInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyIncreasedLevelOfChemicalEntityWithRoleInLocation.tsv) |
 
 ### Abnormally increased mass density of anatomical entity
 *Abnormally increased mass density (mass per unit volume) of an anatomical entity, for example "Dense calvaria". This pattern is not to be used for count per area (e.g. cell count) phenotypes.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedMassDensityOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedMassDensityOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedMassDensityOfAnatomicalEntity.yaml) |
 | Name | abnormallyIncreasedMassDensityOfAnatomicalEntity.yaml |
 | Classes | PATO:0001788, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
@@ -1952,7 +2096,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedMassDensityOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedMassDensityOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedMassDensityOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyIncreasedMassDensityOfAnatomicalEntityInLocation |
 | Classes | PATO:0001788, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical_entity (UBERON:0001062), independent_continuant (BFO:0000004),  |
@@ -1964,7 +2108,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedMobilityOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedMobilityOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedMobilityOfAnatomicalEntity.yaml) |
 | Name | abnormallyIncreasedMobilityOfAnatomicalEntity |
 | Classes | PATO:0002282, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -1976,7 +2120,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedMotilityOfCellularComponentInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedMotilityOfCellularComponentInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedMotilityOfCellularComponentInLocation.yaml) |
 | Name | abnormallyIncreasedMotilityOfCellularComponentInLocation |
 | Classes | PATO:0000912, PATO:0000460, GO:0005575, BFO:0000004, GO:0006928,  |
 | Variables | cellular component (GO:0005575), independent continuant (BFO:0000004),  |
@@ -1988,19 +2132,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedNumberOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedNumberOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedNumberOfAnatomicalEntity.yaml) |
 | Name | abnormallyIncreasedNumberOfAnatomicalEntity |
 | Classes | PATO:0000470, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyIncreasedNumberOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyIncreasedNumberOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyIncreasedNumberOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyIncreasedNumberOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyIncreasedNumberOfAnatomicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormallyIncreasedNumberOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyIncreasedNumberOfAnatomicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyIncreasedNumberOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyIncreasedNumberOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyIncreasedNumberOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyIncreasedNumberOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyIncreasedNumberOfAnatomicalEntity.tsv) [planp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/planp/abnormallyIncreasedNumberOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyIncreasedNumberOfAnatomicalEntity.tsv) [ddpheno](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/ddpheno/abnormallyIncreasedNumberOfAnatomicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormallyIncreasedNumberOfAnatomicalEntity.tsv) |
 
 ### Abnormally increased number of anatomical entity in location
 *An increased number of an anatomical entity in a location, such a increased number of teeth in the mouth.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedNumberOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedNumberOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedNumberOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyIncreasedNumberOfAnatomicalEntityInLocation |
 | Classes | PATO:0000470, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -2012,7 +2156,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedNumberOfCellularComponent.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedNumberOfCellularComponent.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedNumberOfCellularComponent.yaml) |
 | Name | abnormallyIncreasedNumberOfCellularComponent |
 | Classes | PATO:0000470, PATO:0000460, GO:0005575,  |
 | Variables | cellular component (GO:0005575),  |
@@ -2024,7 +2168,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedOccurrenceOfBiologicalProcess.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedOccurrenceOfBiologicalProcess.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedOccurrenceOfBiologicalProcess.yaml) |
 | Name | abnormallyIncreasedOccurrenceOfBiologicalProcess |
 | Classes | PATO:0002051, PATO:0000460, GO:0008150,  |
 | Variables | biological_process (GO:0008150),  |
@@ -2036,7 +2180,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedOccurrenceOfBiologicalProcessInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedOccurrenceOfBiologicalProcessInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedOccurrenceOfBiologicalProcessInLocation.yaml) |
 | Name | abnormallyIncreasedOccurrenceOfBiologicalProcessInLocation |
 | Classes | PATO:0002051, PATO:0000460, GO:0008150, BFO:0000004,  |
 | Variables | biological process (GO:0008150), independent continuant (BFO:0000004),  |
@@ -2048,7 +2192,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedPigmentationOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedPigmentationOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedPigmentationOfAnatomicalEntity.yaml) |
 | Name | abnormallyIncreasedPigmentationOfAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0002250,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2060,7 +2204,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedQualityOfBiologicalProcess.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedQualityOfBiologicalProcess.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedQualityOfBiologicalProcess.yaml) |
 | Name | abnormallyIncreasedQualityOfBiologicalProcess |
 | Classes | PATO:0002304, PATO:0000460, GO:0008150,  |
 | Variables | biological process (GO:0008150),  |
@@ -2072,7 +2216,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedQualityOfBiologicalProcessInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedQualityOfBiologicalProcessInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedQualityOfBiologicalProcessInLocation.yaml) |
 | Name | abnormallyIncreasedQualityOfBiologicalProcessInLocation |
 | Classes | PATO:0002304, PATO:0000460, GO:0008150, BFO:0000004,  |
 | Variables | biological process (GO:0008150), independent continuant (BFO:0000004),  |
@@ -2080,15 +2224,15 @@ This is a listing of all the patterns hosted as part of this directory
 | Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyIncreasedQualityOfBiologicalProcessInLocation.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyIncreasedQualityOfBiologicalProcessInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyIncreasedQualityOfBiologicalProcessInLocation.tsv) |
 
 ### Abnormally increased rate of behavior
-*Behavior occurs with a higher frequency (more often) than usual (per unit of time)*
+*Behavior occurs with a higher frequency (more often) or more quickly than usual (more behavior per unit of time).*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedRateOfBehavior.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedRateOfBehavior.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedRateOfBehavior.yaml) |
 | Name | abnormallyIncreasedRateOfBehavior |
 | Classes | PATO:0000912, PATO:0000460, NBO:0000313,  |
 | Variables | behavior process (NBO:0000313),  |
-| Contributors | [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
+| Contributors | [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0002-1373-1705](https://orcid.org/0000-0002-1373-1705),  |
 | Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyIncreasedRateOfBehavior.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyIncreasedRateOfBehavior.tsv) |
 
 ### Abnormally increased rate of biological process
@@ -2096,7 +2240,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedRateOfBiologicalProcess.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedRateOfBiologicalProcess.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedRateOfBiologicalProcess.yaml) |
 | Name | abnormallyIncreasedRateOfBiologicalProcess |
 | Classes | PATO:0000912, PATO:0000460, GO:0008150,  |
 | Variables | biological_process (GO:0008150),  |
@@ -2108,19 +2252,31 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedRateOfBiologicalProcessInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedRateOfBiologicalProcessInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedRateOfBiologicalProcessInLocation.yaml) |
 | Name | abnormallyIncreasedRateOfBiologicalProcessInLocation |
 | Classes | PATO:0000912, PATO:0000460, GO:0008150, BFO:0000004,  |
 | Variables | biological process (GO:0008150), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
 | Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyIncreasedRateOfBiologicalProcessInLocation.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyIncreasedRateOfBiologicalProcessInLocation.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyIncreasedRateOfBiologicalProcessInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyIncreasedRateOfBiologicalProcessInLocation.tsv) |
 
+### Abnormally increased rate of continuous biological process
+*Abnormally increased rate of a continuous biological process, e.g. rate of an enzyme reaction or growth rate. Does not include increases in rates of occurrence/frequency. Different to patterns using PATO:0002471 'increased velocity', which inheres in a physical object (continuant), rather than a process (occurrent).*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedRateOfContinuousBiologicalProcess.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedRateOfContinuousBiologicalProcess.yaml) |
+| Name | abnormallyIncreasedRateOfContinuousBiologicalProcess |
+| Classes | PATO:0055005, PATO:0000460, GO:0008150,  |
+| Variables | biological_process (GO:0008150),  |
+| Contributors | [0000-0002-1373-1705](https://orcid.org/0000-0002-1373-1705), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140),  |
+| Examples | [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyIncreasedRateOfContinuousBiologicalProcess.tsv) |
+
 ### Abnormally increased rate of molecular function
 *Increased functionality of a molecular process, like 'growth hormone secretion' or 'ketone body biosynthetic process'. For example: HP_0000845 'Growth hormone excess' and HP_0001946 Ketosis.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedRateOfMolecularFunction.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedRateOfMolecularFunction.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedRateOfMolecularFunction.yaml) |
 | Name | abnormallyIncreasedRateOfMolecularFunction |
 | Classes | PATO:0000912, PATO:0000460, GO:0003674,  |
 | Variables | molecular function (GO:0003674),  |
@@ -2132,9 +2288,9 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedResistanceOfWholeOrganismToChemicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedResistanceOfWholeOrganismToChemicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedResistanceOfWholeOrganismToChemicalEntity.yaml) |
 | Name | abnormallyIncreasedResistanceOfWholeOrganismToChemicalEntity.yaml |
-| Classes | PATO:0001650, PATO:0000460, CARO:0010004, CHEBI:24431,  |
+| Classes | PATO:0001650, PATO:0000460, UBERON:0000468, CHEBI:24431,  |
 | Variables | chemical entity (CHEBI:24431),  |
 | Contributors | [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0001-7487-610X](https://orcid.org/0000-0001-7487-610X),  |
 | Examples | [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyIncreasedResistanceOfWholeOrganismToChemicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyIncreasedResistanceOfWholeOrganismToChemicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormallyIncreasedResistanceOfWholeOrganismToChemicalEntity.tsv) |
@@ -2144,9 +2300,9 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedResistanceOfWholeOrganismToEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedResistanceOfWholeOrganismToEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedResistanceOfWholeOrganismToEntity.yaml) |
 | Name | abnormallyIncreasedResistanceOfWholeOrganismToEntity.yaml |
-| Classes | PATO:0001650, PATO:0000460, CARO:0010004, BFO:0000001,  |
+| Classes | PATO:0001650, PATO:0000460, UBERON:0000468, BFO:0000001,  |
 | Variables | entity (BFO:0000001),  |
 | Contributors | [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267),  |
 | Examples | [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyIncreasedResistanceOfWholeOrganismToEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyIncreasedResistanceOfWholeOrganismToEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormallyIncreasedResistanceOfWholeOrganismToEntity.tsv) |
@@ -2156,19 +2312,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedSizeOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedSizeOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedSizeOfAnatomicalEntity.yaml) |
 | Name | abnormallyIncreasedSizeOfAnatomicalEntity |
 | Classes | PATO:0000586, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0002-9611-1279](https://orcid.org/0000-0002-9611-1279), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0003-4148-4606](https://orcid.org/0000-0003-4148-4606), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyIncreasedSizeOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyIncreasedSizeOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyIncreasedSizeOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyIncreasedSizeOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyIncreasedSizeOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyIncreasedSizeOfAnatomicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyIncreasedSizeOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyIncreasedSizeOfAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyIncreasedSizeOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyIncreasedSizeOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyIncreasedSizeOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyIncreasedSizeOfAnatomicalEntity.tsv) [ddpheno](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/ddpheno/abnormallyIncreasedSizeOfAnatomicalEntity.tsv) [phipo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/phipo/abnormallyIncreasedSizeOfAnatomicalEntity.tsv) |
 
 ### Abnormally increased size of anatomical entity in location
 *A enlarged entity, like an abnormally large anatomical structure in a location, such as an enlarged glomerulus in the kidney.'*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedSizeOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedSizeOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedSizeOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyIncreasedSizeOfAnatomicalEntityInLocation |
 | Classes | PATO:0000586, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -2180,7 +2336,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedSizeOfCellularComponent.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedSizeOfCellularComponent.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedSizeOfCellularComponent.yaml) |
 | Name | abnormallyIncreasedSizeOfCellularComponent |
 | Classes | PATO:0000586, PATO:0000460, GO:0005575,  |
 | Variables | cellular component (GO:0005575),  |
@@ -2192,7 +2348,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedSpeedOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedSpeedOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedSpeedOfAnatomicalEntity.yaml) |
 | Name | abnormallyIncreasedSpeedOfAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000303,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2204,7 +2360,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedStabilityOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedStabilityOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedStabilityOfAnatomicalEntity.yaml) |
 | Name | abnormallyIncreasedStabilityOfAnatomicalEntity |
 | Classes | PATO:0015027, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2216,7 +2372,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedThicknessOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedThicknessOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedThicknessOfAnatomicalEntity.yaml) |
 | Name | abnormallyIncreasedThicknessOfAnatomicalEntity |
 | Classes | PATO:0000591, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2228,7 +2384,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedThicknessOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedThicknessOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedThicknessOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyIncreasedThicknessOfAnatomicalEntityInLocation |
 | Classes | PATO:0000591, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -2240,7 +2396,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedVolumeOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedVolumeOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedVolumeOfAnatomicalEntity.yaml) |
 | Name | abnormallyIncreasedVolumeOfAnatomicalEntity |
 | Classes | PATO:0000595, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
@@ -2252,19 +2408,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedWeightOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedWeightOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedWeightOfAnatomicalEntity.yaml) |
 | Name | abnormallyIncreasedWeightOfAnatomicalEntity |
 | Classes | PATO:0001563, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0002-9611-1279](https://orcid.org/0000-0002-9611-1279),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyIncreasedWeightOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyIncreasedWeightOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyIncreasedWeightOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyIncreasedWeightOfAnatomicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyIncreasedWeightOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyIncreasedWeightOfAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyIncreasedWeightOfAnatomicalEntity.tsv) [dpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/dpo/abnormallyIncreasedWeightOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyIncreasedWeightOfAnatomicalEntity.tsv) |
 
 ### Abnormally increased width of anatomical entity
 *Increased width of an antomical entity. i.e., wider tail.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedWidthOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedWidthOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedWidthOfAnatomicalEntity.yaml) |
 | Name | abnormallyIncreasedWidthOfAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000600,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2276,7 +2432,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedWidthOfAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIncreasedWidthOfAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyIncreasedWidthOfAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyIncreasedWidthOfAnatomicalEntityInLocation |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000600, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -2288,19 +2444,31 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyInvertedAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyInvertedAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyInvertedAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyInvertedAnatomicalEntityInLocation |
 | Classes | PATO:0000625, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0002-9611-1279](https://orcid.org/0000-0002-9611-1279),  |
-| Examples | [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyInvertedAnatomicalEntityInLocation.tsv) |
+| Examples | [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyInvertedAnatomicalEntityInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyInvertedAnatomicalEntityInLocation.tsv) |
+
+### Abnormally opaque anatomical entity
+*Use this phenotype pattern in case of reduced clarity of an anatomical entity, for example, when it is cloudy or shows decreased transparency.*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyOpaqueAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyOpaqueAnatomicalEntity.yaml) |
+| Name | abnormallyOpaqueAnatomicalEntity |
+| Classes | PATO:0000963, PATO:0000460, UBERON:0001062,  |
+| Variables | anatomical_entity (UBERON:0001062),  |
+| Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723),  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyOpaqueAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyOpaqueAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyOpaqueAnatomicalEntity.tsv) |
 
 ### Abnormally open anatomical entity
 *Example: abnormal open anterior neural tube*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyOpenAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyOpenAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyOpenAnatomicalEntity.yaml) |
 | Name | abnormallyOpenAnatomicalEntity |
 | Classes | PATO:0000610, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2312,19 +2480,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyPatchyPigmentationOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyPatchyPigmentationOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyPatchyPigmentationOfAnatomicalEntity.yaml) |
 | Name | abnormallyPatchyPigmentationOfAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0065002,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267),  |
-| Examples |  |
+| Examples | [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyPatchyPigmentationOfAnatomicalEntity.tsv) |
 
 ### Abnormally premature biological process
 *A biological process which starts earlier than the natural start time or the reference process.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyPrematureBiologicalProcess.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyPrematureBiologicalProcess.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyPrematureBiologicalProcess.yaml) |
 | Name | abnormallyPrematureBiologicalProcess |
 | Classes | PATO:0000694, PATO:0000460, GO:0008150,  |
 | Variables | biological process (GO:0008150),  |
@@ -2336,7 +2504,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyPrematureBiologicalProcessInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyPrematureBiologicalProcessInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyPrematureBiologicalProcessInLocation.yaml) |
 | Name | abnormallyPrematureBiologicalProcessInLocation |
 | Classes | PATO:0000694, PATO:0000460, GO:0008150, BFO:0000004,  |
 | Variables | biological process (GO:0008150), independent continuant (BFO:0000004),  |
@@ -2348,7 +2516,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyProminentAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyProminentAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyProminentAnatomicalEntity.yaml) |
 | Name | abnormallyProminentAnatomicalEntity |
 | Classes | PATO:0001482, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2360,19 +2528,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyProtrudingAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyProtrudingAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyProtrudingAnatomicalEntity.yaml) |
 | Name | abnormallyProtrudingAnatomicalEntity |
 | Classes | PATO:0001598, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723),  |
-| Examples |  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyProtrudingAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyProtrudingAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/abnormallyProtrudingAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyProtrudingAnatomicalEntity.tsv) |
 
 ### Abnormally protruding anatomical entity in location
 **
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyProtrudingAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyProtrudingAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyProtrudingAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyProtrudingAnatomicalEntityInLocation |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0001646, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -2384,7 +2552,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyPunctateAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyPunctateAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyPunctateAnatomicalEntity.yaml) |
 | Name | abnormallyPunctateAnatomicalEntity |
 | Classes | PATO:0001512, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
@@ -2396,31 +2564,31 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyPunctateAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyPunctateAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyPunctateAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyPunctateAnatomicalEntityInLocation |
 | Classes | PATO:0001512, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical_entity (UBERON:0001062), independent_continuant (BFO:0000004),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0002-7073-9172](https://orcid.org/0000-0002-7073-9172), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723),  |
-| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyPunctateAnatomicalEntityInLocation.tsv) |
+| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyPunctateAnatomicalEntityInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyPunctateAnatomicalEntityInLocation.tsv) |
 
 ### Abnormally rotated anatomical entity
 *An anatomical entity that is abnormally rotated or malrotated, such as HP_0004785 'Malrotation of colon'.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyRotatedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyRotatedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallyRotatedAnatomicalEntity.yaml) |
 | Name | abnormallyRotatedAnatomicalEntity |
 | Classes | PATO:0001599, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyRotatedAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyRotatedAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyRotatedAnatomicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/abnormallyRotatedAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/abnormallyRotatedAnatomicalEntity.tsv) [wbphenotype](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/wbphenotype/abnormallyRotatedAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/abnormallyRotatedAnatomicalEntity.tsv) |
 
 ### Abnormally segmented anatomical entity in location
 *Anatomical entity that is abnormally segmented in a particular location, e.g. abnormally segmented bone in a limb.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallySegmentedAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallySegmentedAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abnormallySegmentedAnatomicalEntityInLocation.yaml) |
 | Name | abnormallySegmentedAnatomicalEntityInLocation |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0002312, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -2432,7 +2600,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abscessInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abscessInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/abscessInLocation.yaml) |
 | Name | abscessInLocation |
 | Classes | PATO:0000470, PATO:0000460, UBERON:0001062, MPATH:608,  |
 | Variables | anatomical entity (UBERON:0001062), abscess (MPATH:608),  |
@@ -2444,7 +2612,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/aplasticAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/aplasticAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/aplasticAnatomicalEntity.yaml) |
 | Name | aplasticAnatomicalEntity |
 | Classes | PATO:0001483, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2456,7 +2624,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/aplasticHypoplasticAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/aplasticHypoplasticAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/aplasticHypoplasticAnatomicalEntity.yaml) |
 | Name | aplasticHypoplasticAnatomicalEntity |
 | Classes | PATO:0002290, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2468,7 +2636,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/atreticAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/atreticAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/atreticAnatomicalEntity.yaml) |
 | Name | atreticAnatomicalEntity |
 | Classes | PATO:0001819, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2480,7 +2648,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/atrophiedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/atrophiedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/atrophiedAnatomicalEntity.yaml) |
 | Name | atrophiedAnatomicalEntity |
 | Classes | PATO:0001623, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2492,7 +2660,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns/bifurcatedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns/bifurcatedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/bifurcatedAnatomicalEntity.yaml) |
 | Name | bifurcatedAnatomicalEntity |
 | Classes | PATO:0001784, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2504,7 +2672,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns/bifurcatedAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns/bifurcatedAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/bifurcatedAnatomicalEntityInLocation.yaml) |
 | Name | bifurcatedAnatomicalEntityInLocation |
 | Classes | PATO:0001784, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -2516,7 +2684,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/blisteredAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/blisteredAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/blisteredAnatomicalEntity.yaml) |
 | Name | blisteredAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0001928,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2528,7 +2696,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/blisteredAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/blisteredAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/blisteredAnatomicalEntityInLocation.yaml) |
 | Name | blisteredAnatomicalEntityInLocation |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0001928, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -2540,7 +2708,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/brokenAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/brokenAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/brokenAnatomicalEntity.yaml) |
 | Name | brokenAnatomicalEntity |
 | Classes | PATO:0001444, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2552,7 +2720,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/calcifiedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/calcifiedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/calcifiedAnatomicalEntity.yaml) |
 | Name | calcifiedAnatomicalEntity |
 | Classes | PATO:0001447, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2564,43 +2732,43 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/collapsedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/collapsedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/collapsedAnatomicalEntity.yaml) |
 | Name | collapsedAnatomicalEntity |
 | Classes | PATO:0001478, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723),  |
-| Examples |  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/collapsedAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/collapsedAnatomicalEntity.tsv) |
 
 ### Cyst in location
 *The presence of a cyst in an anatomical entity. For example, HP_0010604 'Cyst of the eyelid'.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/cystInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/cystInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/cystInLocation.yaml) |
 | Name | cystInLocation |
 | Classes | PATO:0001673, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
-| Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267),  |
-| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/cystInLocation.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/cystInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/cystInLocation.tsv) |
+| Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267), [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723), [0000-0002-4142-7153](https://orcid.org/0000-0002-4142-7153), [0000-0001-7941-2961](https://orcid.org/0000-0001-7941-2961), [0000-0002-0736-9199](https://orcid.org/0000-0002-0736-9199),  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/cystInLocation.tsv) |
 
 ### Damaged anatomical entity in location
 *A damaged or injured anatomical entity in a location, such as HP_0003390 'Sensory axonal neuropathy'. The damage or injury may lead to loss of functionality or cell death.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/damagedAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/damagedAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/damagedAnatomicalEntityInLocation.yaml) |
 | Name | damagedAnatomicalEntityInLocation |
 | Classes | PATO:0001167, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267),  |
-| Examples | [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/damagedAnatomicalEntityInLocation.tsv) |
+| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/damagedAnatomicalEntityInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/damagedAnatomicalEntityInLocation.tsv) |
 
 ### Decreased proportion of cell type in location
 *An decreased proportion of a cell, in a location, like the blood. For example: HP_0032183 Decreased proportion of memory T cells.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/decreasedProportionOfCellTypeInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/decreasedProportionOfCellTypeInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/decreasedProportionOfCellTypeInLocation.yaml) |
 | Name | decreasedProportionOfCellTypeInLocation |
 | Classes | PATO:0040042, PATO:0000460, CL:0000000, BFO:0000004,  |
 | Variables | cell (CL:0000000), independent continuant (BFO:0000004),  |
@@ -2612,55 +2780,67 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/decreasedProportionOfCellTypeTowardsCellTypeInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/decreasedProportionOfCellTypeTowardsCellTypeInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/decreasedProportionOfCellTypeTowardsCellTypeInLocation.yaml) |
 | Name | decreasedProportionOfCellTypeTowardsCellTypeInLocation |
 | Classes | PATO:0040042, PATO:0000460, CL:0000000, BFO:0000004,  |
 | Variables | cell (CL:0000000), cell (CL:0000000), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
 | Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/decreasedProportionOfCellTypeTowardsCellTypeInLocation.tsv) |
 
+### Delaminated anatomical entity
+*Use this pattern where sheets that constitute or are part of an anatomical entity show separation into constituent layers.*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/delaminatedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/delaminatedAnatomicalEntity.yaml) |
+| Name | delaminatedAnatomicalEntity |
+| Classes | PATO:0001514, PATO:0000460, UBERON:0001062,  |
+| Variables | anatomical_entity (UBERON:0001062),  |
+| Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723),  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/delaminatedAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/delaminatedAnatomicalEntity.tsv) |
+
 ### Deviation towards lateral side of anatomical entity
 *Use this pattern for phenotypes involving changed direction of position towards the side of an anatomical entity that is abnormal in space or time (e.g. permanent).*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/deviationTowardsLateralSideOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/deviationTowardsLateralSideOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/deviationTowardsLateralSideOfAnatomicalEntity.yaml) |
 | Name | deviationTowardsLateralSideOfAnatomicalEntity |
 | Classes | PATO:0002176, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723),  |
-| Examples |  |
+| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/deviationTowardsLateralSideOfAnatomicalEntity.tsv) |
 
 ### Deviation towards the medial side of anatomical entity
 *Use this pattern for phenotypes involving angulation, directional change or bending towards the middle of an anatomical entity that is abnormal in space or time (e.g. permanent).*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/deviationTowardsTheMedialSideOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/deviationTowardsTheMedialSideOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/deviationTowardsTheMedialSideOfAnatomicalEntity.yaml) |
 | Name | deviationTowardsTheMedialSideOfAnatomicalEntity |
 | Classes | PATO:0002177, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880),  |
-| Examples |  |
+| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/deviationTowardsTheMedialSideOfAnatomicalEntity.tsv) |
 
 ### Dislocated anatomical entity
 *Use this phenotype pattern when an anatomical entity developed in its normal location, but later it is found outside of that original place or position. Consider the alternative 'mislocalised PATO:0000628' positional quality pattern when the anatomical entity is found outside of its usual or proper place, because it developed in the wrong (ectopic) location.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/dislocatedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/dislocatedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/dislocatedAnatomicalEntity.yaml) |
 | Name | dislocatedAnatomicalEntity |
 | Classes | PATO:0001852, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0002-7073-9172](https://orcid.org/0000-0002-7073-9172), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723),  |
-| Examples |  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/dislocatedAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/dislocatedAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/dislocatedAnatomicalEntity.tsv) |
 
 ### Disorganized anatomical entity
 *Use this pattern when an anatomical entity is structurally disorganized, e.g. in case of a disorganized corneal epithelium. Do not use this pattern for fragmented or otherwise broken anatomical entities, even though you might argue that in some sense there is disorganisation in those cases as well. However, those cases belong to different phenotype patterns that are covered by structural phenotype terms in PATO that are different from the 'disorganized' quality.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/disorganizedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/disorganizedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/disorganizedAnatomicalEntity.yaml) |
 | Name | disorganizedAnatomicalEntity |
 | Classes | PATO:0000937, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
@@ -2672,7 +2852,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/dysplasticAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/dysplasticAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/dysplasticAnatomicalEntity.yaml) |
 | Name | dysplasticAnatomicalEntity |
 | Classes | PATO:0000640, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2684,7 +2864,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/edematousAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/edematousAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/edematousAnatomicalEntity.yaml) |
 | Name | edematousAnatomicalEntity |
 | Classes | PATO:0001450, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
@@ -2696,43 +2876,43 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/exsertedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/exsertedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/exsertedAnatomicalEntity.yaml) |
 | Name | exsertedAnatomicalEntity |
 | Classes | PATO:0000623, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723),  |
-| Examples |  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/exsertedAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/exsertedAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/exsertedAnatomicalEntity.tsv) |
 
 ### Fibrotic anatomical entity
 *The presence of excessive fibrous connective tissue in an anatomical entity, e.g. Endocardial fibrosis (HP_0006685), Pulmonary fibrosis (HP_0002206).*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/fibroticAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/fibroticAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/fibroticAnatomicalEntity.yaml) |
 | Name | fibroticAnatomicalEntity |
 | Classes | PATO:0040019, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267),  |
-| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/fibroticAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/fibroticAnatomicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/fibroticAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/fibroticAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/fibroticAnatomicalEntity.tsv) |
 
 ### Folded anatomical entity
 *Use this phenotype pattern when an anatomical entity has morphological abnormalities involving folding all or any part of it over another connected part. Consider the related 'PATO:0001810 wrinkled' anatomical entity pattern where the abnormal anatomical entity is marked by one or more creases in a normally smooth surface.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/foldedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/foldedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/foldedAnatomicalEntity.yaml) |
 | Name | foldedAnatomicalEntity |
 | Classes | PATO:0001910, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723),  |
-| Examples |  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/foldedAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/foldedAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/foldedAnatomicalEntity.tsv) |
 
 ### Fractured anatomical entity
 *An abnormal fracture in an anatomical entity. A normal fracture is when you fall off your bike and break your arm. A pathological or abnormal fracture means that for instance you have cancer and a metastasis has weakened a bone that then fractures without an adequate trauma.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/fracturedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/fracturedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/fracturedAnatomicalEntity.yaml) |
 | Name | fracturedAnatomicalEntity |
 | Classes | PATO:0040034, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2744,19 +2924,43 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/fracturedAnatomicalEntityByFractureType.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/fracturedAnatomicalEntityByFractureType.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/fracturedAnatomicalEntityByFractureType.yaml) |
 | Name | fracturedAnatomicalEntityByFractureType |
 | Classes | PATO:0040034, PATO:0000460, UBERON:0001062,  |
 | Variables | fractured (PATO:0040034), anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432),  |
 | Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/fracturedAnatomicalEntityByFractureType.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/fracturedAnatomicalEntityByFractureType.tsv) |
 
+### Has part characteristic of anatomical entity
+*Partial phenotype pattern documenting the subClassOf axiom used to link an existing phenotype term to an anatomical entity when the term has no full EQ definition, for example to enrich the anatomy links of MP terms. This pattern is not meant for creating new terms, so it has no name, definition or synonym templates.*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/hasPartCharacteristicOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/hasPartCharacteristicOfAnatomicalEntity.yaml) |
+| Name | hasPartCharacteristicOfAnatomicalEntity |
+| Classes | UBERON:0001062,  |
+| Variables | anatomical_entity (UBERON:0001062),  |
+| Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723),  |
+| Examples |  |
+
+### Herniated anatomical entity
+*Use this phenotype pattern when an anatomical entity pushes through a layer which surrounds or encloses it.*
+
+| Attribute | Info |
+|----------|----------|
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/herniatedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/herniatedAnatomicalEntity.yaml) |
+| Name | herniatedAnatomicalEntity |
+| Classes | PATO:0000643, PATO:0000460, UBERON:0001062,  |
+| Variables | anatomical_entity (UBERON:0001062),  |
+| Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-1373-1705](https://orcid.org/0000-0002-1373-1705),  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/herniatedAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/herniatedAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/herniatedAnatomicalEntity.tsv) |
+
 ### Hyperplastic anatomical entity
 *Hyperplastic anatomical entity, for example, thyroid gland hyperplasia, characterised by an increase in cell number.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/hyperplasticAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/hyperplasticAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/hyperplasticAnatomicalEntity.yaml) |
 | Name | hyperplasticAnatomicalEntity.yaml |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000644,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
@@ -2768,7 +2972,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/hypertrophicAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/hypertrophicAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/hypertrophicAnatomicalEntity.yaml) |
 | Name | hypertrophicAnatomicalEntity |
 | Classes | PATO:0000584, PATO:0000460, UBERON:0010000,  |
 | Variables | multicellular_anatomical_structure (UBERON:0010000),  |
@@ -2780,7 +2984,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/hypoplasticAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/hypoplasticAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/hypoplasticAnatomicalEntity.yaml) |
 | Name | hypoplasticAnatomicalEntity |
 | Classes | PATO:0000645, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2792,7 +2996,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/hypoplasticAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/hypoplasticAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/hypoplasticAnatomicalEntityInLocation.yaml) |
 | Name | hypoplasticAnatomicalEntityInLocation |
 | Classes | PATO:0000645, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -2804,7 +3008,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/increasedProportionOfCellTypeInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/increasedProportionOfCellTypeInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/increasedProportionOfCellTypeInLocation.yaml) |
 | Name | increasedProportionOfCellTypeInLocation |
 | Classes | PATO:0040043, PATO:0000460, CL:0000000, BFO:0000004,  |
 | Variables | cell (CL:0000000), independent continuant (BFO:0000004),  |
@@ -2816,7 +3020,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/increasedProportionOfCellTypeTowardsCellTypeInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/increasedProportionOfCellTypeTowardsCellTypeInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/increasedProportionOfCellTypeTowardsCellTypeInLocation.yaml) |
 | Name | increasedProportionOfCellTypeTowardsCellTypeInLocation |
 | Classes | PATO:0040043, PATO:0000460, CL:0000000, BFO:0000004,  |
 | Variables | cell (CL:0000000), cell (CL:0000000), independent continuant (BFO:0000004),  |
@@ -2828,7 +3032,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/irregularMassDensityOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/irregularMassDensityOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/irregularMassDensityOfAnatomicalEntity.yaml) |
 | Name | irregularMassDensityOfAnatomicalEntity |
 | Classes | PATO:0002141, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
@@ -2840,7 +3044,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/ivoryAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/ivoryAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/ivoryAnatomicalEntity.yaml) |
 | Name | ivoryAnatomicalEntity |
 | Classes | PATO:0002149, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
@@ -2852,7 +3056,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIvoryAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/abnormallyIvoryAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/ivoryAnatomicalEntityInLocation.yaml) |
 | Name | abnormallyIvoryAnatomicalEntityInLocation |
 | Classes | PATO:0002149, PATO:0000460, UBERON:0001062, BFO:0000004,  |
 | Variables | anatomical_entity (UBERON:0001062), independent_continuant (BFO:0000004),  |
@@ -2864,7 +3068,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/lesionedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/lesionedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/lesionedAnatomicalEntity.yaml) |
 | Name | lesionedAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0040025,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2876,19 +3080,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/lysedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/lysedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/lysedAnatomicalEntity.yaml) |
 | Name | lysedAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0065001,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0002-3528-5267](https://orcid.org/0000-0002-3528-5267),  |
-| Examples |  |
+| Examples | [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/lysedAnatomicalEntity.tsv) |
 
 ### Malformed anatomical entity
 *Congenital malformation of an anatomical entity, such as HP_0007993 'Malformed lacrimal duct'.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/malformedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/malformedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/malformedAnatomicalEntity.yaml) |
 | Name | malformedAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000646,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2900,7 +3104,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/malformedAnatomicalEntityByType.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/malformedAnatomicalEntityByType.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/malformedAnatomicalEntityByType.yaml) |
 | Name | malformedAnatomicalEntityByType |
 | Classes | PATO:0000646, PATO:0000460, UBERON:0001062,  |
 | Variables | malformed (PATO:0000646), anatomical entity (UBERON:0001062),  |
@@ -2912,7 +3116,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/malformedAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/malformedAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/malformedAnatomicalEntityInLocation.yaml) |
 | Name | malformedAnatomicalEntityInLocation |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000646, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
@@ -2924,7 +3128,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/metaplasticAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/metaplasticAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/metaplasticAnatomicalEntity.yaml) |
 | Name | metaplasticAnatomicalEntity |
 | Classes | PATO:0002101, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2936,7 +3140,7 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/mislocalisedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/mislocalisedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/mislocalisedAnatomicalEntity.yaml) |
 | Name | mislocalisedAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000628,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2948,31 +3152,31 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/mislocalisedAnatomicalEntityInLocation.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/mislocalisedAnatomicalEntityInLocation.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/mislocalisedAnatomicalEntityInLocation.yaml) |
 | Name | mislocalisedAnatomicalEntityInLocation |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000628, BFO:0000004,  |
 | Variables | anatomical entity (UBERON:0001062), independent continuant (BFO:0000004),  |
 | Contributors | [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0001-5208-3432](https://orcid.org/0000-0001-5208-3432), [0000-0001-9076-6015](https://orcid.org/0000-0001-9076-6015), [0000-0003-1074-8103](https://orcid.org/0000-0003-1074-8103),  |
-| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/mislocalisedAnatomicalEntityInLocation.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/mislocalisedAnatomicalEntityInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/mislocalisedAnatomicalEntityInLocation.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/mislocalisedAnatomicalEntityInLocation.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/mislocalisedAnatomicalEntityInLocation.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/mislocalisedAnatomicalEntityInLocation.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/mislocalisedAnatomicalEntityInLocation.tsv) |
 
 ### Necrotic anatomical entity
 *The presence of unprogrammed cell death in an anatomical entity.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/necroticAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/necroticAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/necroticAnatomicalEntity.yaml) |
 | Name | necroticAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000647,  |
 | Variables | anatomical entity (UBERON:0001062),  |
 | Contributors | [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0002-9611-1279](https://orcid.org/0000-0002-9611-1279),  |
-| Examples | [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/necroticAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/necroticAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/necroticAnatomicalEntity.tsv) |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/necroticAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/necroticAnatomicalEntity.tsv) [xpo](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/xpo/necroticAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/necroticAnatomicalEntity.tsv) |
 
 ### Neoplastic anatomical entity
 *The presence of abnormally proliferating masses of cells in an anatomical entity.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/neoplasticAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/neoplasticAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/neoplasticAnatomicalEntity.yaml) |
 | Name | neoplasticAnatomicalEntity |
 | Classes | PATO:0002011, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -2984,31 +3188,31 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/non-functionalAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/non-functionalAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/non-functionalAnatomicalEntity.yaml) |
 | Name | non-functionalAnatomicalEntity |
 | Classes | PATO:0001511, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723),  |
-| Examples |  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/non-functionalAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/non-functionalAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/non-functionalAnatomicalEntity.tsv) |
 
 ### Obstructed anatomical entity
 *Use this phenotype pattern when an anatomical space of an anatomical entity is blocked or filled with filled with one or more obstacles. Typically, this results in some impediment, blockage, or reversal of the normal flow of the contents of the entity or space. The use of an anatomical space class would be preferred to material anatomical entities for this phenotype pattern, but the logical pattern definition is kept permissive for now.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/obstructedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/obstructedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/obstructedAnatomicalEntity.yaml) |
 | Name | obstructedAnatomicalEntity |
 | Classes | PATO:0000648, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779), [0000-0002-7073-9172](https://orcid.org/0000-0002-7073-9172), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723),  |
-| Examples |  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/obstructedAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/obstructedAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/obstructedAnatomicalEntity.tsv) |
 
 ### Paralysed anatomical entity
 *The complete loss of the ability to move a body part, e.g. a paralysed tail.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/paralysedAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/paralysedAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/paralysedAnatomicalEntity.yaml) |
 | Name | paralysedAnatomicalEntity |
 | Classes | PATO:0000460, UBERON:0001062, PATO:0000763,  |
 | Variables | anatomical entity (UBERON:0001062),  |
@@ -3020,19 +3224,19 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/perforateAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/perforateAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/perforateAnatomicalEntity.yaml) |
 | Name | perforateAnatomicalEntity |
 | Classes | PATO:0002112, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779),  |
-| Examples |  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/perforateAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/perforateAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/perforateAnatomicalEntity.tsv) |
 
 ### Premature closure of anatomical entity
 *Use this phenotype pattern in cases of premature closure of anatomical entity, e.g. premature cranial suture closure. Please, note that there may be more specific patterns for cranial suture closure phenotypes if a suitable GO biological process term becomes available.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/prematureClosureOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/prematureClosureOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/prematureClosureOfAnatomicalEntity.yaml) |
 | Name | prematureClosureOfAnatomicalEntity |
 | Classes | PATO:0002166, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
@@ -3044,22 +3248,22 @@ This is a listing of all the patterns hosted as part of this directory
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/spatialDeviationOfAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/spatialDeviationOfAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/spatialDeviationOfAnatomicalEntity.yaml) |
 | Name | spatialDeviationOfAnatomicalEntity |
 | Classes | PATO:0002175, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723),  |
-| Examples |  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/spatialDeviationOfAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/spatialDeviationOfAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/spatialDeviationOfAnatomicalEntity.tsv) |
 
 ### Wrinkled anatomical entity
 *Use this phenotype pattern when anatomical entity is marked by one or more creases in a normally smooth surface. Consider the 'foldedAnatomicalEntity.yaml' phenotype pattern when the anatomical when an anatomical entity has morphological abnormalities involving folding all or any part of it over another connected part.*
 
 | Attribute | Info |
 |----------|----------|
-| IRI | http://purl.obolibrary.org/obo/upheno/patterns-dev/wrinkledAnatomicalEntity.yaml |
+| IRI | [http://purl.obolibrary.org/obo/upheno/patterns-dev/wrinkledAnatomicalEntity.yaml](https://github.com/obophenotype/upheno/blob/master/src/patterns/dosdp-dev/wrinkledAnatomicalEntity.yaml) |
 | Name | wrinkledAnatomicalEntity |
 | Classes | PATO:0001810, PATO:0000460, UBERON:0001062,  |
 | Variables | anatomical_entity (UBERON:0001062),  |
 | Contributors | [0000-0001-8314-2140](https://orcid.org/0000-0001-8314-2140), [0000-0003-4606-0597](https://orcid.org/0000-0003-4606-0597), [0000-0002-9900-7880](https://orcid.org/0000-0002-9900-7880), [0000-0002-6490-7723](https://orcid.org/0000-0002-6490-7723), [0000-0002-7356-1779](https://orcid.org/0000-0002-7356-1779),  |
-| Examples |  |
+| Examples | [mp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/mp/wrinkledAnatomicalEntity.tsv) [hp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/hp/wrinkledAnatomicalEntity.tsv) [zp](https://github.com/obophenotype/upheno/blob/master/src/curation/pattern-matches/zp/wrinkledAnatomicalEntity.tsv) |
 
