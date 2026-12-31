@@ -34,7 +34,8 @@ $(TMPDIR)/upheno-species-lexical-oak.sssom.tsv: upheno.db
 
 # Currently only the oak lexical match is used for the upheno-lexical.sssom.tsv
 # Should this be a merge of the upheno-species-independent.sssom.tsv and oak lexical match?
-$(MAPPINGDIR)/upheno-lexical.sssom.tsv: $(TMPDIR)/upheno-species-lexical-oak.sssom.tsv
+# sssom filter needs pansql, which the ODK image does not install (config/python-packages.txt).
+$(MAPPINGDIR)/upheno-lexical.sssom.tsv: $(TMPDIR)/upheno-species-lexical-oak.sssom.tsv | install_python_dependencies
 	sssom filter $< -o $@ --predicate_id skos:exactMatch
 
 $(TMPDIR)/upheno-mapping-logical.csv: upheno.owl
@@ -101,26 +102,20 @@ EXTERNAL_CURATED_MAPPINGS = $(MAPPINGDIR)/mp-hp-mgi-all.sssom.tsv
 EXTERNAL_LEXICAL_MAPPINGS = $(MAPPINGDIR)/mp-hp-mgi-lex.sssom.tsv
 EXTERNAL_MAPPINGS = $(EXTERNAL_CURATED_MAPPINGS) $(EXTERNAL_LEXICAL_MAPPINGS)
 
-MGI_MAPPINGS_URL = https://raw.githubusercontent.com/mapping-commons/mh_mapping_initiative/master/mappings
-
-# Every target reads the committed copies; only `make refresh_mgi_mappings` downloads them again
-# (MIR=true alone does not, as ODK's mirror rule has no prerequisites).
+# Every target reads the committed copies; only `make refresh_mgi_mappings` downloads them again.
+# ODK downloads mirrored sets into $(TMPDIR)/download-sssom-<id>.sssom.tsv and copies that over the
+# committed file if it exists, and with MIR=true its phony download-sssom-<id> runs on every build
+# that needs the file. Unless MGI_REFRESH=true, those download targets only remove the temporary
+# file, so ODK's copy step keeps the committed one.
 .PHONY: refresh_mgi_mappings
 refresh_mgi_mappings:
 	$(MAKE) MIR=true MGI_REFRESH=true $(EXTERNAL_MAPPINGS)
 
-ifeq ($(MGI_REFRESH),true)
-$(EXTERNAL_MAPPINGS): .FORCE
-endif
-
-# Replace ODK's mirror recipes, which wget straight onto the tracked file (a failed download
-# leaves it empty). URLs as in mirror_from in upheno-odk.yaml.
 ifeq ($(MIR),true)
-$(MAPPINGDIR)/mp-hp-mgi-all.sssom.tsv:
-	wget -nv $(MGI_MAPPINGS_URL)/mp_hp_mgi_all.sssom.tsv -O $@.tmp && mv $@.tmp $@
-
-$(MAPPINGDIR)/mp-hp-mgi-lex.sssom.tsv:
-	wget -nv $(MGI_MAPPINGS_URL)/mp_hp_mgi_lex.tsv -O $@.tmp && mv $@.tmp $@
+ifneq ($(MGI_REFRESH),true)
+download-sssom-mp-hp-mgi-all download-sssom-mp-hp-mgi-lex: | $(TMPDIR)
+	rm -f $(TMPDIR)/$@.sssom.tsv
+endif
 endif
 
 # sssom-cli would rewrite the mirrored files (column order, header, sort), so normalize_mappings
@@ -128,6 +123,12 @@ endif
 MIRRORED_MAPPINGS = mp-hp-mgi-all mp-hp-mgi-lex
 normalize_mappings:
 	$(MAKE_FAST) $(foreach n,$(filter-out $(MIRRORED_MAPPINGS),$(MAPPINGS)),normalize-sssom-$(n))
+
+# The manual set is a header-less pipeline input: upheno_build.py rewrites it with pandas, and the
+# pipeline reads it with config/upheno-species-independent.sssom.yml as its metadata. Validate it
+# the same way.
+validate-sssom-upheno-species-independent-manual:
+	sssom-cli --no-stdout $(MAPPINGDIR)/upheno-species-independent-manual.sssom.tsv:config/upheno-species-independent.sssom.yml
 
 $(REPORTDIR)/%_phenotype_data.csv: $(MIRRORDIR)/%.owl $(SPARQLDIR)/%_phenotypes.sparql
 	$(ROBOT) query -f csv -i $< --query $(SPARQLDIR)/$*_phenotypes.sparql $@
@@ -426,10 +427,15 @@ $(COMPONENTSDIR)/upheno-bridge.owl: $(COMPONENTSDIR)/upheno-mappings.owl $(MAPPI
 ###### Import preparation ##########
 ####################################
 
-# go has to be relaxed before it can be merged
-mirror-go: | $(TMPDIR)
-	curl -L $(OBOBASE)/go/go-base.owl --create-dirs -o $(TMPDIR)/go-download.owl --retry 4 --max-time 400 && \
-	$(ROBOT) relax -i $(TMPDIR)/go-download.owl convert -o $(TMPDIR)/$@.owl
+# go has to be relaxed before it can be merged. Overrides the ODK rule, which only converts;
+# the download itself is still ODK's download-mirror-go, which only exists with MIR=true.
+ifeq ($(MIR),true)
+$(MIRRORDIR)/go.owl: download-mirror-go
+	@if [ -f $(TMPDIR)/download-mirror-go.owl ]; then \
+	        $(ROBOT) relax --input $(TMPDIR)/download-mirror-go.owl \
+	                 convert --format ofn --output $@ ; \
+	fi
+endif
 
 
 $(IMPORTDIR)/all_phenotype_terms.txt: mirror/merged.owl
@@ -564,7 +570,7 @@ prepare_release_fast:
 
 # CI downloads the merged import from the latest release instead of rebuilding it
 # (see .github/workflows/qc.yml), so every release has to ship it.
-RELEASE_ASSETS_AFTER_RELEASE += $(IMPORTDIR)/merged_import.owl.gz
+RELEASED_ASSETS += $(IMPORTDIR)/merged_import.owl.gz
 
 $(IMPORTDIR)/merged_import.owl.gz: .FORCE
 	test -f $(IMPORTDIR)/merged_import.owl
